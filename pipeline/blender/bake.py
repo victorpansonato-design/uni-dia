@@ -115,6 +115,25 @@ def prepare_uv(objects, size, padding):
         layer.name = "uv1"
 
 
+def geometry(atlas, objects, out, size):
+    """Position and normal of every texel, for the filter that crosses chart edges. Expects the target active."""
+    scene = bpy.context.scene
+    turn = objects[0].matrix_world.to_quaternion()
+    for obj in objects:
+        # Normals come in object space, which only has to be the same for the whole atlas.
+        if obj.matrix_world.to_quaternion().rotation_difference(turn).angle % (2 * math.pi) > 1e-3:
+            raise ValueError(f"Mixed rotations in one atlas: {obj.name}")
+    node = objects[0].material_slots[0].material.node_tree.nodes.active
+    image, samples = node.image, scene.cycles.samples
+    scene.cycles.samples = 1
+    for kind in ("POSITION", "NORMAL"):
+        bpy.ops.object.bake(type=kind, normal_space="OBJECT", use_clear=True, margin=0, uv_layer="uv1")
+        rgba = np.empty((size, size, 4), dtype=np.float32)
+        image.pixels.foreach_get(rgba.ravel())
+        np.save(out / f"{atlas}.{kind.lower()}.npy", rgba[::-1, :, :3] * (2 if kind == "NORMAL" else 1) - (kind == "NORMAL"))
+    scene.cycles.samples = samples
+
+
 def bake(atlas, objects, args):
     share = dict(item.split("=") for item in args.scale.split(",") if item)
     size = max(256, int(args.size * float(share.get(atlas, 1))))
@@ -158,6 +177,7 @@ def bake(atlas, objects, args):
     fmt.color_mode = 'RGB'
     fmt.exr_codec = 'ZIP'
     image.save_render(str(args.out / (atlas + ".exr")), scene=scene)
+    geometry(atlas, objects, args.out, size)
     for nodes, old, node in targets:
         nodes.remove(node)
         nodes.active = old

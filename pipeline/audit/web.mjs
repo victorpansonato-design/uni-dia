@@ -24,7 +24,7 @@ try {
   page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') console.log(m.type(), m.text().slice(0, 600)) })
   page.on('pageerror', e => console.log('pageerror', e.message))
   const start = Date.now()
-  await page.goto(url + '?audit=1', { waitUntil: 'commit' })
+  await page.goto(url + '?sala=atual&audit=1', { waitUntil: 'commit' })
   await page.waitForFunction(() => window.__sala?.ready, null, { timeout: 90000 })
   console.log('ready in', Date.now() - start, 'ms')
   for (const id of ids) {

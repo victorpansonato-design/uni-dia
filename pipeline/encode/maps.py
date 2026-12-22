@@ -11,6 +11,7 @@ import numpy as np
 import OpenEXR
 import psutil
 from scipy import ndimage
+from scipy.spatial import cKDTree
 
 TOOLS = Path(__file__).resolve().parents[2] / 'tools'
 OpenEXR.set_global_thread_count(4)
@@ -106,9 +107,42 @@ def within(rgb, labels, radius=3, sigma=1.6, limit=3.):
     return gather(data, gather(data) * limit)
 
 
-def denoise(rgb, labels, work, alone=48):
-    """Large charts go one by one through the network filter, small ones through the in-chart blur."""
-    target = np.where(labels[..., None] > 0, within(rgb, labels), 0)
+class Space:
+    """Blur over the real surface: neighbours in position and normal, whatever chart they were unwrapped to."""
+
+    def __init__(self, position, normal, mask, near=128, reach=.09, bend=.12):
+        # A normal turned by one radian counts as `bend` metres away. Nothing further than `reach` is a neighbour.
+        self.mask, self.near, self.reach = mask, near, reach
+        self.space = np.hstack([position[mask], normal[mask] * bend]).astype(np.float32)
+        self.tree = cKDTree(self.space)
+
+    def __call__(self, rgb, where=None, limit=6.):
+        """Mean around the texels of `where`. The first pass finds the level that cuts isolated bright samples."""
+        source, chosen = rgb[self.mask], slice(None) if where is None else where[self.mask]
+        points = self.space[chosen]
+        clamped = np.minimum(source, self.gather(source, self.space) * limit) if limit else source
+        out = rgb.copy()
+        out[self.mask if where is None else where & self.mask] = self.gather(clamped, points)
+        return out
+
+    def gather(self, values, points):
+        parts = []
+        for start in range(0, len(points), 40000):
+            far, index = self.tree.query(points[start:start + 40000], self.near, distance_upper_bound=self.reach, workers=4)
+            found = np.isfinite(far)
+            # Charts differ in density, so the width follows the furthest neighbour found, not a size in texels.
+            wide = np.maximum(np.where(found, far, 0).max(1, keepdims=True), 1e-6) / 2
+            weight = np.exp(-np.square(np.where(found, far, 9.) / wide) / 2).astype(np.float32)
+            index[~found] = 0
+            parts.append(np.einsum('nk,nkc->nc', weight, values[index]) / weight.sum(1, keepdims=True))
+        return np.concatenate(parts)
+
+
+def denoise(rgb, labels, work, atlas, alone=48, seam=4):
+    """Large charts go one by one through the network filter, small ones through the blur, then edges are stitched."""
+    files = [work / f'{atlas}.{kind}.npy' for kind in ('position', 'normal')]
+    space = Space(*map(np.load, files), labels > 0) if all(f.exists() for f in files) else None
+    target = np.where(labels[..., None] > 0, space(rgb) if space else within(rgb, labels), 0)
     elapsed, peak, large = 0., 0, 0
     for index, bounds in enumerate(ndimage.find_objects(labels), 1):
         if min(s.stop - s.start for s in bounds) < alone:
@@ -121,6 +155,12 @@ def denoise(rgb, labels, work, alone=48):
         elapsed += t
         peak = max(peak, mem)
         target[bounds][mask] = clean[16:-16, 16:-16][mask]
+    if space:
+        # Two charts that meet on the surface were filtered apart: fade both to their common mean.
+        inside = ndimage.distance_transform_edt(np.pad(ndimage.minimum_filter(labels, 3) == ndimage.maximum_filter(labels, 3), 1))[1:-1, 1:-1]
+        edge = (labels > 0) & (inside < seam)
+        keep = np.clip(inside / seam, 0, 1)[..., None]
+        target = np.where(edge[..., None], space(target, edge, None) * (1 - keep) + target * keep, target).astype(np.float32)
     print(f"OIDN {elapsed:.2f}s, {large} charts alone, peak {peak/2**20:.1f} MiB", flush=True)
     return target
 
@@ -160,7 +200,7 @@ def atlas_files(work, out, atlas, quality, gain):
     rgb = read(work / f'{atlas}.exr') * gain
     labels, count = ndimage.label(np.load(work / f'{atlas}.mask.npy'), structure=np.ones((3, 3)))
     print(f"{atlas}: {count} charts, max {rgb.max():.3f}", flush=True)
-    rgb = denoise(rgb, labels, work)
+    rgb = denoise(rgb, labels, work, atlas)
     OpenEXR.File({}, {'RGB': rgb.astype(np.float16)}).write(str(work / f'{atlas}.clean.exr'))
     entry = dict(id=atlas, intensity=math.pi)
     for tier in ['high', 'low']:

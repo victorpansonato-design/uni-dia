@@ -1,78 +1,91 @@
 {
-  "version": 1,
-  "model": "room.glb",
-  "lightmaps": [
-    {
-      "id": "ceiling",
-      "intensity": 3.141592653589793,
-      "high": "ceiling.512.ktx2",
-      "low": "ceiling.256.ktx2"
-    },
-    {
-      "id": "corridor",
-      "intensity": 3.141592653589793,
-      "high": "corridor.256.ktx2",
-      "low": "corridor.128.ktx2"
-    },
-    {
-      "id": "fittings",
-      "intensity": 3.141592653589793,
-      "high": "fittings.1k.ktx2",
-      "low": "fittings.512.ktx2"
-    },
-    {
-      "id": "joinery",
-      "intensity": 3.141592653589793,
-      "high": "joinery.1k.ktx2",
-      "low": "joinery.512.ktx2"
-    },
-    {
-      "id": "props",
-      "intensity": 3.141592653589793,
-      "high": "props.512.ktx2",
-      "low": "props.256.ktx2"
-    },
-    {
-      "id": "shades",
-      "intensity": 3.141592653589793,
-      "high": "shades.256.ktx2",
-      "low": "shades.128.ktx2"
-    },
-    {
-      "id": "shell",
-      "intensity": 3.141592653589793,
-      "high": "shell.512.ktx2",
-      "low": "shell.256.ktx2"
-    }
-  ],
-  "probe": {
-    "center": [
-      -3.46,
-      1.6,
-      -7.53
-    ],
-    "boxMin": [
-      -6.921,
-      0,
-      -15.062
-    ],
-    "boxMax": [
-      0,
-      3.17,
-      0
-    ],
-    "url": "probe.ktx2"
+ "bytes": {
+  "ceiling.1k.ktx2": 903957,
+  "ceiling.256.ktx2": 60481,
+  "ceiling.512.ktx2": 229849,
+  "corridor.128.ktx2": 19746,
+  "corridor.1k.ktx2": 988945,
+  "corridor.256.ktx2": 71542,
+  "corridor.512.ktx2": 257544,
+  "fittings.1k.ktx2": 927266,
+  "fittings.512.ktx2": 266289,
+  "joinery.1k.ktx2": 561938,
+  "joinery.512.ktx2": 169657,
+  "probe.ktx2": 29946,
+  "props.1k.ktx2": 751724,
+  "props.256.ktx2": 75872,
+  "props.512.ktx2": 280884,
+  "room.glb": 9584004,
+  "shades.128.ktx2": 18867,
+  "shades.256.ktx2": 73416,
+  "shades.512.ktx2": 279703,
+  "shell.1k.ktx2": 592389,
+  "shell.256.ktx2": 65313,
+  "shell.512.ktx2": 250374
+ },
+ "version": 1,
+ "model": "room.glb",
+ "lightmaps": [
+  {
+   "id": "ceiling",
+   "intensity": 3.141592653589793,
+   "high": "ceiling.512.ktx2",
+   "low": "ceiling.256.ktx2"
   },
-  "exposure": 1,
-  "bytes": {
-    "room.glb": 9519996,
-    "probe.ktx2": 29176,
-    "ceiling.512.ktx2": 226558,
-    "corridor.256.ktx2": 68281,
-    "fittings.1k.ktx2": 967248,
-    "joinery.1k.ktx2": 702943,
-    "props.512.ktx2": 267187,
-    "shades.256.ktx2": 67310,
-    "shell.512.ktx2": 254547
+  {
+   "id": "corridor",
+   "intensity": 3.141592653589793,
+   "high": "corridor.256.ktx2",
+   "low": "corridor.128.ktx2"
+  },
+  {
+   "id": "fittings",
+   "intensity": 3.141592653589793,
+   "high": "fittings.1k.ktx2",
+   "low": "fittings.512.ktx2"
+  },
+  {
+   "id": "joinery",
+   "intensity": 3.141592653589793,
+   "high": "joinery.1k.ktx2",
+   "low": "joinery.512.ktx2"
+  },
+  {
+   "id": "props",
+   "intensity": 3.141592653589793,
+   "high": "props.512.ktx2",
+   "low": "props.256.ktx2"
+  },
+  {
+   "id": "shades",
+   "intensity": 3.141592653589793,
+   "high": "shades.512.ktx2",
+   "low": "shades.256.ktx2"
+  },
+  {
+   "id": "shell",
+   "intensity": 3.141592653589793,
+   "high": "shell.512.ktx2",
+   "low": "shell.256.ktx2"
   }
+ ],
+ "probe": {
+  "center": [
+   -3.46,
+   1.6,
+   -7.53
+  ],
+  "boxMin": [
+   -6.921,
+   0,
+   -15.062
+  ],
+  "boxMax": [
+   0,
+   3.17,
+   0
+  ],
+  "url": "probe.ktx2"
+ },
+ "exposure": 1.0
 }

@@ -13,9 +13,10 @@ def build(ctx):
     ctx.add(b.object(), "shell", "floor", "shell")
 
     b = ctx.batch("WhiteWall")
-    for near, far, low in ((0, beam, False), (beam, L, True)):
-        pts = [(0, 0, -far), (0, 0, -near), (0, ctx.ceiling(0, -near, low), -near), (0, ctx.ceiling(0, -far, low), -far)]
-        b.quad(*pts, "wall", ctx.uv("wall", pts, None))
+    # One face with the step of the ceiling in its top edge: two faces would leave a seam in the light map.
+    pts = [(0, 0, -L), (0, 0, 0), (0, ctx.ceiling(0, 0, False), 0), (0, ctx.ceiling(0, -beam, False), -beam),
+           (0, ctx.ceiling(0, -beam, True), -beam), (0, ctx.ceiling(0, -L, True), -L)]
+    b.mesh(pts, [(-1, 0, 0)] * len(pts), [tuple(range(len(pts)))], "wall", ctx.uv("wall", pts, None))
     ctx.add(b.object(), "shell", "wall", "shell")
 
     dark, olive = ctx.finish_of("skirting"), ctx.finish_of("olive")

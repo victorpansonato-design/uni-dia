@@ -10,6 +10,7 @@ const look = (p, t) => {
   return { position: p, quaternion: [cy * sx, sy * cx, -sy * sx, cy * cx], vfov: 60, width: 1280, height: 800 }
 }
 const views = {
+  bola: look([-4.6, 1.2, -11.6], [-6.4, 0.4, -11.6]),
   porta: look([-0.54, 1.6, 1.6], [-2.2, 1.4, -6]), entrada: look([-3.46, 1.6, -0.6], [-3.46, 1.5, -14.86]),
   meio: look([-3.46, 1.6, -6], [-3.46, 1.5, -14.86]), volta: look([-3.46, 1.6, -13.5], [-3.46, 1.4, 0]),
 }
