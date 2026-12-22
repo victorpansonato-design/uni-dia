@@ -1,0 +1,777 @@
+{
+  "entrance-logo": {
+    "svg": "entrance-logo.svg",
+    "png": "entrance-logo.png",
+    "sizeM": [
+      1.51,
+      0.36
+    ],
+    "estimated": true,
+    "sizeSource": "data/inventory.json#entrance-logo.estimatedSizeM",
+    "colorsSrgb": [
+      "#041160",
+      "#ffffff"
+    ],
+    "photos": [
+      "p01",
+      "p02"
+    ],
+    "confidence": "alta",
+    "proofQuadPx": [
+      [
+        151.0,
+        651.0
+      ],
+      [
+        429.0,
+        653.0
+      ],
+      [
+        431.0,
+        730.5
+      ],
+      [
+        154.0,
+        720.5
+      ]
+    ],
+    "note": "Leitura pelo corredor. Proporção de arte 4:1. Em p02 só aparece a ponta direita."
+  },
+  "window-logos": {
+    "svg": "window-logos.svg",
+    "png": "window-logos.png",
+    "sizeM": [
+      1.472,
+      0.361
+    ],
+    "estimated": true,
+    "sizeSource": "projeção do recorte da p37 no plano x=-W (data/cameras.json, data/room.spec.json)",
+    "colorsSrgb": [
+      "#1047cb"
+    ],
+    "photos": [
+      "p37"
+    ],
+    "confidence": "alta",
+    "proofQuadPx": [
+      [
+        894.5,
+        964.5
+      ],
+      [
+        591.9,
+        960.5
+      ],
+      [
+        596.1,
+        1050.4
+      ],
+      [
+        901.9,
+        1069.2
+      ]
+    ],
+    "note": "Arte vista de fora; na sala é espelhada em U. Inclui a falha rasgada de J1 (p37). Para J3 ver window-logos-intact."
+  },
+  "window-logos-intact": {
+    "svg": "window-logos-intact.svg",
+    "png": "window-logos-intact.png",
+    "sizeM": [
+      1.472,
+      0.361
+    ],
+    "estimated": true,
+    "sizeSource": "projeção do recorte da p37 no plano x=-W (data/cameras.json, data/room.spec.json)",
+    "colorsSrgb": [
+      "#1047cb"
+    ],
+    "photos": [
+      "p36",
+      "p37"
+    ],
+    "confidence": "média",
+    "proofQuadPx": [
+      [
+        584,
+        1015
+      ],
+      [
+        214,
+        1038
+      ],
+      [
+        243,
+        1150
+      ],
+      [
+        580,
+        1121
+      ]
+    ],
+    "note": "Mesmo recorte sem a falha, para J3, onde a p36 não mostra rasgo (contorno muito difuso)."
+  },
+  "entrance-bands": {
+    "svg": "entrance-bands.svg",
+    "png": "entrance-bands.png",
+    "sizeM": [
+      0.13,
+      0.14625
+    ],
+    "estimated": true,
+    "sizeSource": "data/inventory.json#entrance-bands.estimatedSizeM + proporção na foto",
+    "colorsSrgb": [
+      "#020b56"
+    ],
+    "photos": [
+      "p02",
+      "p01"
+    ],
+    "confidence": "alta",
+    "proofQuadPx": [
+      [
+        417,
+        669
+      ],
+      [
+        478,
+        669
+      ],
+      [
+        478,
+        737
+      ],
+      [
+        417,
+        737
+      ]
+    ],
+    "note": "Módulo horizontal extensível. Intervalo transparente de 1/4 da altura de uma barra."
+  },
+  "window-stripes": {
+    "svg": "window-stripes.svg",
+    "png": "window-stripes.png",
+    "sizeM": [
+      0.13,
+      0.14625
+    ],
+    "estimated": true,
+    "sizeSource": "data/inventory.json#window-stripes.estimatedSizeM + proporção na foto",
+    "colorsSrgb": [
+      "#1047cb"
+    ],
+    "photos": [
+      "p37",
+      "p36"
+    ],
+    "confidence": "alta",
+    "proofQuadPx": [
+      [
+        912,
+        1008
+      ],
+      [
+        959,
+        1009
+      ],
+      [
+        959,
+        1053
+      ],
+      [
+        912,
+        1052
+      ]
+    ],
+    "note": "Módulo horizontal extensível. Intervalo transparente de 1/4 da altura de uma barra."
+  },
+  "room-sign": {
+    "svg": "room-sign.svg",
+    "png": "room-sign.png",
+    "sizeM": [
+      0.53,
+      0.16
+    ],
+    "estimated": true,
+    "sizeSource": "data/inventory.json#room-sign.estimatedSizeM",
+    "colorsSrgb": [
+      "#efeeeb",
+      "#aaa8a7",
+      "#0c2b5a",
+      "#ffffff"
+    ],
+    "photos": [
+      "p02",
+      "p01"
+    ],
+    "confidence": "alta",
+    "proofQuadPx": [
+      [
+        562,
+        92
+      ],
+      [
+        823,
+        87
+      ],
+      [
+        821,
+        168
+      ],
+      [
+        561,
+        173
+      ]
+    ],
+    "note": "Frente pelo corredor. Verso claro liso."
+  },
+  "metal-notice": {
+    "svg": "metal-notice.svg",
+    "png": "metal-notice.png",
+    "sizeM": [
+      0.3,
+      0.2
+    ],
+    "estimated": true,
+    "sizeSource": "data/inventory.json#metal-notice.estimatedSizeM",
+    "colorsSrgb": [
+      "#aaa9a5",
+      "#24282b"
+    ],
+    "photos": [
+      "p02",
+      "p19",
+      "p01",
+      "p27"
+    ],
+    "confidence": "média",
+    "proofQuadPx": [
+      [
+        794,
+        481
+      ],
+      [
+        831,
+        471
+      ],
+      [
+        828,
+        550
+      ],
+      [
+        792,
+        551
+      ]
+    ],
+    "note": "ATENÇÃO, 'Não se alimente nesse local.' e HUB legíveis na p19. As duas linhas pequenas e a palavra ao lado de HUB são manchas ilegíveis de propósito. Placa metálica assume a mesma arte."
+  },
+  "brick-notice": {
+    "svg": "brick-notice.svg",
+    "png": "brick-notice.png",
+    "sizeM": [
+      0.3,
+      0.2
+    ],
+    "estimated": true,
+    "sizeSource": "data/inventory.json#brick-notice.estimatedSizeM",
+    "colorsSrgb": [
+      "#f4fafb",
+      "#24282b"
+    ],
+    "photos": [
+      "p19",
+      "p16"
+    ],
+    "confidence": "alta",
+    "proofQuadPx": [
+      [
+        359.3,
+        370.6
+      ],
+      [
+        412.8,
+        360.2
+      ],
+      [
+        415.0,
+        414.6
+      ],
+      [
+        362.9,
+        421.3
+      ]
+    ],
+    "note": "ATENÇÃO, 'Não se alimente nesse local.' e HUB legíveis na p19. As duas linhas pequenas e a palavra ao lado de HUB são manchas ilegíveis de propósito. Placa metálica assume a mesma arte."
+  },
+  "ac-front-label": {
+    "svg": "ac-front-label.svg",
+    "png": "ac-front-label.png",
+    "sizeM": [
+      0.084,
+      0.116
+    ],
+    "estimated": true,
+    "sizeSource": "data/measurements.json#values.acDepth × proporção na foto",
+    "colorsSrgb": [
+      "#efeee9",
+      "#12608b",
+      "#35602b",
+      "#d9bd3c",
+      "#b87f27",
+      "#303135"
+    ],
+    "photos": [
+      "p31",
+      "p38",
+      "p27"
+    ],
+    "confidence": "média",
+    "proofQuadPx": [
+      [
+        381.4,
+        526.0
+      ],
+      [
+        396.8,
+        525.6
+      ],
+      [
+        397.0,
+        547.6
+      ],
+      [
+        381.4,
+        547.6
+      ]
+    ],
+    "note": "Etiqueta lateral de eficiência. Cabeçalho, escala de cores e quadro medidos; textos, número e classe ilegíveis."
+  },
+  "ac-rear-label": {
+    "svg": "ac-rear-label.svg",
+    "png": "ac-rear-label.png",
+    "sizeM": [
+      0.084,
+      0.116
+    ],
+    "estimated": true,
+    "sizeSource": "data/measurements.json#values.acDepth × proporção na foto",
+    "colorsSrgb": [
+      "#efeee9",
+      "#12608b",
+      "#35602b",
+      "#d9bd3c",
+      "#b87f27",
+      "#303135"
+    ],
+    "photos": [
+      "p40",
+      "p07",
+      "p29"
+    ],
+    "confidence": "média",
+    "proofQuadPx": [
+      [
+        709.1,
+        781.2
+      ],
+      [
+        723.8,
+        779.0
+      ],
+      [
+        730.8,
+        799.6
+      ],
+      [
+        716.1,
+        801.5
+      ]
+    ],
+    "note": "Etiqueta lateral de eficiência. Cabeçalho, escala de cores e quadro medidos; textos, número e classe ilegíveis."
+  },
+  "ac-front-data": {
+    "svg": "ac-front-data.svg",
+    "png": "ac-front-data.png",
+    "sizeM": [
+      0.043,
+      0.071
+    ],
+    "estimated": true,
+    "sizeSource": "data/measurements.json#values.acDepth × proporção na foto",
+    "colorsSrgb": [
+      "#cbcac6",
+      "#232426",
+      "#b0afab"
+    ],
+    "photos": [
+      "p05",
+      "p02"
+    ],
+    "confidence": "média",
+    "proofQuadPx": [
+      [
+        769.3,
+        199.7
+      ],
+      [
+        789.0,
+        194.3
+      ],
+      [
+        788.5,
+        224.9
+      ],
+      [
+        769.1,
+        229.1
+      ]
+    ],
+    "note": "Lateral voltada à porta: etiqueta cinza com o logotipo LG e adesivo inferior. Demais textos e códigos ilegíveis."
+  },
+  "ac-rear-data": {
+    "svg": "ac-rear-data.svg",
+    "png": "ac-rear-data.png",
+    "sizeM": [
+      0.057,
+      0.064
+    ],
+    "estimated": true,
+    "sizeSource": "data/measurements.json#values.acDepth × proporção na foto",
+    "colorsSrgb": [
+      "#d8d6d1",
+      "#34332f",
+      "#85837e"
+    ],
+    "photos": [
+      "p40",
+      "p29"
+    ],
+    "confidence": "média",
+    "proofQuadPx": [
+      [
+        719.6,
+        804.1
+      ],
+      [
+        729.3,
+        802.7
+      ],
+      [
+        734.2,
+        813.7
+      ],
+      [
+        723.7,
+        815.3
+      ]
+    ],
+    "note": "Etiqueta de dados abaixo da de eficiência (p40). Só a distribuição; texto ilegível."
+  },
+  "ac-rear-seal": {
+    "svg": "ac-rear-seal.svg",
+    "png": "ac-rear-seal.png",
+    "sizeM": [
+      0.069,
+      0.173
+    ],
+    "estimated": true,
+    "sizeSource": "projeção da p29 no plano da frente do split (cameras.json, measurements.json#values.acDepth)",
+    "colorsSrgb": [
+      "#0f110e",
+      "#ecd013",
+      "#e3c82c",
+      "#ddd6cf"
+    ],
+    "photos": [
+      "p29"
+    ],
+    "confidence": "alta",
+    "proofQuadPx": [
+      [
+        582.5,
+        291.6
+      ],
+      [
+        603.0,
+        278.7
+      ],
+      [
+        600.0,
+        336.2
+      ],
+      [
+        579.3,
+        347.3
+      ]
+    ],
+    "note": "Rosto completo sobre lâmpada e fita com ponta em V. Dizeres da fita ilegíveis."
+  },
+  "ac-rear-brand": {
+    "svg": "ac-rear-brand.svg",
+    "png": "ac-rear-brand.png",
+    "sizeM": [
+      0.0533,
+      0.0151
+    ],
+    "estimated": true,
+    "sizeSource": "projeção da p29 no plano da frente do split (cameras.json, measurements.json#values.acDepth)",
+    "colorsSrgb": [
+      "#56545a"
+    ],
+    "photos": [
+      "p29"
+    ],
+    "confidence": "alta",
+    "proofQuadPx": [
+      [
+        543.6,
+        345.2
+      ],
+      [
+        557.4,
+        337.3
+      ],
+      [
+        557.1,
+        342.0
+      ],
+      [
+        543.3,
+        349.8
+      ]
+    ],
+    "note": "ELGIN legível na p29. À esquerda do selo. Tipografia aproximada."
+  },
+  "ac-front-mark": {
+    "svg": "ac-front-mark.svg",
+    "png": "ac-front-mark.png",
+    "sizeM": [
+      0.0364,
+      0.0146
+    ],
+    "estimated": true,
+    "sizeSource": "measurements.json#values.acWidth × proporção na p27",
+    "colorsSrgb": [
+      "#6e6c6e",
+      "#77797a"
+    ],
+    "photos": [
+      "p27",
+      "p31"
+    ],
+    "confidence": "média",
+    "proofQuadPx": [
+      [
+        244.48,
+        421.504
+      ],
+      [
+        248.06400000000002,
+        421.504
+      ],
+      [
+        248.06400000000002,
+        423.168
+      ],
+      [
+        244.48,
+        423.168
+      ]
+    ],
+    "note": "Logotipo LG da frente do split da entrada (reconhecido pelo desenho em p02, p05, p23, p27)."
+  },
+  "eraser-label": {
+    "svg": "eraser-label.svg",
+    "png": "eraser-label.png",
+    "sizeM": [
+      0.0484,
+      0.0104
+    ],
+    "estimated": true,
+    "sizeSource": "data/inventory.json#shelf-blue.estimatedSizeM.width × proporção na p32",
+    "colorsSrgb": [
+      "#f1f1ee",
+      "#2a2b2e"
+    ],
+    "photos": [
+      "p32"
+    ],
+    "confidence": "alta",
+    "proofQuadPx": [
+      [
+        698.4,
+        430.3
+      ],
+      [
+        730.4,
+        433.5
+      ],
+      [
+        730.0,
+        442.5
+      ],
+      [
+        698.2,
+        438.4
+      ]
+    ],
+    "note": "Etiqueta do estojo azul sobre a prateleira."
+  },
+  "exit-marker": {
+    "svg": "exit-marker.svg",
+    "png": "exit-marker.png",
+    "sizeM": [
+      0.306,
+      0.1528
+    ],
+    "estimated": true,
+    "sizeSource": "projeção da p35 na parede do corredor (data/cameras.json)",
+    "colorsSrgb": [
+      "#35482a",
+      "#fff7cf"
+    ],
+    "photos": [
+      "p35",
+      "p38"
+    ],
+    "confidence": "média",
+    "proofQuadPx": [
+      [
+        679.8,
+        334.8
+      ],
+      [
+        704.5,
+        335.0
+      ],
+      [
+        703.3,
+        347.1
+      ],
+      [
+        678.7,
+        346.8
+      ]
+    ],
+    "note": "Seta para a direita na saída. Figura esquemática."
+  },
+  "tactile-guide": {
+    "svg": "tactile-guide.svg",
+    "png": "tactile-guide.png",
+    "sizeM": [
+      0.25,
+      0.25
+    ],
+    "estimated": true,
+    "sizeSource": "data/inventory.json#tactile-guide.estimatedSizeM",
+    "colorsSrgb": [
+      "#334569"
+    ],
+    "photos": [
+      "p01",
+      "p35"
+    ],
+    "confidence": "alta",
+    "proofQuadPx": [
+      [
+        739.4,
+        1134.7
+      ],
+      [
+        831.1,
+        1154.2
+      ],
+      [
+        872.1,
+        1256.4
+      ],
+      [
+        762.2,
+        1228.8
+      ]
+    ],
+    "note": "Albedo com sujeira entre os relevos tirada da p01 retificada; bordas gastas e topos claros sintetizados. Usar height (0–1) em relevo. Altura física desconhecida.",
+    "height": "tactile-guide-height.png",
+    "normalOpenGL": "tactile-guide-normal.png",
+    "normalAmplitudeRatio": 0.022
+  },
+  "tactile-warning": {
+    "svg": "tactile-warning.svg",
+    "png": "tactile-warning.png",
+    "sizeM": [
+      0.25,
+      0.25
+    ],
+    "estimated": true,
+    "sizeSource": "data/inventory.json#tactile-warning.estimatedSizeM",
+    "colorsSrgb": [
+      "#e9b044"
+    ],
+    "photos": [
+      "p01",
+      "p35"
+    ],
+    "confidence": "alta",
+    "proofQuadPx": [
+      [
+        685.4,
+        1057.7
+      ],
+      [
+        761.3,
+        1071.7
+      ],
+      [
+        784.3,
+        1143.2
+      ],
+      [
+        696.4,
+        1124.5
+      ]
+    ],
+    "note": "Albedo com sujeira entre os relevos tirada da p01 retificada; bordas gastas e topos claros sintetizados. Usar height (0–1) em relevo. Altura física desconhecida.",
+    "height": "tactile-warning-height.png",
+    "normalOpenGL": "tactile-warning-normal.png",
+    "normalAmplitudeRatio": 0.022
+  },
+  "door-lock": {
+    "svg": "door-lock.svg",
+    "png": "door-lock.png",
+    "sizeM": [
+      0.07,
+      0.13
+    ],
+    "estimated": true,
+    "sizeSource": "data/inventory.json#door-lock.estimatedSizeM",
+    "colorsSrgb": [
+      "#dbd9d5",
+      "#a19e98",
+      "#272426"
+    ],
+    "photos": [
+      "p02",
+      "p01",
+      "p35"
+    ],
+    "confidence": "média",
+    "proofQuadPx": [
+      [
+        448,
+        783
+      ],
+      [
+        481,
+        783
+      ],
+      [
+        480,
+        843
+      ],
+      [
+        448,
+        843
+      ]
+    ],
+    "note": "Apenas face externa pela p02. Nenhuma inscrição legível. Não substituir a geometria."
+  }
+}

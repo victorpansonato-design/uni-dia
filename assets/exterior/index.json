@@ -1,0 +1,179 @@
+{
+  "units": "m",
+  "coordinates": "AGENTS.md",
+  "up": [
+    0,
+    1,
+    0
+  ],
+  "colorSpace": "sRGB",
+  "source": [
+    "data/measurements.json",
+    "data/cameras.json"
+  ],
+  "relativeLuminance": {
+    "sky": 1.0,
+    "sunlitFloor": 0.62,
+    "shadedFloor": 0.12,
+    "note": "Sugestão em luz linear antes da tela. Céu claro normalizado a 1, sem calibração fotométrica."
+  },
+  "method": "Plano comum de compromisso a 3.66 m da vidraça para manter continuidade entre vãos. Aproxima a cobertura próxima e limita a extrapolação. Carros e arcadas distantes não têm paralaxe própria. Coordenadas horizontais crescem rumo ao tijolo. Recortar por vão ou limitar os planos à área central, sem desenhar duas faces coplanares.",
+  "assumptions": "Contraste e ganho locais estimados. Margens altas, chão sob as cadeiras, juntas e trechos atrás do vinil reconstruídos. Encaixes locais para compensar profundidades diferentes. Piso, tela e adesivos internos não fazem parte do fundo.",
+  "planes": {
+    "J1": {
+      "file": "J1.png",
+      "plane": "x",
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "right": [
+        0,
+        0,
+        -1
+      ],
+      "centerM": [
+        -10.58136,
+        1.50724,
+        -2.4708
+      ],
+      "sizeM": [
+        11.4012,
+        6.029
+      ],
+      "glassZRangeM": [
+        0,
+        -4.94127
+      ],
+      "estimated": true,
+      "photos": [
+        "p37",
+        "p26",
+        "p01",
+        "p03",
+        "p04",
+        "p08",
+        "p39"
+      ],
+      "confidence": "baixa",
+      "marginM": 3.2298
+    },
+    "J2": {
+      "file": "J2.png",
+      "plane": "x",
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "right": [
+        0,
+        0,
+        -1
+      ],
+      "centerM": [
+        -10.58136,
+        1.50724,
+        -7.50928
+      ],
+      "sizeM": [
+        11.595,
+        6.029
+      ],
+      "glassZRangeM": [
+        -4.94127,
+        -10.07741
+      ],
+      "estimated": true,
+      "photos": [
+        "p39",
+        "p11",
+        "p04",
+        "p36"
+      ],
+      "confidence": "baixa",
+      "marginM": 3.2298
+    },
+    "J3": {
+      "file": "J3.png",
+      "plane": "x",
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "right": [
+        0,
+        0,
+        -1
+      ],
+      "centerM": [
+        -10.58136,
+        1.50724,
+        -12.5693
+      ],
+      "sizeM": [
+        11.4443,
+        6.029
+      ],
+      "glassZRangeM": [
+        -10.07741,
+        -15.06196
+      ],
+      "estimated": true,
+      "photos": [
+        "p36",
+        "p39",
+        "p11"
+      ],
+      "confidence": "baixa",
+      "marginM": 3.2298
+    },
+    "corridor": {
+      "file": "corridor.png",
+      "plane": "z",
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "right": [
+        -1,
+        0,
+        0
+      ],
+      "centerM": [
+        0.0,
+        1.9379,
+        4.7909
+      ],
+      "sizeM": [
+        5.1677,
+        3.8758
+      ],
+      "estimated": true,
+      "photos": [
+        "p35",
+        "p31",
+        "p38"
+      ],
+      "confidence": "média",
+      "exitMarkerCenterM": [
+        -0.4425,
+        1.6935,
+        4.7855
+      ],
+      "brickModuleM": [
+        0.2548,
+        0.1192
+      ],
+      "gridCellM": [
+        0.2247,
+        0.1956
+      ],
+      "assumptions": "Visto nas fotos só o trecho atrás do vão (cerca de 1,6 m de largura). Fora dele, continuação regular do mesmo módulo de tijolo, da grade, da travessa, da viga e do forro, com tijolos sorteados entre os fotografados: suposição. As duas fiadas de vidro mais altas repetem a cor da fiada escura visível.",
+      "note": "Parede oposta do corredor, sem espelhamento. Sem luminárias (geometria), placa de saída (exit-marker à parte), fechadura nem vinil da porta. O retângulo claro visto pela bandeira em p31/p35 não se mantém entre as câmeras (reflexo ou objeto em outra profundidade) e ficou de fora."
+    }
+  }
+}
