@@ -1,0 +1,65 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<style>body{margin:0;background:black}canvas{display:block;width:100vw;height:auto}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js'
+
+const renderer = new T.WebGLRenderer({antialias:false})
+renderer.toneMapping = T.NoToneMapping
+document.body.append(renderer.domElement)
+const gl = renderer.getContext()
+const ext = gl.getExtension('WEBGL_debug_renderer_info')
+console.log('Renderer',T.REVISION,ext && gl.getParameter(ext.UNMASKED_RENDERER_WEBGL))
+const loader = new KTX2Loader().setTranscoderPath('/node_modules/three/examples/jsm/libs/basis/')
+    .setWorkerLimit(1).detectSupport(renderer)
+const root='/assets/'
+const manifest=await (await fetch(root+'manifest.json')).json()
+const {scene, cameras} = await new GLTFLoader().loadAsync(root+manifest.model)
+const camera=cameras[0]
+const {width,height}=await (await fetch('/fixture.json')).json()
+renderer.setSize(width,height,false)
+const rt=new T.WebGLRenderTarget(width,height,{type:T.FloatType,colorSpace:T.LinearSRGBColorSpace})
+const probe=await loader.loadAsync(root+manifest.probe.url)
+console.log('probe',probe.image.width,probe.image.height)
+probe.dispose()
+for (const tier of ['high','low']) {
+  const maps=new Map()
+  for(const atlas of manifest.lightmaps){
+    const texture=await loader.loadAsync(root+atlas[tier])
+    texture.flipY=false
+    texture.channel=1
+    texture.colorSpace=T.LinearSRGBColorSpace
+    texture.wrapS=texture.wrapT=T.ClampToEdgeWrapping
+    maps.set(atlas.id,{texture,intensity:atlas.intensity})
+    console.log('KTX2',tier,texture.format,texture.type,texture.mipmaps.length)
+  }
+  let count=0
+  scene.traverse(obj=>{
+    if (!obj.isMesh || !obj.userData.lightmap) return
+    if (!obj.geometry.attributes.uv || !obj.geometry.attributes.uv1) throw Error(obj.name)
+    const {texture,intensity}=maps.get(obj.userData.lightmap)
+    obj.material.lightMap=texture
+    obj.material.lightMapIntensity=intensity
+    obj.material.needsUpdate=true
+    count++
+  })
+  console.log('uv + uv1', count)
+  if (count!==10) throw Error('Atlas assignment')
+  renderer.setRenderTarget(rt)
+  renderer.render(scene,camera)
+  const rgba=new Float32Array(width*height*4)
+  renderer.readRenderTargetPixels(rt,0,0,width,height,rgba)
+  if (gl.getError()!==gl.NO_ERROR || !rgba.some(x=>x>1)) throw Error('HDR output')
+  const response=await fetch('/'+tier,{method:'POST',body:rgba})
+  if (!response.ok) throw Error('Readback failed')
+  renderer.setRenderTarget(null)
+  if(tier==='high') renderer.render(scene,camera)
+  for(const {texture} of maps.values()) texture.dispose()
+}
+loader.dispose()
+window.done=true
+</script>

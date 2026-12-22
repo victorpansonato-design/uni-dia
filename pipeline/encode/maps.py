@@ -1,0 +1,169 @@
+"""Linear, chart-aware filtering. Input EXR and DDS rows both start at the top."""
+import argparse
+import json
+import math
+import struct
+import subprocess
+import time
+from pathlib import Path
+
+import numpy as np
+import OpenEXR
+import psutil
+from scipy import ndimage
+
+TOOLS = Path(__file__).resolve().parents[2] / 'tools'
+OpenEXR.set_global_thread_count(4)
+
+
+def read(path):
+    with OpenEXR.File(str(path)) as exr:
+        rgb = exr.channels()['RGB'].pixels.astype(np.float32)
+    if not np.isfinite(rgb).all():
+        raise ValueError(f"Invalid EXR: {path}")
+    return rgb.clip(min=0)
+
+
+def dilate(rgb, mask):
+    # Propagate nearest valid texel, never a weighted mix of unrelated charts.
+    nearest = ndimage.distance_transform_edt(~mask, return_distances=False, return_indices=True)
+    return rgb[tuple(nearest)]
+
+
+def smaller(rgb, labels):
+    # Vote for the most-covered chart in each footprint, then average only its samples.
+    def blocks(arr):
+        return np.stack([arr[i::2, j::2] for i in range(2) for j in range(2)])
+
+    ids = blocks(labels)
+    winner = np.zeros_like(ids[0])
+    best = np.zeros_like(winner)
+    for key in ids:
+        votes = (ids == key).sum(axis=0)
+        keep = (key != 0) & (votes > best)
+        winner[keep], best[keep] = key[keep], votes[keep]
+    total = np.zeros((*winner.shape, 3), np.float32)
+    for k in range(4):
+        total += rgb[k//2::2, k%2::2] * (ids[k] == winner)[..., None]
+    total /= np.maximum(best, 1)[..., None]
+    total[winner == 0] = 0
+    return total, winner
+
+
+def invoke(cmd, log):
+    while psutil.virtual_memory().available < 1.2 * 2**30:
+        time.sleep(5)
+    start = time.perf_counter()
+    with log.open('ab') as stream:
+        process = psutil.Popen(list(map(str, cmd)), stdout=stream, stderr=subprocess.STDOUT)
+        peak = 0
+        while process.poll() is None:
+            try:
+                peak = max(peak, process.memory_info().peak_wset)
+            except psutil.NoSuchProcess:
+                break
+            time.sleep(.04)
+        if process.wait():
+            raise RuntimeError(f"See {log}: {cmd}")
+    return time.perf_counter() - start, peak
+
+
+def denoise(rgb, labels, work):
+    # Process each connected chart in isolation, extending its edge into the filter halo.
+    target = np.zeros_like(rgb)
+    elapsed, peak = 0., 0
+    src, dst = work / 'input.pfm', work / 'output.pfm'
+    for index, bounds in enumerate(ndimage.find_objects(labels), 1):
+        mask = labels[bounds] == index
+        patch = np.pad(dilate(rgb[bounds], mask), ((16, 16), (16, 16), (0, 0)), mode='reflect')
+        h, w, _ = patch.shape
+        with src.open('wb') as f:
+            f.write(f"PF\n{w} {h}\n-1.0\n".encode())
+            patch[::-1].tofile(f)
+        t, mem = invoke([TOOLS/'oidn/bin/oidnDenoise.exe', '--device', 'cpu', '--threads', 6,
+                         '--filter', 'RTLightmap', '--hdr', src, '--maxmem', 512, '-o', dst],
+                        work / 'oidn.log')
+        elapsed += t
+        peak = max(peak, mem)
+        with dst.open('rb') as f:
+            if f.readline().strip() != b'PF' or list(map(int, f.readline().split())) != [w, h] or float(f.readline()) >= 0:
+                raise ValueError("Invalid output PFM")
+            filtered = np.fromfile(f, '<f4').reshape(h, w, 3)[::-1, :, :][16:-16, 16:-16]
+            target[bounds][mask] = filtered[mask]
+    print(f"OIDN {elapsed:.2f}s peak {peak/2**20:.1f} MiB", flush=True)
+    return target
+
+
+def dds(path, rgb, labels=None):
+    h, w = rgb.shape[:2]
+    levels = w.bit_length() if labels is not None else 1
+    # DDS_HEADER and DDS_HEADER_DXT10, DXGI_FORMAT_R16G16B16A16_FLOAT.
+    header = [124, 0x100f | (0x20000 if levels > 1 else 0), h, w, w*8, 0, levels, *([0]*11),
+              32, 4, int.from_bytes(b'DX10', 'little'), *([0]*5),
+              0x401008 if levels > 1 else 0x1000, 0, 0, 0, 0, 10, 3, 0, 1, 0]
+    with path.open('wb') as file:
+        file.write(struct.pack('<4s36I', b'DDS ', *header))
+        for level in range(levels):
+            rgba = np.ones((*rgb.shape[:2], 4), '<f2')
+            rgba[..., :3] = rgb if labels is None else dilate(rgb, labels > 0)
+            if not np.isfinite(rgba).all():
+                raise ValueError("Invalid HDR output")
+            rgba.tofile(file)
+            if level + 1 < levels:
+                rgb, labels = smaller(rgb, labels)
+
+
+def encode(path, out, quality):
+    elapsed, peak = invoke([TOOLS/'basisu/bin/basisu.exe', '-ktx2', '-uastc_hdr_4x4',
+                            '-uastc_level', quality, '-linear', '-max_threads', 6,
+                            '-file', path, '-output_file', out], path.parent/'basis.log')
+    data = out.read_bytes()
+    levels, compression, offset = struct.unpack_from('<III', data, 40)
+    if data[offset+12] != 167 or compression != 2:
+        raise ValueError(f"Unexpected KTX2 DFD {data[offset+12]} or compression {compression}")
+    print(f"{out.name}: {len(data)} bytes, {levels} levels, {elapsed:.2f}s peak {peak/2**20:.1f} MiB", flush=True)
+    return levels
+
+
+def atlas_files(work, out, atlas, quality):
+    rgb = read(work / f'{atlas}.exr')
+    labels, count = ndimage.label(np.load(work / f'{atlas}.mask.npy'), structure=np.ones((3, 3)))
+    print(f"{atlas}: {count} charts, max {rgb.max():.3f}", flush=True)
+    rgb = denoise(rgb, labels, work)
+    OpenEXR.File({}, {'RGB': rgb.astype(np.float16)}).write(str(work / f'{atlas}.clean.exr'))
+    entry = dict(id=atlas, intensity=math.pi)
+    for tier in ['high', 'low']:
+        size = len(rgb)
+        suffix = f'{size//1024}k' if size >= 1024 else str(size)
+        entry[tier] = f'{atlas}.{suffix}.ktx2'
+        src = work / (entry[tier]+'.dds')
+        dds(src, rgb, labels)
+        if encode(src, out / entry[tier], quality) != size.bit_length():
+            raise ValueError("Missing mip levels")
+        if tier == 'high':
+            rgb, labels = smaller(rgb, labels)
+    return entry
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--work", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--quality", type=int, default=1)
+    args = parser.parse_args()
+    work, out = args.work, args.out
+    out.mkdir(parents=True, exist_ok=True)
+    ids = json.loads((work / 'atlases.json').read_text())
+    maps = [atlas_files(work, out, key, args.quality) for key in ids]
+    probe = json.loads((work / 'probe.json').read_text())
+    probe['url'] = 'probe.ktx2'
+    # A three.js equirectangular map uses v=1 for the zenith. KTX2 has
+    # flipY=false, so store the south pole first (opposite to glTF UVs).
+    dds(work/'probe.dds', read(work/'probe.exr')[::-1])
+    encode(work/'probe.dds', out/probe['url'], args.quality)
+    manifest = dict(version=1, model='room.glb', lightmaps=maps, probe=probe, exposure=1.)
+    (out/'manifest.json').write_text(json.dumps(manifest, indent=2))
+
+
+if __name__ == '__main__':
+    main()
