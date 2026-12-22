@@ -79,7 +79,7 @@ junto    som          PJ1         disco             PJ2      som
          grade              grade
 ```
 
-Nove linhas paralelas a X. **C1 é um eletroduto redondo**, não uma calha perfurada: leva duas luminárias, a grade oval e uma caixinha até as caixas de som. C2–C9 são perfis brancos perfurados. C1 e C9 têm uma caixa preta em cada extremidade, quatro ao todo. Os dois projetores **EPSON**, em gaiolas brancas, pendem na metade próxima às janelas e miram +X. Comparar p05, p12, p21–22, p24, p27–28, p36–40.
+Nove linhas paralelas a X. Todas são perfis brancos perfurados na lateral, inclusive C1 (furos visíveis na p02 e na p26). C1 leva duas luminárias, a grade oval e uma caixinha, e segue até as caixas de som. C1 e C9 têm uma caixa preta em cada extremidade, quatro ao todo. Os dois projetores **EPSON**, em gaiolas brancas, pendem na metade próxima às janelas e miram +X. Comparar p05, p12, p21–22, p24, p27–28, p36–40.
 
 **26 luminárias duplas, 14 acesas e 12 apagadas.** C1 tem duas (x ≈ −6,4 a −5,2 e −3,6 a −2,2), sem terceira sobre a porta. C2–C9 têm três cada, em x −6,5 a −5,22, −4,1 a −2,8 e −1,7 a −0,4. Cada uma mede cerca de 1,56 m com as ponteiras curvas, com 1,16 m de tubo aparente.
 

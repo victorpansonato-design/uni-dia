@@ -2030,7 +2030,7 @@
     "id": "cable-trays",
     "category": "power",
     "plane": "y=H",
-    "description": "Nove linhas transversais de x=0 a −W carregam as luminárias. C1 é um eletroduto redondo, com duas luminárias, a grade oval e uma caixinha, que segue até as caixas de som. C2–C9 são perfis estreitos brancos com furos em linha regular. C1–C7 sobre espaçadores curtos, C8 suspensa por tirantes (tray-hangers), C9 em espaçadores do plano baixo. Ligação longitudinal junto à parede branca em tray-wall-run; o perfil cinza perto das janelas é ceiling-duct.",
+    "description": "Nove linhas transversais de x=0 a −W carregam as luminárias. C1 a C9 são perfis estreitos brancos com furos em linha regular na lateral (em C1, visíveis na p02 e na p26; por baixo, na p27, parece lisa). C1 leva duas luminárias, a grade oval e uma caixinha, e segue até as caixas de som. C1–C7 sobre espaçadores curtos, C8 suspensa por tirantes (tray-hangers), C9 em espaçadores do plano baixo. Ligação longitudinal junto à parede branca em tray-wall-run; o perfil cinza perto das janelas é ceiling-duct.",
     "count": 9,
     "order": "C1 junto à fachada → C9 junto ao tijolo",
     "estimatedSizeM": {
@@ -2071,7 +2071,8 @@
       "p39",
       "p04",
       "p26",
-      "p27"
+      "p27",
+      "p02"
     ],
     "confidence": "alta",
     "doubts": [
