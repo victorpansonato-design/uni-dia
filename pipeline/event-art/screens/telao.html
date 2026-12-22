@@ -11,18 +11,24 @@
   .name { position: absolute; left: 0; right: 0; top: 440px; height: 0; display: flex; align-items: center; justify-content: center; gap: .42em;
           font-weight: 700; letter-spacing: -.04em; white-space: nowrap; line-height: 1; text-shadow: 0 0 50px rgba(40, 24, 160, .9), 0 0 12px rgba(8, 6, 40, .8); }
   .name b { font-weight: 300; letter-spacing: -.02em; }
+  .card { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; white-space: pre; transform-origin: 50% 50%;
+          font-weight: 700; letter-spacing: -.055em; line-height: .98; text-shadow: 0 0 60px rgba(90, 70, 255, .75), 0 0 16px rgba(8, 6, 40, .9); }
   #steps { position: absolute; left: 50%; bottom: 62px; display: flex; gap: 14px; transform: translateX(-50%); }
   #steps i { width: 62px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.22); }
 </style>
 <canvas width="1408" height="605" style="width:2048px;height:880px"></canvas>
+<div class="card" id="story" style="font-size:286px">História
+do Anchieta</div><div class="card" id="round" style="font-size:372px">Vídeo 360</div>
 <div id="names"></div><div id="steps"></div>
 <main><img src="../../../assets/graphics/entrance-logo.png"><h1>Uni por um dia</h1></main>
 <script src="lib.js"></script>
 <script>
   // The tunnel of assets/event/hall/telao.png in flight. Depth is logarithmic: portal k sits at .98 * 1.23^k, so moving every
   // portal by whole steps lands on the same picture.
-  const SECONDS = 16, STEP = 1.23, WRAP = 16, TRAVEL = 48       // steps of the whole loop, a multiple of 4 (colours) and of WRAP
-  const OUT = 2.15, IN = 14.25, FIRST = 2.75, LAST = 14.0       // seconds: the title leaves and returns, the names run between
+  const SECONDS = 22, STEP = 1.23, WRAP = 16, TRAVEL = 48       // steps of the whole loop, a multiple of 4 (colours) and of WRAP
+  const OUT = 2.15, IN = 20.35, FIRST = 2.75, LAST = 14.0       // seconds: the title leaves and returns, the names run between
+  // Openings of the two films, titles only: [arrives, rests, leaves, gone]. The story is flown backwards, the other spins once around.
+  const STORY = [14.2, 15.05, 16.95, 17.5], ROUND = [17.4, 18.25, 20.0, 20.6], AMBER = '#ff9d2e', CYAN = '#22c8ff'
   const g = document.querySelector('canvas').getContext('2d'), W = 2048, H = 880, cx = W / 2, cy = H * .5, S = 1408 / 2048
   const stands = JSON.parse(new URLSearchParams(location.search).get('stands'))
   const BEAT = (LAST - FIRST) / stands.length
@@ -30,9 +36,9 @@
   // Speed of flight: calm under the title, a surge as it leaves and before it lands, a breath at every name.
   const bump = (s, at, width) => { const d = Math.abs(s - at); return Math.exp(-((Math.min(d, SECONDS - d) / width) ** 2)) }
   const speed = s => {
-    let v = .42 + .5 * smooth(span(s, 1.2, 3)) * (1 - smooth(span(s, 13.4, 15.4))) + 1.7 * bump(s, 2.75, .55) + 1.5 * bump(s, 13.95, .6)
+    let v = .42 + .5 * smooth(span(s, 1.2, 3)) * (1 - smooth(span(s, 19.4, 21.4))) + 1.7 * bump(s, 2.75, .55) + 1.1 * bump(s, 17.7, .4) + 1.5 * bump(s, 20.25, .55)
     for (let i = 1; i < stands.length; i++) v += .38 * bump(s, FIRST + BEAT * i, .2)
-    return v
+    return mix(v, -1.15, smooth(span(s, 13.8, 14.7)) * (1 - smooth(span(s, 16.6, 17.5))))
   }
   const N = 4096, table = [0]
   for (let i = 0; i < N; i++) table.push(table[i] + speed((i + .5) / N * SECONDS))
@@ -57,7 +63,7 @@
   }
 
   function tunnel(t, tint, power) {
-    const s = t * SECONDS, d = flown(t), rush = speed(s) / speed(0) - 1
+    const s = t * SECONDS, d = flown(t), rush = Math.max(0, Math.abs(speed(s)) / speed(0) - 1)
     g.setTransform(S, 0, 0, S, 0, 0)
     g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.shadowBlur = 0
     const bg = g.createRadialGradient(cx, cy, 0, cx, cy, W * .62)
@@ -97,6 +103,23 @@
     g.fillStyle = bed; g.fillRect(-1024, -1400, 2048, 2800); g.restore()
   }
 
+  /** A sphere of light turning behind the title and an orbit that closes the full circle in front of it. */
+  function orbit(s, shown, scale) {
+    if (shown < .004) return
+    const turn = ease.soft(span(s, ROUND[0] + .35, ROUND[2] - .15)), R = 392
+    g.save(); g.translate(cx, cy); g.scale(scale, scale); g.globalCompositeOperation = 'lighter'
+    const line = (color, width, alpha, path) => { for (const [k, share] of [[4.5, .12], [1, 1]]) { g.strokeStyle = color; g.lineWidth = width * k; g.globalAlpha = alpha * share * shown; g.beginPath(); path(); g.stroke() } }
+    for (let m = 0; m < 6; m++) { const c = Math.cos(m * Math.PI / 6 + turn * TAU + .3); line(CYAN, 3, .42, () => g.ellipse(0, 0, Math.abs(c) * R, R, 0, 0, TAU)) }
+    for (const v of [-.6, 0, .6]) line(CYAN, 3, .34, () => g.ellipse(0, R * Math.sin(v), R * Math.cos(v), R * Math.cos(v) * .16, 0, 0, TAU))
+    g.rotate(-.05); g.lineCap = 'round'
+    line('#8f7bff', 4, .5, () => g.ellipse(0, 0, 965, 318, 0, 0, TAU))
+    const from = Math.PI * .75, to = from + Math.max(.001, turn) * TAU
+    line('#b8ff4a', 13, 1, () => g.ellipse(0, 0, 965, 318, 0, from, to))
+    g.globalAlpha = shown; const x = 965 * Math.cos(to), y = 318 * Math.sin(to), head = g.createRadialGradient(x, y, 0, x, y, 74)
+    head.addColorStop(0, '#ffffff'); head.addColorStop(.2, 'rgba(210,255,140,.8)'); head.addColorStop(1, 'rgba(184,255,74,0)')
+    g.fillStyle = head; g.fillRect(x - 74, y - 74, 148, 148); g.restore()
+  }
+
   const title = document.querySelector('main'), steps = document.querySelector('#steps')
   const names = stands.map(([number, name, accent]) => {
     const row = document.createElement('div')
@@ -116,9 +139,22 @@
     const glide = k => clamp(k, -1, n) - 1 + ease.both(clamp((x - k) / move))
     const place = x < 0 ? -1 : x >= n ? n - 1 + ease.both(clamp((x - n) / move)) : glide(beat)
     const near = clamp(Math.round(place), 0, n - 1)
-    const inside = smooth(span(s, OUT + .2, FIRST + .5)) * (1 - smooth(span(s, LAST, IN + .5)))
-    const f = clamp(place, 0, n - 1), i = Math.floor(f), tint = blendHex(stands[i][2], stands[Math.min(n - 1, i + 1)][2], f - i)
-    tunnel(t, tint, inside)
+    const inside = smooth(span(s, OUT + .2, FIRST + .5)) * (1 - smooth(span(s, LAST - .1, LAST + .5)))
+    const f = clamp(place, 0, n - 1), i = Math.floor(f), accent = blendHex(stands[i][2], stands[Math.min(n - 1, i + 1)][2], f - i)
+    const during = ([a, b, c, d]) => smooth(span(s, a, b)) * (1 - smooth(span(s, c, d))), story = during(STORY), round = during(ROUND), all = inside + story + round
+    const tint = all ? blendHex(blendHex(accent, AMBER, story / (inside + story || 1)), CYAN, round / all) : accent
+    tunnel(t, tint, Math.min(1, all))
+
+    // Openings: the story comes from behind the viewer and sinks into the past; the other is born far away and flies by.
+    const fly = (row, [a, b, c, d], from, to) => {
+      const come = span(s, a, b), go = span(s, c, d), k = go > 0 ? mix(1, to, ease.in(go)) : mix(from, 1, ease.out(come))
+      const seen = smooth(clamp(come * 2.4)) * (1 - smooth(span(go, .3, 1))), soft = 16 * (1 - ease.out(clamp(come * 1.4))) + 16 * ease.in(go)
+      row.style.visibility = seen < .004 ? 'hidden' : 'visible'; row.style.opacity = seen
+      row.style.transform = `scale(${k * (1 + .035 * (to > 1 ? 1 : -1) * (span(s, b, c) - .5))})`; row.style.filter = soft > .05 ? `blur(${soft}px)` : 'none'
+      return [seen, k]
+    }
+    fly(document.querySelector('#story'), STORY, 2.3, .3)
+    orbit(s, ...fly(document.querySelector('#round'), ROUND, .3, 2.4))
 
     // Title: flies past the viewer, and comes back from the vanishing point.
     const gone = span(s, OUT, OUT + .95), back = span(s, IN, IN + 1.3)

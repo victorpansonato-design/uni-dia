@@ -1,27 +1,52 @@
 <!doctype html>
 <html lang="pt-BR">
-<!-- Testeira de estande, 2010 x 320. Parâmetros: ?n=01&name=Psicologia&accent=8b5cf6 -->
+<!-- Testeira de estande, 2010 x 320, 1 px = 1 mm. Parâmetros: ?n=01&name=Psicologia&accent=8b5cf6&courses=Psicologia|Psicopedagogia -->
 <meta charset="utf-8">
 <style>
   @font-face { font-family: Sora; src: url("../../../.work/fonts/Sora.ttf"); font-weight: 100 800; }
   * { margin: 0; box-sizing: border-box; }
   body { width: 2010px; height: 320px; background: #000; color: #fff; font-family: Sora; overflow: hidden; }
-  main { position: absolute; inset: 0; display: flex; align-items: center; gap: 52px; padding: 0 84px; }
+  main { position: absolute; inset: 0; display: flex; align-items: center; gap: 48px; padding: 0 72px; }
   .number { font-weight: 300; font-size: 150px; letter-spacing: -.05em; line-height: 1; color: var(--accent); font-feature-settings: "tnum"; }
-  .rule { width: 6px; height: 150px; border-radius: 3px; background: var(--accent); box-shadow: 0 0 26px var(--accent); flex: none; }
-  .name { font-weight: 600; font-size: 118px; letter-spacing: -.03em; line-height: 1; white-space: nowrap; }
+  .rule { width: 6px; height: 196px; border-radius: 3px; background: var(--accent); box-shadow: 0 0 26px var(--accent); flex: none; }
+  .name { font-weight: 600; font-size: 112px; letter-spacing: -.03em; line-height: 1; white-space: nowrap; width: max-content; }
+  .courses { margin-top: 26px; font-weight: 400; font-size: 37px; line-height: 50px; color: #c3c7d6; white-space: nowrap; }  /* capitals 26 mm tall */
+  .courses div { width: max-content; }
+  .courses i { font-style: normal; color: var(--accent); padding: 0 .38em; }
 </style>
-<main><div class="number"></div><div class="rule"></div><div class="name"></div></main>
+<main><div class="number"></div><div class="rule"></div><div><div class="name"></div><div class="courses"></div></div></main>
 <script>
   const q = new URLSearchParams(location.search), $ = s => document.querySelector(s);
   document.body.style.setProperty("--accent", "#" + (q.get("accent") ?? "8b5cf6"));
   $(".number").textContent = (q.get("n") ?? "1").padStart(2, "0");
   $(".name").textContent = q.get("name") ?? "Psicologia";
-  document.fonts.load("600 100px Sora").then(() => {
-    const el = $(".name"), room = 2010 - 84 - el.getBoundingClientRect().left;
-    let size = 118;
-    while (el.scrollWidth > room && size > 60) el.style.fontSize = --size + "px", el.getBoundingClientRect();
+  const courses = (q.get("courses") ?? "").split("|").filter(Boolean), box = $(".courses");
+  // One line when it fits, else the break that leaves the first line the longer of two balanced ones.
+  const set = lines => box.replaceChildren(...lines.map(line => {
+    const div = document.createElement("div");
+    line.forEach((c, i) => { if (i) { const dot = document.createElement("i"); dot.textContent = "·"; div.append(dot); } div.append(c); });
+    return div;
+  }));
+  const widths = () => [...box.children].map(d => d.getBoundingClientRect().width);
+  Promise.all([document.fonts.load("600 100px Sora"), document.fonts.load("400 37px Sora")]).then(() => {
+    const el = $(".name"), room = 2010 - 72 - el.getBoundingClientRect().left;
+    let size = 112;
     while (el.getBoundingClientRect().width > room && size > 60) el.style.fontSize = --size + "px";
+    if (!courses.length) box.remove();
+    else {
+      set([courses]);
+      if (widths()[0] > room) {
+        let best = null;
+        for (let k = 1; k < courses.length; k++) {
+          const lines = [courses.slice(0, k), courses.slice(k)]; set(lines);
+          const [a, b] = widths(), cost = Math.max(a, b) + (b > a ? 60 : 0);
+          if (!best || cost < best.cost) best = { cost, lines };
+        }
+        set(best.lines);
+      }
+      const over = Math.max(...widths()) - room;
+      if (over > 0) console.log("ERROR courses too wide by", over, courses[0]);
+    }
     document.body.dataset.ready = "1";
   });
 </script>

@@ -57,7 +57,7 @@ try {
     const pack = (rate, target = out) => ffmpeg([...input, '-vf',
       `scale=${w}:${h}:flags=lanczos+accurate_rnd+full_chroma_int:in_color_matrix=bt601:in_range=pc:out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709`,
       '-c:v', 'libx264', '-preset', 'medium', '-profile:v', 'high', ...rate, '-aq-mode', '3', '-colorspace', 'bt709', '-color_primaries', 'bt709',
-      '-color_trc', 'bt709', '-color_range', 'tv', '-threads', '4', '-an', ...target === out ? ['-movflags', '+faststart', out] : ['-f', 'null', target]])
+      '-color_trc', 'bt709', '-color_range', 'tv', '-threads', '3', '-an', ...target === out ? ['-movflags', '+faststart', out] : ['-f', 'null', target]])
     // Constant quality when it fits the budget, otherwise two passes that spend the budget where the motion is.
     let how = 'crf ' + (film.crf ?? 21)
     if (!film.twoPass) pack(['-crf', String(film.crf ?? 21)])

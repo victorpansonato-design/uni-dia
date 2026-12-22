@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image, ImageFilter
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "blender/event"))
 ROOT = Path(__file__).resolve().parents[3]
-from palettes import PALETTES
+from palettes import PALETTES, RAMPS
 sheets = {}
 for sid, colors in PALETTES.items():
     a = np.zeros((512, 512, 3), np.uint8)               # upper half colours, lower half small pictures
@@ -33,5 +33,13 @@ s = np.sin(2 * a + 26 * np.sqrt(r + .01))
 d = np.where((s > 0)[..., None], [245, 242, 255], [30, 14, 74])
 sheets["s01"][256:, :256] = np.asarray(Image.fromarray(np.uint8(d)).resize((256, 256), Image.LANCZOS))
 sheets["s03"][256:448, :256] = np.asarray(Image.open(ROOT / "assets/event/s03/meter.png").convert("RGB").resize((256, 192)))
+for sid, ramps in RAMPS.items():
+    for i, tones in enumerate(ramps.values()):
+        t = np.linspace(-.02, 1.02, 256)
+        c = np.array([[int(h[k:k + 2], 16) for k in (1, 3, 5)] for h in tones], float)
+        sheets[sid][256 + 32 * i:288 + 32 * i, 256:] = np.column_stack([np.interp(t, (0, .5, 1), c[:, k]) for k in range(3)]).round()
+metal = np.zeros((64, 128, 3), np.uint8)                # left steel, right gold: one material for both metals of stand 3
+metal[:, :64], metal[:, 64:] = (201, 204, 209), (232, 172, 62)
+Image.fromarray(metal).save(ROOT / "assets/event/s03/metal.png")
 for sid, a in sheets.items():
     Image.fromarray(a).save(ROOT / f"assets/event/{sid}/palette.png")

@@ -30,7 +30,9 @@ def booth(ctx, s):
     for u in spots:
         b.lathe((u, low + .001, d - .095), (0, -1, 0), [(.040, 0), (.040, .005), (.030, .005), (.027, -.012)], dark, 16)
     if (s.art / "wall.png").exists():
-        b.decal((w / 2, (h - .05) / 2, .062), (1, 0, 0), (0, 1, 0), s.picture("wall", "wall.png", rough=.6), (w - .07, h - .05))
+        art = s.picture("wall", "wall.png", rough=.9)
+        art.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = .15        # matt print: blacks stay black
+        b.decal((w / 2, (h - .05) / 2, .062), (1, 0, 0), (0, 1, 0), art, (w - .07, h - .05))
     s.add(b, reflect=True)
 
     e = s.batch("edges")
@@ -51,7 +53,7 @@ def booth(ctx, s):
         s.lamp((u, low - .02, d - .1), (u, .9, .42), power=170, color="#fff1de", size=.03, angle=74, soft=.8)
     # Strip hidden behind the header, as wide as the panel: white with a little of the accent, so every wall art reads.
     accent = [int(s.accent[i:i + 2], 16) for i in (1, 3, 5)]
-    strip(s, (w / 2, low + .02, d - .30), (w / 2, .95, .06), 40, "#%02x%02x%02x" % tuple(round(.82 * 255 + .18 * c) for c in accent), w * .86)
+    strip(s, (w / 2, low + .02, d - .30), (w / 2, .95, .06), 20, "#%02x%02x%02x" % tuple(round(.82 * 255 + .18 * c) for c in accent), w * .86)
     strip(s, (w / 2, h - .07, .20), (w / 2, 1.2, .06), 5, s.accent, w * .9)
 
 

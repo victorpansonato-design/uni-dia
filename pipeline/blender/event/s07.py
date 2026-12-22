@@ -5,6 +5,63 @@ import numpy as np
 
 from room.context import fillet
 
+GLOW = {"signal": (.25, .5), "lamps": (.75, .5)}           # halves of glow.png
+
+
+class Glow:
+    """Everything that shines, in one batch and one material: `signal` blue or `lamps` amber."""
+
+    def __init__(self, s):
+        self.batch, self.sheet = s.batch("lighting"), s.picture("glow", "glow.png", 3)
+
+    def __getattr__(self, shape):
+        def draw(*args, **kw):
+            uvs = self.batch.uvs
+            first = len(uvs)
+            tone = next(a for a in args if isinstance(a, str))
+            getattr(self.batch, shape)(*[self.sheet if a is tone else a for a in args], **kw)
+            for i in range(first, len(uvs)):
+                uvs[i] = np.tile(GLOW[tone], (len(uvs[i]), 1))
+        return draw
+
+
+def controller(b, light, white, dark, bronze, blue, warm):
+    """Small programmable controller on a DIN rail, wired to the demonstration board."""
+    x, y, z, lean = .665, .945, .640, np.radians(-14)
+    up, out = np.array((0, cos(lean), sin(lean))), np.array((0, -sin(lean), cos(lean)))
+    at = lambda u, v, w: np.array((x+u, y, z)) + up*v + out*w
+    turn = (-14, 0, 0)
+    b.box(at(0,0,0), (.226,.146,.010), dark, .003, rotation=turn)
+    for u in (-.085,.085):
+        b.box((x+u,.866,.655), (.018,.010,.090), dark)
+        b.tube((x+u,.871,.618), at(u,-.03,-.004), .005, bronze, 8)
+    for v in (-.0155,.0155):
+        b.box(at(0,v,.009), (.212,.004,.008), bronze, rotation=turn)
+    b.box(at(0,0,.0065), (.212,.034,.003), bronze, rotation=turn)
+    def module(u, width, height, material):
+        b.box(at(u,0,.026), (width,height,.030), material, .002, rotation=turn)
+        b.box(at(u,0,.044), (width,height*.52,.012), material, .002, rotation=turn)
+        for v in (-.40,.40):
+            b.box(at(u,v*height,.0415), (width*.9,.010,.003), dark, rotation=turn)
+            for i in range(max(1,int(width/.011))):
+                b.tube(at(u+(i-(int(width/.011)-1)/2)*.0108,v*height,.042), at(u+(i-(int(width/.011)-1)/2)*.0108,v*height,.0446), .0028, bronze, 8)
+    module(-.088,.022,.082,white)
+    module(-.064,.022,.082,white)
+    for u in (-.088,-.064):
+        b.box(at(u,.004,.054), (.009,.018,.010), dark, .0015, rotation=(14,0,0))
+    module(0,.094,.094,white)
+    b.box(at(-.012,.004,.0505), (.052,.028,.002), dark, rotation=turn)
+    light.box(at(-.012,.004,.0518), (.044,.020,.0008), blue, rotation=turn)
+    for i in range(4):
+        light.box(at(.024+.006*(i%2),.012-.008*(i//2),.0508), (.0035,.0035,.001), blue if i else warm, rotation=turn)
+    module(.078,.050,.094,dark)
+    for i in range(6):
+        light.box(at(.066+.012*(i%3),.010-.014*(i//3),.0508), (.0045,.0045,.001), warm if i in (0,4) else blue, rotation=turn)
+    # wiring loom up to the board
+    for i,(u,material) in enumerate(((-.028,white),(-.006,bronze),(.016,white))):
+        a = at(u,.041,.043)
+        b.sweep([a, a+up*.018+out*.010, a+up*.034-out*.012, (x+u*.8,1.012,.560), (x-.02+u*.6,1.000,.470), (x-.03+u*.5,.985,.440)], .0022, material, 6)
+
 
 def canopy(b, material, rng, origin, size):
     """Tiny folded leaves around a twig, batched as closed six-vertex solids."""
@@ -23,7 +80,8 @@ def canopy(b, material, rng, origin, size):
         for i in range(4):
             left, right = base+2+i, base+2+(i+1)%4
             faces.extend([(base,left,right),(base+1,right,left)])
-    b.mesh(vertices,normals,faces,material)
+    tone = ((int(rng.random()*4)+.5)/4,.10)
+    b.mesh(vertices,normals,faces,material,[tone]*len(vertices))
 
 
 def speaker(b, light, fabric, dark, white, blue):
@@ -105,13 +163,14 @@ def interiors(b, light, white, dark, bronze, warm):
 
 
 def build(s):
-    b, light = s.batch("home"), s.batch("lighting")
+    b, light = s.batch("home"), Glow(s)
     dark = s.paint("ink", "#192536", rough=.33)
-    white = s.paint("porcelain", "#d7d5cb", rough=.38)
+    white = s.paint("porcelain", "#a9a69c", rough=.5)
     bronze = s.paint("bronze", "#b77847", rough=.35, metal=.36)
-    leaves = s.paint("foliage", "#45734b", rough=.78)
-    blue = s.paint("signal", "#459aff", glow=3)
-    warm = s.paint("lamps", "#ffbc6e", glow=1.6)
+    leaves = s.picture("garden", "garden.png", rough=.95)
+    blue, warm = "signal", "lamps"
+    glass = s.paint("glass", "#7a5c38", rough=.04, alpha=.22)
+    bulbs = s.batch("bulbs")
     # Recessed toe kick and finger-jointed front screen
     b.span((.24, 0, .18), (1.81, .11, .75), dark, .015)
     b.span((.15, .1, .135), (1.9, .802, .794), dark, .018)
@@ -131,26 +190,45 @@ def build(s):
         b.box((x, .9, .395), (.033, .081, .046), bronze)
         b.box((x, .871, .4), (.103, .02, .23), dark)
     for x in (.225, .428, .631):
+        closed = x < .6                                    # the garden circuit waits for the visitor: loose cable, lamp off
         for z, r, material in [(.438, .043, bronze), (.448, .038, dark), (.463, .032, blue)]:
-            (light if material == blue else b).tube((x, 1.101, z), (x, 1.101, z+.018), r, material, 28, bevel=.002)
+            lit = material == blue and closed
+            (light if lit else b).tube((x, 1.101, z), (x, 1.101, z+.018), r, material if lit or material != blue else white, 28, bevel=.002)
         for sign in [-1, 1]:
             u = x + sign*.0616
             for y in (1.1527, 1.2227):
                 b.tube((u, y, .438), (u, y, .454), .009, bronze, 12)
-                b.tube((u, y, .45), (u, y, .471), .006, dark, 12)
+                if closed or sign == 1 or y > 1.2:
+                    b.tube((u, y, .45), (u, y, .471), .006, dark, 12)
+            if not closed and sign == -1:
+                hang = [(u,1.2227,.468),(u-.004,1.222,.492),(u-.014,1.200,.508),(u-.020,1.160,.508),(u-.020,1.115,.502),(u-.016,1.085,.496)]
+                b.sweep(fillet(hang,.02,3), .0037, white)
+                b.tube(hang[-1], (u-.015,1.058,.494), .006, dark, 12)
+                b.tube((u-.015,1.058,.494), (u-.015,1.042,.494), .0032, bronze, 10)
+                continue
             b.sweep([(u+.013*sign*sin(i*pi/10), 1.1877+.035*cos(i*pi/10), .467+.055*sin(i*pi/10))
                      for i in range(11)], .0037, bronze if sign==1 else white)
         b.tube((x, 1.26, .438), (x, 1.26, .49), .031, dark, 24, bevel=.004)
         for y in (1.273, 1.281, 1.289):
             b.tube((x, y, .481), (x, y+.004, .481), .021, bronze, 20)
-        light.lathe((x, 1.293, .481), (0, 1, 0),
-                    [(0,0), (.019,0), (.02,.012), (.031,.027), (.038,.042),
-                     (.038,.055), (.033,.068), (.021,.079), (.01,.083), (0,.084)], warm, 28)
+        bulbs.lathe((x, 1.293, .481), (0, 1, 0),
+                    [(.019,0), (.02,.012), (.031,.027), (.038,.042),
+                     (.038,.055), (.033,.068), (.021,.079), (.01,.083), (0,.084)], glass, 28)
+        # stem, posts and hairpin filament
+        b.lathe((x,1.293,.481), (0,1,0), [(.017,0),(.017,.003),(.006,.008),(.004,.022),(0,.023)], white, 14)
+        for side in (-1,1):
+            b.tube((x+side*.003,1.312,.481), (x+side*.017,1.338,.481), .0010, bronze, 6)
+        coil = [(x-.017+.0068*i, 1.338+(.024 if i%2 else 0), .481) for i in range(6)]
+        (light if closed else b).sweep(coil, .0030 if closed else .0014, warm if closed else bronze, 6)
+        if closed:
+            s.lamp((x,1.340,.560), (x,1.325,.438), power=2.2, color="#ffb765", size=.03, angle=120)
     speaker(b,light,print_sheet,dark,white,blue)
+    controller(b,light,white,dark,bronze,blue,warm)
 
     # Two-storey scale model. Beneath the projecting slab, each bay is independently lit.
     b.span((.8,.861,.169), (1.925,.898,.827), dark, .007)
-    b.span((.807,.898,.177), (1.918,.905,.82), leaves)
+    b.span((.807,.898,.177), (1.918,.9035,.82), dark, skip="-y")
+    b.quad((.810,.905,.817),(1.915,.905,.817),(1.915,.905,.180),(.810,.905,.180), leaves, [(.002,.225),(.998,.225),(.998,.998),(.002,.998)])
     b.span((.85,.905,.207), (1.82,.932,.596), white)
     b.span((.86,.932,.232), (1.811,1.128,.337), white)
     for a,c in ((.86,.91),(1.24,1.39),(1.767,1.811)):
@@ -200,17 +278,18 @@ def build(s):
     for x in (1.189,1.432):
         for z in (.649,.777):
             b.tube((x,.905,z), (x,.951,z), .009, dark, 12)
-            light.tube((x,.951,z), (x,.969,z), .009, warm, 12)
+            b.tube((x,.951,z), (x,.969,z), .009, white, 12)              # off, as the garden circuit is open
             b.tube((x,.969,z), (x,.972,z), .01, dark, 12)
     rng = Random(7)
     for x,z,h in [(.9,.705,.23), (1.039,.741,.13), (1.757,.731,.172), (1.861,.626,.224)]:
         b.tube((x,.905,z), (x,.905+h*.8,z), .008, bronze, 10)
-        for i in range(13):
+        for i in range(11):
             a, r = i*2.4, h*rng.uniform(.09,.2)
-            top = (x+r*cos(a),.905+h*(.56+.036*i),z+r*sin(a))
+            top = (x+r*cos(a),.905+h*(.56+.042*i),z+r*sin(a))
             b.tube((x,.905+h*.45,z), top, .002, bronze, 6)
-            k = h*rng.uniform(.1,.204)
+            k = h*rng.uniform(.12,.212)
             canopy(b, leaves, rng, top, k)
     s.add(b)
-    s.add(light, lightmap=False, emissive=True, reflect=True)
+    s.add(light.batch, lightmap=False, emissive=True, reflect=True)
+    s.add(bulbs, lightmap=False)
     s.lamp((1.69, 1.98, .822), (1.42, 1.17, .54), power=8, color="#ffebce")

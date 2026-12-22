@@ -11,8 +11,9 @@ const root = resolve(import.meta.dirname, "../../..");
 const jobs = [];
 const plan = JSON.parse(readFileSync(resolve(root, "data/event.plan.json"), "utf8"));
 if (process.argv[2] === "headers") {
+  const courses = JSON.parse(readFileSync(resolve(import.meta.dirname, "cursos.json"), "utf8"));       // from docs/evento.md
   for (const s of plan.stands) {
-    const query = new URLSearchParams({ n: s.number, name: s.name, accent: s.accent.slice(1) });
+    const query = new URLSearchParams({ n: s.number, name: s.name, accent: s.accent.slice(1), courses: courses[s.id].join("|") });
     jobs.push([pathToFileURL(resolve(root, "assets/event/_modelo/header.html")) + "?" + query, `assets/event/${s.id}/header.png`, 2010, 320]);
   }
 } else if (process.argv[2] === "hall") {

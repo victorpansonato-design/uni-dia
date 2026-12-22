@@ -63,3 +63,21 @@ for y in range(803, 1120, 5):
         d.line((x+offset, y, x+offset+2, y+2), "#495264", 2)
         d.line((x+offset+1, y+3, x+offset+3, y+1), "#252e40", 2)
 sheet.save(OUT / "panel.png")
+
+# Garden: mown grass above, leaf tones in the strip below. One material for lawn and trees.
+from random import Random
+rng = Random(3)
+grass = Image.new("RGB", (512, 512), "#1d3318")
+d = ImageDraw.Draw(grass)
+tones = ["#1a2f15", "#223c1b", "#2a4a20", "#335726", "#3d632c"]
+for i in range(15000):
+    x, y, h = rng.uniform(0, 512), rng.uniform(0, 400), rng.uniform(3, 7)
+    d.line((x, y, x+rng.uniform(-2, 2), y-h), tones[min(4, int(abs(rng.gauss(1.7, 1))))], 1)
+for i, c in enumerate(["#1f3a1c", "#2a4b24", "#37592b", "#456a34"]):
+    d.rectangle((i*128, 400, i*128+127, 511), c)
+grass.save(OUT / "garden.png")
+
+# Emission colours of everything that shines (glow 3): signal blue and lamp amber.
+glow = Image.new("RGB", (32, 16), "#459aff")
+glow.paste("#c18c51", (16, 0, 32, 16))
+glow.save(OUT / "glow.png")

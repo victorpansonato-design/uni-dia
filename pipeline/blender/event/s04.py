@@ -4,11 +4,12 @@ import math
 import numpy as np
 
 from room.context import unit
-from room.parts import Frame, rrect, turn
+from room.parts import Frame, rrect, spline, turn
 
 from .craft import Craft
 
 PAINTS = {
+    "corian": ("#918c83", .30, 0),
     "enamel": ("#f4efe2", .16, 0), "plaque": ("#c2187a", .25, 0), "gum": ("#d9727b", .28, 0), "tongue": ("#c04a56", .34, 0),
     "acrylic": ("#e88f98", .22, 0), "teal": ("#14b8a6", .3, 0), "bristle": ("#f7fbfb", .55, 0), "mint": ("#7fe3d5", .5, 0),
     "sugar": ("#fbfaf6", .8, 0), "cola": ("#b3121d", .22, .3), "juice": ("#f28a1c", .4, 0), "leaf": ("#3f9a3a", .5, 0),
@@ -311,7 +312,9 @@ def build(s):
     tail = touch + unit(np.array([-.72, .16, .66]))
     brush(b, touch - unit(into) * .001, tail, into, 3.0)
     rest = touch + unit(tail - touch) * .33 - unit(into) * .06
-    b.lathe((rest[0], top, rest[2]), (0, 1, 0), [(.036, 0), (.036, .006), (.005, .009), (.004, .02), (.004, rest[1] - top - .012)], "brass", 32)
+    foot = min(rest[2], .64 - .036 - .014)                    # the base stays on the counter, the stem reaches out to the handle
+    b.lathe((rest[0], top, foot), (0, 1, 0), [(.036, 0), (.036, .006), (.005, .009), (0, .010)], "brass", 32)
+    b.sweep(spline([(rest[0], top + .008, foot), (rest[0], (top + rest[1]) / 2, foot), (rest[0], rest[1] - .021, rest[2])], 4), .004, "brass", 10, smooth=True)
     # Practice brushes in a glass and the bottle of disclosing agent.
     cu, cd = .20, .44
     g.lathe((cu, top, cd), (0, 1, 0), [(0, .004), (.036, .004), (.041, .105)], glass, 36)

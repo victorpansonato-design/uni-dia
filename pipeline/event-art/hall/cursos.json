@@ -1,0 +1,14 @@
+{
+  "s01": ["Psicologia", "Psicopedagogia"],
+  "s02": [],
+  "s03": ["Enfermagem", "Biomedicina", "Farmácia", "Ciências Biológicas", "Biotecnologia"],
+  "s04": ["Odontologia", "Nutrição", "Estética e Cosmética"],
+  "s05": ["Educação Física", "Fisioterapia", "Fonoaudiologia", "Terapia Ocupacional"],
+  "s06": ["Engenharia Civil", "Arquitetura e Urbanismo", "Design de Interiores", "Engenharia de Produção", "Engenharia Mecânica", "Engenharia Química"],
+  "s07": ["Engenharia Elétrica", "Controle e Automação", "Automação Industrial", "Internet das Coisas", "Energias Renováveis"],
+  "s08": ["Ciência da Computação", "Engenharia de Software", "Engenharia em IA", "ADS", "Segurança da Informação", "Ciência de Dados", "Jogos Digitais"],
+  "s09": ["Direito", "Relações Internacionais", "Ciência Política", "Serviço Social"],
+  "s10": ["Publicidade e Propaganda", "Design Gráfico", "Produção Multimídia", "Creator e Digital Influencer", "Marketing Digital", "Relações Públicas"],
+  "s11": ["Administração", "Ciências Contábeis", "Ciências Econômicas", "Comércio Exterior", "Logística", "Gestão"],
+  "s12": ["Pedagogia", "Letras", "Licenciaturas"]
+}

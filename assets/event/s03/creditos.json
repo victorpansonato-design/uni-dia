@@ -1,6 +1,6 @@
 [
   {"nome": "Microscópio", "arquivo": ".work/models/industrial_microscope", "origem": "Poly Haven, https://polyhaven.com/a/industrial_microscope", "licenca": "CC0", "alteracoes": "texturas reduzidas"},
-  {"nome": "Coração", "arquivo": "heart.npz", "origem": "BodyParts3D, https://dbarchive.biosciencedbc.jp/en/bodyparts3d/", "licenca": "CC BY 4.0", "credito": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International", "alteracoes": "peças unidas, malha refeita e reduzida, cores próprias"},
+  {"nome": "Coração", "arquivo": "heart.npz", "origem": "BodyParts3D, https://dbarchive.biosciencedbc.jp/en/bodyparts3d/", "licenca": "CC BY 4.0", "credito": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International", "alteracoes": "peças unidas, malha refeita e reduzida, cores próprias; tronco pulmonar, ramos do arco e coronárias são modelagem própria, ilustrativa"},
   {"nome": "Manequim, estetoscópio, glicosímetro e imagem da lâmina", "origem": "modelagem e síntese próprias (pipeline/event-art/s02/sculpt.py e s03)", "licenca": "do projeto", "observacao": "A imagem da lâmina é uma ilustração gerada, não é uma fotografia."},
   {"nome": "Sora e Inter", "origem": ".work/fonts", "licenca": "SIL OFL 1.1"}
 ]

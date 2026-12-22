@@ -14,9 +14,9 @@ from room.context import ROOT, linear
 ART = ROOT / "assets/event/hall"
 LEDS = ("blue", "violet", "lime", "line", "white", "warm", "ice", "off")          # flat columns of leds.png
 WASHES, ATLAS = ("blue", "violet", "lime"), 20                                    # then washes four columns wide
-TINT = {"blue": "#2a5cff", "violet": "#7a2cff", "lime": "#a4ff3c", "white": "#fff1de", "warm": "#ffa050"}
+TINT = {"blue": "#2a5cff", "violet": "#7a2cff", "lime": "#a4ff3c", "white": "#fff1de", "warm": "#ffa050", "ember": "#ff7a30"}
 RHYTHM = ("violet", "blue", "blue", "lime", "blue", "violet", "blue")             # posts from the entrance to the LED wall
-POST = .075
+POST, LED = .075, .018                            # section of the posts and width of their light line
 
 
 def rgb(value):
@@ -158,14 +158,12 @@ class Hall:
         self.bar((x0 - .1, .058, cz + .10), (x1 + .1, .068, cz + .112), "line")
         for k in range(5):
             lamp("SPOT", (x0 + w * (k + .5) / 5, .03, cz + .5), (x0 + w * (k + .5) / 5, .45, cz + .16), 14, ("violet", "blue")[k % 2], .03, 110, 1.)
-        # Warm grazing light on the bricks, from the floor and from the grid.
+        # Ember light grazing the bricks from the floor only: deep orange below, dark towards the ceiling.
         for a, c in ((-W, x0), (x1, 0)):
             m = (a + c) / 2
             self.bar((a + .12, .012, -L + .10), (c - .16, .024, -L + .125), "warm")
             for u in (-.22, .22):
-                lamp("SPOT", (m + u, .06, -L + .16), (m + u, 2.6, -L + .02), 60, "warm", .02, 80)
-                lamp("SPOT", (m + u, 2.78, -L + .30), (m + u, .6, -L), 75, "warm", .02, 90)
-            lamp("SPOT", (m, .1, -L + .7), (m, 1.4, -L), 45, "violet" if a < -3 else "blue", .03, 84, 1.)
+                lamp("SPOT", (m + u, .05, -L + .20), (m + u, 1.9, -L), 13, "ember", .02, 84, 1.)
         lamp("AREA", (cx, cy, cz + .03), (cx, cy, 0), 60, "#6a55ff", w, length=h)
 
     # Ceiling ---------------------------------------------------------------------------------------------------------
@@ -308,8 +306,12 @@ class Hall:
             for k, tint in enumerate(RHYTHM):
                 z = self.near - k * self.pitch
                 z += .03 if k == 0 else 0
-                b.span((x - out * .07, 0, z - p), (x + out * .012, self.low if 0 < k < 6 else self.height, z + p), self.lacquer, .005, skip="-y")
-                face, h = x + out * .0135, .027
+                top = self.low if 0 < k < 6 else self.height
+                # Dark extrusion with a slim LED at the bottom of a groove, not a lit face: it keeps its shape from the side.
+                b.sweep([(x, 0, z), (x, top, z)], material=self.lacquer, up=(out, 0, 0), caps=False,
+                        profile=[(-p, -.07), (p, -.07), (p, .008), (p - .004, .012), (LED / 2, .012), (LED / 2, .003),
+                                 (-LED / 2, .003), (-LED / 2, .012), (.004 - p, .012), (-p, .008)])
+                face, h = x + out * .0036, LED / 2 - .0002
                 quad = [(face, .05, z + h), (face, .05, z - h), (face, self.height - .04 if k in (0, 6) else self.low - .03, z - h),
                         (face, self.height - .04 if k in (0, 6) else self.low - .03, z + h)]
                 self.glow(quad if out > 0 else [quad[1], quad[0], quad[3], quad[2]], tint, fade=True)
@@ -322,10 +324,8 @@ class Hall:
                         a, c = (back, x - out * .07) if (q > 0) == (out > 0) else (x - out * .07, back)
                         f = z + q * .0185
                         self.wash([(a, y0, f), (c, y0, f), (c, y1, f), (a, y1, f)], tint)
-                for q in (-1, 1):                  # broad wash climbing the fins on both sides of the post
-                    if 0 < k < 6:
-                        lamp("SPOT", (x - out * .30, .05, z + q * .22), (x - out * 1.0, 1.6, z + q * .036), 20, tint, .03, 82, 1.)
-                # and the frieze over the stands
+                # No coloured lamp points into the stands: it stained gowns and counters. The blades carry the colour.
+                # Frieze over the stands.
                 lamp("SPOT", (x - out * .9, 2.52, z), (x - out * 1.32, 2.86, z), 40, tint, .02, 120, 1.)
             # Continuous line of light over the headers: it draws the perspective to the LED wall.
             y = self.height + .004
@@ -333,8 +333,11 @@ class Hall:
         # Washes climbing the slatted walls at the entrance and beside the LED wall.
         for x, side in ((-self.W, 1), (0, -1)):
             for z, tint in ((-.35, "blue"), (-1.05, "violet"), (self.far - .35, "blue"), (self.far - .85, "lime" if side > 0 else "violet")):
-                lamp("SPOT", (x + side * .13, .05, z), (x + side * .02, 2.3, z), 300, tint, .02, 66, .9)
-                lamp("SPOT", (x + side * .5, .08, z), (x, 1.5, z), 130, tint, .03, 80, 1.)
+                by_brick = z < self.far - .6       # turned away from the bricks, which keep their own colour
+                lean = .34 if by_brick else 0
+                lamp("SPOT", (x + side * .13, .05, z), (x + side * .02, 2.3, z + lean), 130 if by_brick else 300, tint, .02, 44 if by_brick else 66, .9)
+                if not by_brick:
+                    lamp("SPOT", (x + side * .5, .08, z), (x, 1.5, z), 130, tint, .03, 80, 1.)
                 b.lathe((x + side * .13, 0, z), (0, 1, 0), [(.05, 0), (.05, .05), (.044, .055), (.044, .048)], self.black, 14)
                 self.disc(np.array([x + side * .13, .05, z]), np.array([0, 1., 0]), .044, tint)
         # Lines of light across the grid, one per pair of stands.

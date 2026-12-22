@@ -30,8 +30,35 @@ def stethoscope(k, chest, normal, skin):
             b.lathe(pts[-1], d / np.linalg.norm(d), [(.0045, -.004), (.0075, .002), (.0065, .010), (0, .014)], flat, 14)
 
 
+class Metals:
+    """Steel and gold in one material, so the trophy costs no draw call: the picture has steel on the left and gold on the right."""
+
+    def __init__(self, k):
+        self.k, self.gold = k, set()
+        k.steel = k.s.picture("metal", "metal.png", rough=.24)
+        k.steel.node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = 1
+
+    def __enter__(self):
+        self.first = len(self.k.b.uvs)
+        return self.k.steel
+
+    def __exit__(self, *_):
+        self.gold.update(range(self.first, len(self.k.b.uvs)))
+
+    def done(self):
+        b, face = self.k.b, 0
+        slot = b.slot(self.k.steel)
+        for i, uv in enumerate(b.uvs):
+            metal, loops = b.slots[face] == slot, 0
+            while loops < len(uv):
+                loops, face = loops + len(b.faces[face]), face + 1
+            if metal:
+                b.uvs[i] = np.tile((.75 if i in self.gold else .25, .5), (len(uv), 1))
+
+
 def build(s):
     k = Kit(s)
+    gold = Metals(k)
     b, mid = k.b, s.width / 2
     top = k.cabinet(.06, s.width - .06, .07, .54, doors=4, front="ocean")
     front = k.cabinet(mid - .36, mid + .36, .54, .86, top, doors=2, front="ocean")
@@ -75,14 +102,19 @@ def build(s):
 
     # right: video, prize and the glucose test
     k.monitor("video", "video.png", (1.745, 1.610, .11), .44)
-    with k("gold") as flat:
+    with gold as flat:
         o = np.array((1.86, top, .20))
-        b.lathe(o, (0, 1, 0), [(0, 0), (.060, 0), (.060, .035), (.048, .042), (.017, .065), (.012, .100), (.020, .118), (.058, .160), (.074, .255), (.070, .255), (.052, .162), (0, .140)], flat, 40)
+        b.lathe(o, (0, 1, 0), [(0, 0), (.060, 0), (.060, .035), (.048, .042), (.017, .065), (.012, .100), (.020, .118), (.058, .160), (.074, .255), (.070, .255), (.052, .162), (.030, .146), (0, .140)], flat, 32)
         for side in (-1, 1):
-            b.sweep(curve([o + (side * .070, .236, 0), o + (side * .110, .230, 0), o + (side * .106, .178, 0), o + (side * .056, .154, 0)], 16), .0052, flat, 8)
+            b.sweep(curve([o + (side * .070, .236, 0), o + (side * .110, .230, 0), o + (side * .106, .178, 0), o + (side * .056, .154, 0)], 16), .0052, flat, 10)
     b.lathe((1.63, top, .20), (0, 1, 0), [(0, 0), (.062, 0), (.062, .012), (0, .014)], k.lacquer, 36)
     b.tube((1.63, top + .012, .20), (1.63, top + .10, .20), .005, k.steel, 10)
-    k.mesh("heart.npz", (1.63, top + .075, .20), 1.25, turn=12, colors=("heart", "vessel"))
+    at, size, a = np.array((1.63, top + .075, .20)), 1.08, math.radians(12)
+    k.mesh("heart.npz", at, size, turn=12, colors=("heart", "vessel", "vein"))
+    data, r = np.load(s.art / "heart.npz"), np.array([[math.cos(a), 0, math.sin(a)], [0, 1, 0], [-math.sin(a), 0, math.cos(a)]])
+    for i, name in enumerate(sorted(f for f in data.files if f.startswith("path"))):      # coronary arteries
+        with k("vessel") as flat:
+            b.sweep(data[name] * size @ r.T + at, (.0027, .0019, .0019, .0027, .0019)[i], flat, 6)
     with k("white") as flat:
         b.span((1.46, top, .345), (1.95, top + .010, .525), flat, .004, skip="-y")
     c = np.array((1.565, top + .060, .435))
@@ -125,6 +157,7 @@ def build(s):
                 ex = np.array((math.cos(a), 0, -math.sin(a))) * e
                 p = np.array((x, y0 + h, z))
                 b.sweep(curve([p, p + ex * .026 + (0, .026, 0), p + ex * .042 + (0, .012, 0), p], 14), .004, flat, 6)
+    gold.done()
     k.done()
     s.lamp((mid - .55, 2.10, 1.25), (mid, 1.22, d), power=75, color="#fff1e4", size=.04, angle=24)
     s.lamp((mid + .60, 2.08, 1.20), (mid, 1.22, d), power=40, color="#fff6ee", size=.04, angle=24)

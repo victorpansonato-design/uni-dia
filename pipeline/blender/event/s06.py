@@ -9,6 +9,7 @@ from room.parts import Frame, circle, rrect, spline, turn
 from .craft import Craft
 
 PAINTS = {
+    "corian": ("#918c83", .30, 0),
     "pasta": ("#e8bd62", .45, 0), "glue": ("#f5dfa4", .25, 0), "slab": ("#f4f4f1", .45, 0), "asphalt": ("#34373d", .8, 0), "lawn": ("#5f7f3b", .85, 0),
     "tree": ("#3f6b34", .8, 0), "tree-2": ("#7f9a45", .8, 0), "bark": ("#5b3d28", .8, 0), "iron": ("#1c2027", .4, .4), "yellow": ("#facc15", .38, 0),
     "blue": ("#1f6feb", .35, 0), "sofa": ("#3f6e8c", .8, 0), "linen": ("#ece4d6", .85, 0), "terra": ("#c06a45", .7, 0), "car": ("#c62828", .25, .2),

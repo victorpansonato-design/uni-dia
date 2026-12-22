@@ -9,12 +9,12 @@ def build(s):
     b = s.batch("Play")
     glass = s.batch("Hourglass")
     leds = s.batch("Apron")
-    ivory = s.paint("ivory","#fff0cf",rough=.35)
+    counter = s.paint("limestone","#857b6b",rough=.73,specular=.24)
     dark = s.paint("marine","#142442",rough=.33)
     gold = s.paint("gold","#e9a252",metal=.63,rough=.26)
     red = s.paint("lacquer","#ed3842",rough=.31)
     art = s.picture("illustration","wheel.png",rough=.49)
-    silica = s.paint("silica","#c6efff",alpha=.19,rough=.11)
+    silica = s.paint("silica","#dff4ff",alpha=.38,rough=.05)
     light = s.paint("ruby",s.accent,glow=3)
     y,z = (0,1,0),(0,0,1)
 
@@ -41,11 +41,11 @@ def build(s):
         u = mid + (j-14)*.051
         ht = .44+.129*math.cos(j*.45)
         color((0,1,2,3,6)[j%5],b.tube,(u,.104,1),(u,.104+ht,1),.022,sides=12)
-        b.lathe((u,.104+ht,1),y,[(0,0),(.022,0),(.006,.058),(0,.058)],ivory,12)
+        color(4,b.lathe,(u,.104+ht,1),y,[(0,0),(.022,0),(.006,.058),(0,.058)],sides=12)
         b.lathe((u,.162+ht,1),y,[(0,0),(.006,0),(0,.016)],dark,12)
     slab(.749,.025,.903,.376,red)
     slab(.758,.009,.914,.388,light,leds)
-    slab(.806,.048,.925,.4,ivory)
+    slab(.806,.048,.925,.4,counter)
 
     # Ball-bearing axle in a painted upright with an independent clicker.
     level, radius = 1.275,.408
@@ -66,10 +66,10 @@ def build(s):
     for i in range(1,16,2):
         a = i*math.pi/8
         u,h = mid+.366*math.sin(a),level+.366*math.cos(a)
-        b.lathe((u,h,.584),z,[(0,0),(.012,0),(.012,.031),(.015,.035),
-                             (.015,.042),(.01,.047),(0,.047)],ivory,12)
+        color(4,b.lathe,(u,h,.584),z,[(0,0),(.012,0),(.012,.031),(.015,.035),
+                             (.015,.042),(.01,.047),(0,.047)],sides=12)
         b.tube((u,h,.63),(u,h,.634),.007,gold,10)
-    b.lathe((mid,level,.587),z,[(0,0),(.083,0),(.083,.02),(.075,.03),(0,.03)],ivory,40)
+    color(4,b.lathe,(mid,level,.587),z,[(0,0),(.083,0),(.083,.02),(.075,.03),(0,.03)],sides=40)
     b.lathe((mid,level,.616),z,[(0,0),(.059,0),(.058,.017),(.05,.029),
                                (.034,.035),(0,.036)],red,40)
     b.tube((mid,level,.652),(mid,level,.657),.016,gold,22)
@@ -93,12 +93,12 @@ def build(s):
             u = x-.16+i*.026+(.086 if i>=count else 0)
             color([2,0,3,1,6][j], b.lathe,(u,h,d),(1,0,0),
                   [(0,-.012),(.016,-.012),(.024,-.007),(.025,.006),
-                   (.018,.012),(0,.012)],sides=14)
+                   (.018,.012),(0,.012)],sides=12)
     # Large letter blocks. Stickers are inset in rounded edges.
     for i,(x,j,d) in enumerate(((1.566,0,.674),(1.722,0,.674),(1.878,0,.674),
                                 (1.644,1,.674),(1.8,1,.674))):
         h = .881+j*.15
-        b.box((x,h,d),(.15,.15,.15),ivory,.011)
+        color(4,b.box,(x,h,d),(.15,.15,.15),bevel=.011)
         patch(x,h,d+.0755,.128,.128,i*256+1,1025,254)
 
     # One-minute hourglass with pear-shaped bulbs, stream and loose sand.
@@ -113,6 +113,11 @@ def build(s):
     profile = [(0,0),(.045,0),(.058,.01),(.063,.033),(.061,.058),(.051,.082),
                (.019,.112),(.008,.125),(.006,.1345)]
     glass.lathe((x,.826,d),y,profile+[(r,.269-h) for r,h in reversed(profile[:-1])],silica,40)
+    # Catch lights on the rolled shoulders of both bulbs, using the atlas ivory.
+    for sign in (-1,1):
+        shoulder = .9605 + sign*.1015
+        color(4,b.lathe,(x,shoulder,d),y,[(.062,-.0014),(.064,-.0012),
+              (.064,.0012),(.062,.0014),(.062,-.0014)],sides=32)
     for h in (.83,1.085):
         b.tube((x,h,d),(x,h+.006,d),.057,gold,32)
     color(1,b.lathe,(x,.826,d),y,[(0,0),(.044,0),(.055,.012),(.059,.027),

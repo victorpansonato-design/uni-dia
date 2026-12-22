@@ -1,6 +1,6 @@
 {
-  "telao": {"html": "telao.html", "page": [2048, 880], "size": [1408, 608], "seconds": 16, "maxKB": 2500, "twoPass": true},
-  "s11-ceo": {"html": "ceo.html", "page": [1280, 720], "size": [960, 540], "seconds": 8, "maxKB": 600, "crf": 21},
+  "telao": {"html": "telao.html", "page": [2048, 880], "size": [1408, 608], "seconds": 22, "maxKB": 2900, "twoPass": true},
+  "s11-ceo": {"html": "ceo.html", "page": [1280, 720], "size": [960, 540], "seconds": 16, "maxKB": 800, "crf": 21},
   "s08-editor": {"html": "editor.html", "page": [1280, 720], "size": [960, 540], "seconds": 8, "maxKB": 600, "crf": 21},
   "s02-ultrasound": {"html": "ultrasound.html", "page": [1280, 720], "size": [960, 540], "seconds": 8, "maxKB": 600, "crf": 21},
   "s01-memory": {"html": "memory.html", "page": [1280, 720], "size": [960, 540], "seconds": 8, "maxKB": 600, "crf": 21},

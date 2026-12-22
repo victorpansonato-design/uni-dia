@@ -2,7 +2,7 @@
 <body class="screen"><svg class="full" width="1280" height="720" viewBox="0 0 1280 720"></svg>
 <script src="lib.js"></script>
 <script>
-  // assets/event/s11/game.png in play: the choice walks to B, the town grows, a new round begins. Drawing shared with s11/art.mjs.
+  // Two eight-second rounds. The first and last frames match assets/event/s11/game.png.
   const many = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('')
   const label = (x, y, size, text, color, weight = 700, anchor = 'middle', font = 'Sora', more = '') =>
     `<text x="${x}" y="${y}" font-family="${font}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}" fill="${color}" ${more}>${text}</text>`
@@ -11,26 +11,34 @@
     const windows = many(rows, r => many(4, j => {
       const i = floors - 1 - r, bottom = tall - pitch * (r + 1) + pitch * .16, top = Math.max(4, bottom), high = bottom + pitch * .54 - top
       if (high <= 1) return ''
-      const on = (((i % 5) + 5 + j * 3) % 5 === 0) || (lit > 0 && ((r * 7 + j * 3) % 11) < lit * 5)
+      const on = lit >= 0 ? (((i % 5) + 5 + j * 3) % 5 === 0) || (lit > 0 && ((r * 7 + j * 3) % 11) < lit * 5)
+        : (((i % 5) + 5 + j * 3) % 5 === 0 && (1 + (r + j * 5) % 7) / 8 > -lit)
       return `<rect x="${w * (.08 + j * .23)}" y="${top}" width="${w * .15}" height="${high}" rx="1" fill="${on ? '#ffdb7f' : '#103757'}"/>`
     }))
-    return `<g transform="translate(${x} ${y - tall})">
+    return `<g style="filter:brightness(${1 + .6 * Math.min(0, lit)}) saturate(${1 + .55 * Math.min(0, lit)})" transform="translate(${x} ${y - tall})">
       <g transform="skewY(26.565) translate(${-w} ${a})"><rect width="${w}" height="${tall}" fill="${glass}"/>${windows}</g>
       <g transform="scale(-1 1) skewY(26.565) translate(${-w} ${a})"><rect width="${w}" height="${tall}" fill="#248491"/>${windows}</g>
       <path fill="#d4ffea" d="M0 ${-a}L${w} 0L0 ${a}L${-w} 0Z"/><path fill="#5294a6" d="M0 ${-.67 * a}L${.67 * w} 0L0 ${.67 * a}L${-.67 * w} 0Z"/></g>`
   }
   const spring = t => t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.exp(-6.5 * t) * Math.cos(9 * t) * (1 - t)
-  const svg = document.querySelector('svg'), S = 8
-  const options = ['Contratar pessoal', 'Ampliar a fábrica', 'Repor o estoque'], tints = ['#38eea9', '#ffba65', '#86aaff']
+  const svg = document.querySelector('svg'), roundSeconds = 8
+  const investment = ['Contratar pessoal', 'Ampliar a fábrica', 'Repor o estoque'], tints = ['#38eea9', '#ffba65', '#86aaff']
   function frame(t) {
-    const s = (t >= 1 ? 0 : t) * S
-    const pick = ease.soft(span(s, .9, 1.35)) - ease.soft(span(s, 6.6, 7.1))        // 0 on A, 1 on B
+    const time = (t >= 1 ? 0 : t) * 2 * roundSeconds
+    const s = time % roundSeconds, failed = time >= roundSeconds
+    const target = failed ? 2 : 1
+    const transition = failed ? ease.soft(span(s, 0, .4)) * (1 - ease.soft(span(s, 7.55, 8))) : 0
+    const shortage = transition > .5
+    const options = shortage ? ['Negociar prazos', 'Cortar gastos', 'Dobrar gastos'] : investment
+    const tone = failed ? '#ff817d' : '#78ffc7'
+    const pick = ease.soft(span(s, .9, 1.35)) - ease.soft(span(s, 6.6, 7.1))
     const press = Math.sin(Math.PI * span(s, 1.75, 2.05)), chosen = span(s, 1.9, 2.0) * (1 - span(s, 6.1, 6.6))
     const grow = i => spring(span(s, 2.15 + i * .17, 3.6 + i * .17)) - ease.both(span(s, 6.0 + i * .06, 7.1 + i * .06))
-    const won = ease.out(span(s, 2.7, 3.4)) * (1 - ease.in(span(s, 5.9, 6.3)))
+    const result = ease.out(span(s, 2.7, 3.4)) * (1 - ease.in(span(s, 5.9, 6.3)))
     const asks = 1 - ease.in(span(s, 2.35, 2.7)) + ease.out(span(s, 6.35, 7.0))
     const road = s * 22 * 2                                                         // dashes of 22 units: whole number of them in 8 s
-    const up = [0, 1, 2, 3, 4].map(grow), lit = clamp(span(s, 2.6, 4)) * (1 - span(s, 5.8, 6.8))
+    const up = [0, 1, 2, 3, 4].map(i => failed ? 0 : grow(i))
+    const lit = (failed ? -1 : 1) * span(s, 2.35, 3.7) * (1 - span(s, 5.8, 6.8))
     const scene = `<path d="M0 268L-300 118V86L0 -64L300 86V118Z" fill="#0e4651"/><path d="M0 236L-300 86L0 -64L300 86Z" fill="#3dc29b"/>
       <path d="M-174 139L126 -11M177 139L-123 -11" stroke="#153452" stroke-width="34"/>
       <path d="M-174 139L126 -11M177 139L-123 -11" stroke="#c3ffff" stroke-width="3" stroke-dasharray="14 8" stroke-dashoffset="${-road}"/>
@@ -40,24 +48,24 @@
       ${[-210, -95, 91, 233].map(x => `<g transform="translate(${x} ${196 - Math.abs(x) / 2}) scale(${1 + .25 * Math.max(0, up[2])})"><path d="M0 0v-28" stroke="#143a4c" stroke-width="6"/><ellipse cy="-34" rx="16" ry="26" fill="#008964"/><ellipse cx="-5" cy="-42" rx="12" ry="21" fill="#79ed9d"/></g>`).join('')}`
     const sparks = many(16, i => {
       const q = span(s, 2.3 + (i % 8) * .12, 3.7 + (i % 8) * .12); if (q <= 0 || q >= 1) return ''
-      const x = 283 + Math.sin(i * 2.4) * 190, y = 470 - ease.out(q) * (190 + (i * 37) % 130)
-      return `<path transform="translate(${x} ${y})" d="M0 -13L11 2H4V14H-4V2H-11Z" fill="${tints[i % 2]}" opacity="${Math.sin(Math.PI * q) * .9}"/>`
+      const x = 283 + Math.sin(i * 2.4) * 190, y = (failed ? 176 : 470) + (failed ? 1 : -1) * ease.out(q) * (190 + (i * 37) % 130)
+      return `<path transform="translate(${x} ${y}) rotate(${failed ? 180 : 0})" d="M0 -13L11 2H4V14H-4V2H-11Z" fill="${failed ? tone : tints[i % 2]}" opacity="${Math.sin(Math.PI * q) * .9}"/>`
     })
     const box = i => {
-      const on = i === 0 ? 1 - pick : i === 1 ? pick : 0, wide = i === 1 ? 1 - .025 * press : 1
-      return `<g transform="translate(588 ${333 + 116 * i}) translate(322 47) scale(${wide}) translate(-322 -47)" opacity="${1 - .55 * chosen * (i === 1 ? 0 : 1)}">
-        <rect width="644" height="95" rx="20" fill="${blend('#142f46', i === 1 && chosen ? '#1f6b4d' : '#153f39', on)}" stroke="${blend('#476278', '#45ecac', on)}" stroke-width="${3 + 3 * press * on}"/>
-        <circle cx="51" cy="48" r="33" fill="${tints[i]}"/>${label(51, 63, 42, 'ABC'[i], '#051629')}${label(109, 65, 51, options[i], 'white', 600, 'start', 'Inter')}
-        ${i === 1 ? `<path d="M566 49l17 17 32-36" fill="none" stroke="#78ffc7" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="80" stroke-dashoffset="${80 * (1 - ease.out(span(s, 2, 2.5)))}" opacity="${chosen}"/>` : ''}</g>`
+      const on = i === 0 ? 1 - pick : i === target ? pick : 0, wide = i === target ? 1 - .025 * press : 1
+      return `<g transform="translate(588 ${333 + 116 * i}) translate(322 47) scale(${wide}) translate(-322 -47)" opacity="${1 - .55 * chosen * (i === target ? 0 : 1)}">
+        <rect width="644" height="95" rx="20" fill="${blend('#142f46', i === target && chosen ? (failed ? '#7f273d' : '#1f6b4d') : '#153f39', on)}" stroke="${blend('#476278', failed && chosen ? tone : '#45ecac', on)}" stroke-width="${3 + 3 * press * on}"/>
+        <circle cx="51" cy="48" r="33" fill="${tints[i]}"/>${label(51, 63, 42, 'ABC'[i], '#051629')}<g opacity="${Math.abs(1 - 2 * transition)}">${label(109, 65, 51, options[i], 'white', 600, 'start', 'Inter')}</g>
+        ${i === target ? `<path d="${failed ? 'M573 29l36 36M573 65l36-36' : 'M566 49l17 17 32-36'}" fill="none" stroke="${tone}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="80" stroke-dashoffset="${80 * (1 - ease.out(span(s, 2, 2.5)))}" opacity="${chosen}"/>` : ''}</g>`
     }
-    const head = (a, b, shown, dy) => `<g opacity="${clamp(shown)}" transform="translate(0 ${dy})">${label(588, 202, 63, a, 'white', 700, 'start')}${label(588, 280, 63, b, '#78ffc7', 700, 'start')}</g>`
+    const head = (a, b, shown, dy, accent = '#78ffc7') => `<g opacity="${clamp(shown)}" transform="translate(0 ${dy})">${label(588, 202, 63, a, 'white', 700, 'start')}${label(588, 280, 63, b, accent, 700, 'start')}</g>`
     svg.innerHTML = `<defs><radialGradient id="b" cx=".62" cy=".45" r=".65"><stop stop-color="#175461"/><stop offset="1" stop-color="#08132a"/></radialGradient></defs>
       <rect width="100%" height="100%" fill="url(#b)"/><g transform="translate(283 397) scale(.855)">${scene}</g>${sparks}
-      <path d="M48 102H1232" stroke="#3c666f" stroke-width="2"/><path d="M48 102H${mix(48, 1232, span(s, 0, 7.5) * (1 - span(s, 7.5, 8)))}" stroke="#45ecac" stroke-width="${s > 7.5 ? 4 * (1 - span(s, 7.5, 8)) : 4 * span(s, 0, .4)}"/>
+      <path d="M48 102H1232" stroke="#3c666f" stroke-width="2"/><path d="M48 102H${mix(48, 1232, span(s, 0, 7.5) * (1 - span(s, 7.5, 8)))}" stroke="${blend('#45ecac', tone, result)}" stroke-width="${s > 7.5 ? 4 * (1 - span(s, 7.5, 8)) : 4 * span(s, 0, .4)}"/>
       ${label(46, 73, 52, 'CEO', '#45ecac', 800, 'start')}${label(196, 73, 42, '/ Simulação', 'white', 500, 'start', 'Inter')}
       ${label(1232, 73, 41, 'Orçamento fictício', '#9dc3cb', 600, 'end', 'Inter')}
-      ${head('Mais pedidos!', 'Onde investir?', asks, s < 4 ? -26 * ease.in(span(s, 2.35, 2.7)) : 26 * (1 - ease.out(span(s, 6.35, 7))))}
-      ${head('Boa decisão!', 'A empresa cresceu', won, s < 5 ? 26 * (1 - ease.out(span(s, 2.7, 3.4))) : -26 * ease.in(span(s, 5.9, 6.3)))}
+      ${head(shortage ? 'Pouco caixa!' : 'Mais pedidos!', shortage ? 'O que fazer?' : 'Onde investir?', asks * Math.abs(1 - 2 * transition), s < 4 ? -26 * ease.in(span(s, 2.35, 2.7)) : 26 * (1 - ease.out(span(s, 6.35, 7))))}
+      ${head(failed ? 'A empresa faliu.' : 'Boa decisão!', failed ? 'Tente de novo' : 'A empresa cresceu', result, s < 5 ? 26 * (1 - ease.out(span(s, 2.7, 3.4))) : -26 * ease.in(span(s, 5.9, 6.3)), tone)}
       ${[0, 1, 2].map(box).join('')}`
   }
   serve(frame)

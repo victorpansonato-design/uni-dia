@@ -6,7 +6,7 @@ import math
 
 import numpy as np
 
-from .palettes import PALETTES
+from .palettes import PALETTES, RAMPS
 
 
 class Kit:
@@ -65,6 +65,11 @@ class Kit:
             if skin and g in skin[0]:                                # (groups, material, uv from local x, y)
                 self.b.mesh(v[used], n[used], f.reshape(-1, 3).tolist(), skin[1], skin[2](data["v"][used]))
                 continue
+            if "s" in data and colors[g] in RAMPS.get(self.s.id, ()):          # folds: colour runs from groove to crest
+                row = list(RAMPS[self.s.id]).index(colors[g])
+                uv = np.column_stack([.5 + (6 + 244 * data["s"][used]) / 512, np.full(len(used), .5 - (16 + 32 * row) / 512)])
+                self.b.mesh(v[used], n[used], f.reshape(-1, 3).tolist(), self.flat, uv)
+                continue
             with self(colors[g]) as flat:
                 self.b.mesh(v[used], n[used], f.reshape(-1, 3).tolist(), flat, np.zeros((len(used), 2)))
         return self
@@ -116,9 +121,9 @@ class Kit:
 def build(s):
     k = Kit(s)
     b, mid = k.b, s.width / 2
-    top = k.cabinet(.06, s.width - .06, .07, .50, doors=4, stone="white")
+    top = k.cabinet(.06, s.width - .06, .07, .50, doors=4, stone="stone")
     # peninsula where two or three students play, facing the brain
-    k.cabinet(mid - .42, mid + .42, .50, .86, top, doors=2, stone="white")
+    k.cabinet(mid - .42, mid + .42, .50, .86, top, doors=2, stone="stone")
 
     # hero: the brain, one colour per lobe, on a turned base
     d, base = .37, 1.03
@@ -178,5 +183,5 @@ def build(s):
     b.lathe((low[0], top, low[2]), (0, 1, 0), [(0, 0), (.045, 0), (.045, .008), (0, .010)], k.steel, 32)
     k.done()
 
-    s.lamp((mid - .35, 2.10, 1.15), (mid, 1.25, d), power=22, color="#fff4e8", size=.04, angle=26)
-    s.lamp((mid + .55, 2.10, .30), (mid, 1.25, d), power=16, color="#a58bff", size=.05, angle=34)
+    s.lamp((mid - .35, 2.10, 1.15), (mid, 1.25, d), power=9, color="#fff4e8", size=.04, angle=26)
+    s.lamp((mid + .55, 2.10, .30), (mid, 1.25, d), power=8, color="#a58bff", size=.05, angle=34)

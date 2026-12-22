@@ -19,56 +19,79 @@ def cloth(b, mat, rings):
         b.mesh(row, np.tile((0, sign, 0),(count,1)), [range(count)], mat)
 
 
+def smooth(rows, count):
+    """Rows of numbers resampled along a Catmull-Rom curve."""
+    p = np.asarray(rows, float)
+    p = np.vstack([2*p[0]-p[1], p, 2*p[-1]-p[-2]])
+    out = []
+    for q in np.linspace(0,len(p)-3-1e-9,count):
+        i, t = int(q)+1, q-int(q)
+        out.append(.5*(2*p[i]+(p[i+1]-p[i-1])*t+(2*p[i-1]-5*p[i]+4*p[i+1]-p[i+2])*t**2+(3*p[i]-p[i-1]-3*p[i+1]+p[i+2])*t**3))
+    return np.array(out)
+
+
 def regalia(b, black, red, ivory, brass):
     x, z = 1.548, .443
     up = (0, 1, 0)
     b.lathe((x,0,z),up,[(0,0),(.254,0),(.254,.017),(.23,.04),(.064,.047),(.041,.076),(0,.076)],black,48)
     b.tube((x,.021,z),(x,.029,z),.252,brass,48)
     b.tube((x,.04,z),(x,1.888,z),.018,brass,20)
-    # Academic gown hung on a tailored bust, with channel pleats gathered beneath the yoke.
-    shape = [(.303,.287,.204), (.32,.286,.204), (.61,.262,.18), (.811,.236,.156),
-             (1.026,.211,.143), (1.068,.194,.138), (1.156,.191,.138),
-             (1.19,.204,.141), (1.34,.215,.151), (1.498,.219,.143),
-             (1.546,.237,.123), (1.598,.244,.112), (1.64,.191,.098), (1.68,.087,.079)]
-    def drape(y, w, depth, a):
-        k = np.interp(y,[.3,1.03,1.14,1.44,1.68],[.024,.012,.005,.013,.002])
-        fold = k*(.78*np.sin(19*a+.36*y+.54*np.sin(3*a))+.22*np.cos(31*a-y))
-        dy = .019*np.cos(6*a+.7)*max(0,1.04-y)
-        return np.stack((x+(w+fold)*np.cos(a), y+dy, z+(depth+fold)*np.sin(a)),axis=1)
+    # Academic gown on a tailored bust: soft pleats that deepen towards the hem, gathered under the sash and the yoke.
+    a = np.linspace(0,2*pi,112,endpoint=False)
 
-    a = np.linspace(0,2*pi,120,endpoint=False)
-    cloth(b, black, [drape(y,w,h,a) for y,w,h in shape])
-    # Sash, piping and twin folds of the long hanging ribbon
-    cloth(b, red, [drape(y,w,h,a) for y,w,h in [(1.053,.217,.151),(1.075,.214,.148),
-                                                (1.134,.209,.147),(1.161,.215,.152)]])
+    def drape(y, w, depth, a, square=1.):
+        k = np.interp(y,[.3,.7,1.03,1.14,1.3,1.5,1.62],[.026,.019,.008,.004,.007,.004,.001])
+        fold = k*(np.sin(14*a+.7*np.sin(2*a+1.1))+.35*np.sin(5*a+.6*y))
+        dy = .010*np.cos(3*a+.7)*max(0,.62-y)
+        c, t = np.cos(a), np.sin(a)
+        c, t = np.sign(c)*np.abs(c)**square, np.sign(t)*np.abs(t)**square
+        return np.stack((x+(w+fold)*c, y+dy, z+(depth+fold)*t),axis=1)
+
+    skirt = smooth([(.302,.268,.196),(.32,.270,.198),(.56,.250,.180),(.80,.228,.161),(1.00,.206,.144),(1.10,.196,.138)],8)
+    bodice = smooth([(1.10,.196,.138),(1.20,.204,.143),(1.36,.216,.152),(1.50,.222,.146)],6)
+    cloth(b, black, [drape(*row,a) for row in skirt])
+    cloth(b, black, [drape(*row,np.linspace(0,2*pi,84,endpoint=False)) for row in bodice])
+    yoke = smooth([(1.462,.236,.160),(1.468,.243,.166),(1.52,.247,.158),(1.575,.236,.139),(1.62,.196,.114),(1.655,.135,.092),(1.68,.088,.080)],9)
+    cloth(b, black, [drape(y,w,h,a[::2],.90) for y,w,h in yoke])
+    # Sash gathered in horizontal folds
+    sash = [(y,.214+.0055*sin(q)-.004*t,.151+.0055*sin(q)-.003*t) for t in np.linspace(0,1,8)
+            for y,q in [(1.050+.112*t,2*pi*2.5*t+.6)]]
+    cloth(b, red, [drape(*row,a[::2]) for row in sash])
+    n = 36
+    t = np.linspace(0,2*pi,n,endpoint=False)
     for side in (-1,1):
-        # Broad bell sleeves open into a folded, red-lined cuff.
-        def sleeve(y, offset, width, thickness):
-            t = a[::2]
-            k = .009*np.cos(9*t+.42*np.sin(4*t)+y*2.5)
-            return np.stack((x+side*offset+(width+k)*np.cos(t),
-                             y-.055*np.sin(t)*max(0,1.42-y),
-                             z+.081*(1.6-y)+(thickness+k)*np.sin(t)),axis=1)
-        cloth(b,black,[sleeve(*row) for row in [
-            (.883,.326,.102,.159),(.924,.327,.099,.153),(1.12,.299,.092,.136),
-            (1.24,.305,.083,.112),(1.452,.259,.079,.104),(1.538,.224,.074,.098),
-            (1.59,.215,.059,.079),(1.615,.197,.031,.04)]])
-        cloth(b,red,[sleeve(*row) for row in [(.884,.326,.106,.163),(.924,.327,.104,.157)]])
-        piping = sleeve(.931,.326,.104,.157)[::2]
-        slope = .055*(1.42-.931)/.157
-        piping[:,1] = .931 - slope*(piping[:,2]-z-.081*(1.6-.931))
-        b.sweep(piping,.0028,brass,6,closed=True,up=(0,1,slope))
+        # Bell sleeve: sections follow the arm from inside the shoulder, puffed under the yoke and wide at the hand.
+        path = smooth([(.150,1.560,-.004,.050,.070),(.205,1.553,-.002,.072,.092),(.252,1.488,.002,.083,.108),(.281,1.36,.008,.084,.112),
+                       (.299,1.20,.018,.088,.120),(.309,1.05,.030,.097,.135),(.314,.905,.042,.108,.150)],15)
+        ahead = np.gradient(path[:,:3],axis=0)
+        ahead /= np.linalg.norm(ahead,axis=1,keepdims=True)
+        rings = []
+        for row,(du,dy,_) in zip(path,ahead):
+            low = np.clip((1.56-row[1])/.65,0,1)
+            fold = (.0035+.0145*low)*(np.sin(8*t+.5*np.sin(2*t)+side*.8)+.3*np.sin(3*t+4*low))
+            across, front = (row[3]+fold)*np.cos(t), (row[4]+fold)*np.sin(t)
+            hang = -.055*low**3*np.cos(t-2.4)                          # the mouth is longer at the back seam
+            rings.append(np.stack((x+side*(row[0]-dy*across), row[1]+du*across+hang, z+row[2]+front),axis=1))
+        rings = np.array(rings[::-1])
+        cloth(b, black, rings)
+        # deep red lining turned out at the cuff, with a gilt cord
+        step = rings[1]-rings[0]
+        centre = rings[0].mean(axis=0)
+        cuff = [centre+(rings[0]-centre)*k+step*h for k,h in ((1.030,-.12),(1.042,.10),(1.040,.42),(1.022,.56))]
+        cloth(b, red, cuff)
+        b.sweep(centre+(rings[0]-centre)*1.036+step*.60,.0028,brass,4,closed=True,up=(0,1,0))
         # Stole with gold edging, extending over the chest and shoulders
-        path = [(x+side*u,y,z+d) for u,y,d in [
-            (.099,1.622,-.08),(.119,1.681,-.014),(.146,1.657,.086),
-            (.132,1.56,.149),(.108,1.41,.163),(.074,1.236,.16),(.062,1.143,.137)]]
-        b.sweep(path,material=red,profile=[(-.006,-.042),(.006,-.042),(.006,.042),(-.006,.042)],up=(1,0,0))
+        path = smooth([(.092,1.632,-.080),(.112,1.692,-.014),(.139,1.672,.078),(.139,1.60,.146),(.128,1.50,.178),
+                       (.110,1.38,.178),(.088,1.25,.168),(.074,1.16,.150),(.070,1.09,.124)],15)
+        path = [(x+side*u,y,z+d) for u,y,d in path]
+        b.sweep(path,material=red,profile=[(-.005,-.042),(.005,-.042),(.005,.042),(-.005,.042)],up=(1,0,0))
         for sign in (-1,1):
-            b.sweep([(u+sign*.039,y,d+.006) for u,y,d in path],.0024,brass,6)
-        b.sweep([(x+side*.009,y,z+d) for y,d in [(.316,.223),(.61,.195),(.84,.175),(1.06,.158)]],.004,black)
+            b.sweep([(u+sign*.0395,y,d+.0055) for u,y,d in path],.0024,brass,4)
+    # Knot and the two falling ends of the sash
+    b.lathe((x-.128,1.108,z+.128),(-.45,0,.9),[(0,0),(.030,.004),(.036,.016),(.026,.030),(0,.034)],red,20)
     for i in range(2):
-        path = [(x-.143,1.134,.567), (x-.17,1.042,.571), (x-.155-.047*i,.81,.612), (x-.193-.049*i,.54+.065*i,.638)]
-        b.sweep(path,material=red,profile=[(-.006,-.025),(.006,-.025),(.006,.025),(-.006,.025)],up=(1,0,0))
+        path = smooth([(-.132,1.098,.146),(-.142-.012*i,1.00,.168),(-.146-.034*i,.84,.186),(-.150-.050*i,.66+.05*i,.206),(-.156-.056*i,.52+.07*i,.222)],14)
+        b.sweep([(x+u,y,z+d) for u,y,d in path],material=red,profile=[(-.004,-.027),(.004,-.027),(.004,.027),(-.004,.027)],up=(1,0,0))
     # Pleated white neck bands
     b.lathe((x,1.611,z),up,[(0,0),(.107,0),(.092,.098),(.077,.098),(.076,.055),(0,.055)],ivory,36)
     for i in range(-5,6):
@@ -99,66 +122,65 @@ def build(s):
     for node in walnut.node_tree.nodes:
         if node.type == "TEX_IMAGE":
             node.extension = "REPEAT"
-    black = s.paint("wool", "#212131", rough=.61)
+    black = s.paint("wool", "#0a0a0f", rough=.60, specular=.42)
     brass = s.paint("gilt", "#e2a747", rough=.26, metal=.65)
-    red = s.paint("silk", "#a70e29", rough=.39)
+    red = s.paint("silk", "#5e0717", rough=.46, specular=.35)
     ivory = s.paint("ivory", "#efe7d6", rough=.51)
     cards = s.picture("roles", "cards.png")
     regalia(b, black, red, ivory, brass)
 
-    b.box((.612,1.393,.132),(.954,.553,.068),black,.012)
-    b.box((.612,1.393,.159),(.946,.547,.012),brass)
-    s.screen("legal","video.png",(.612,1.393,.167),(.929,.523),glow=1.13)
+    b.box((.592,1.393,.132),(.954,.553,.068),black,.012)
+    b.box((.592,1.393,.159),(.946,.547,.012),brass)
+    s.screen("legal","video.png",(.592,1.393,.167),(.929,.523),glow=1.13)
     # Paneled walnut lectern with reed moulding, inset writing pad and gilt edges
-    b.span((.151,0,.226),(1.083,.085,.833),black,.01)
-    b.span((.108,.085,.191),(1.126,.149,.875),walnut,.012)
-    b.span((.143,.149,.216),(1.091,.807,.84),walnut,.009)
-    b.box((.617,.479,.844),(.617,.52,.017),black)
-    for x in (.286,.948):
+    b.span((0.1454,0,.226),(1.0085,.085,.833),black,.01)
+    b.span((0.1056,.085,.191),(1.0483,.149,.875),walnut,.012)
+    b.span((0.138,.149,.216),(1.0159,.807,.84),walnut,.009)
+    b.box((.577,.479,.844),(.571,.52,.017),black)
+    for x in (0.2705,0.8835):
         b.box((x,.48,.856),(.015,.562,.014),brass)
     for y in (.198,.758):
-        b.box((.617,y,.856),(.676,.015,.014),brass)
+        b.box((.577,y,.856),(.626,.015,.014),brass)
     for i in range(5):
-        for x in (.163+.024*i,1.071-.024*i):
+        for x in (0.1566+.022*i,0.9974-.022*i):
             b.tube((x,.149,.844),(x,.806,.844),.011,walnut,10)
-    b.span((.099,.805,.186),(1.134,.862,.892),walnut,.009)
-    b.span((.076,.863,.157),(1.157,.91,.927),walnut,.01)
-    b.box((.617,.912,.566),(.991,.005,.619),black)
+    b.span((0.0973,.805,.186),(1.0557,.862,.892),walnut,.009)
+    b.span((.076,.863,.157),(1.077,.91,.927),walnut,.01)
+    b.box((.577,.912,.566),(.911,.005,.619),black)
     for y in (.148,.804,.86):
-        b.box((.617,y,.872 if y<.2 else .89), (1.003,.007,.012),brass)
+        b.box((.577,y,.872 if y<.2 else .89), (.929,.007,.012),brass)
     # Scales in brass relief on the front of the lectern
     z = .864
-    b.tube((.617,.322,z),(.617,.65,z),.008,brass,16)
-    b.tube((.532,.322,z),(.702,.322,z),.009,brass,14)
-    b.tube((.617,.637,z-.01),(.617,.637,z+.01),.021,brass,20)
+    b.tube((.577,.322,z),(.577,.65,z),.008,brass,16)
+    b.tube((.492,.322,z),(.662,.322,z),.009,brass,14)
+    b.tube((.577,.637,z-.01),(.577,.637,z+.01),.021,brass,20)
     for side in (-1,1):
-        x = .617+.169*side
-        b.tube((.617,.61,z),(x,.564,z),.007,brass,12)
+        x = .577+.169*side
+        b.tube((.577,.61,z),(x,.564,z),.007,brass,12)
         for end in (-1,1):
             b.tube((x,.565,z),(x+end*.068,.441,z),.0035,brass,8)
         b.lathe((x,.396,z), (0,1,0), [(0,0),(.043,.011),(.063,.03),(.071,.045),(0,.045)],brass,24)
-    # Sound block and brass-banded gavel on a velvet-lined rest
-    x,z = .864,.552
-    b.lathe((x,.915,z),(0,1,0),[(0,0),(.147,0),(.153,.006),(.153,.022),(.14,.03),(.136,.044),
-            (.144,.053),(.144,.061),(.134,.069),(0,.069)],walnut,56)
-    b.tube((x,.944,z),(x,.95,z),.142,brass,56)
-    center = np.array((x,1.039,z))
+    # Sound block and brass-banded gavel at their real size: 13 cm across, head 10 cm, 27 cm overall
+    x,z = .852,.600
+    b.lathe((x,.915,z),(0,1,0),[(0,0),(.062,0),(.065,.003),(.065,.011),(.059,.015),(.057,.021),
+            (.061,.026),(.061,.030),(.057,.034),(0,.034)],walnut,44)
+    b.tube((x,.9295,z),(x,.9325,z),.0605,brass,44)
+    center = np.array((x,.9755,z))
     axis = np.array((.744,0,.668))
     axis /= np.linalg.norm(axis)
-    handle = np.array((-.668,-.189,.744))
+    handle = np.array((-.668,-.190,.744))
     handle /= np.linalg.norm(handle)
-    profile = [(0,-.104),(.046,-.104),(.055,-.099),(.055,-.081),(.046,-.074),
-               (.043,-.064),(.053,-.055),(.053,-.043),(.046,-.038),(.046,0)]
-    b.lathe(center,axis,profile+[(r,-t) for r,t in reversed(profile[:-1])],walnut,48)
-    b.tube(center-axis*.034,center+axis*.034,.047,brass,48,bevel=.001)
-    for t in [-.089,-.053,.053,.089]:
-        b.tube(center+axis*(t-.002),center+axis*(t+.002),.0555,brass,40)
-    b.lathe(center,handle,[(0,.036),(.023,.036),(.027,.068),(.019,.084),(.014,.119),
-            (.014,.229),(.021,.25),(.021,.261),(.018,.269),(.026,.307),(.027,.354),
-            (.022,.398),(.027,.418),(.026,.429),(.018,.437),(0,.441)],walnut,28)
-    for t,r in [(.055,.027),(.077,.024),(.254,.022),(.416,.028)]:
-        b.tube(center+handle*t, center+handle*(t+.006), r, brass,24)
-    b.box((.597,.928,.849),(.067,.027,.056),red,.006)
+    profile = [(0,-.051),(.021,-.051),(.0262,-.048),(.0262,-.040),(.022,-.036),
+               (.0205,-.031),(.0252,-.027),(.0252,-.021),(.022,-.018),(.022,0)]
+    b.lathe(center,axis,profile+[(r,-t) for r,t in reversed(profile[:-1])],walnut,36)
+    b.tube(center-axis*.016,center+axis*.016,.0226,brass,36,bevel=.001)
+    for t in [-.044,-.024,.024,.044]:
+        b.tube(center+axis*(t-.0012),center+axis*(t+.0012),.0265,brass,32)
+    b.lathe(center,handle,[(0,.018),(.0105,.018),(.0125,.034),(.0088,.043),(.0066,.060),
+            (.0066,.116),(.0098,.127),(.0098,.133),(.0084,.137),(.0120,.156),(.0125,.180),
+            (.0102,.203),(.0125,.213),(.0122,.219),(.0085,.223),(0,.225)],walnut,24)
+    for t,r in [(.027,.0125),(.0395,.011),(.129,.0103),(.212,.0130)]:
+        b.tube(center+handle*t, center+handle*(t+.0032), r, brass,20)
     # Slotted card rack. Three UV regions share one print sheet.
     b.box((.457,.941,.416),(.55,.053,.088),walnut,.009)
     b.box((.457,.948,.461),(.534,.006,.005),brass)
@@ -181,7 +203,7 @@ def build(s):
            cards,[(0,0),(.56,0),(.56,90/582),(0,90/582)])
 
     s.add(b)
-    s.lamp((1.207,2.073,1.18),(1.572,1.38,.421),power=19,color="#ffebd4",angle=65)
-    s.lamp((1.94,1.952,.202),(1.532,1.388,.434),power=21,color="#ffc66f",angle=74)
-    s.lamp((.515,.627,1.289),(.617,.455,.855),power=8,color="#ffdfbf",angle=110)
+    s.lamp((1.207,2.073,1.18),(1.572,1.38,.421),power=12,color="#ffebd4",angle=65)
+    s.lamp((1.94,1.952,.202),(1.532,1.388,.434),power=11,color="#ffc66f",angle=74)
+    s.lamp((.515,.627,1.289),(.577,.455,.855),power=8,color="#ffdfbf",angle=110)
     s.lamp((1.655,1.022,1.215),(1.556,.01,1.03),power=14,color="#ffe6c9",angle=56)

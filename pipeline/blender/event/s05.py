@@ -9,8 +9,9 @@ from room.parts import Frame, circle, rrect, spline, turn
 from .craft import Craft
 
 PAINTS = {
+    "corian": ("#918c83", .30, 0), "weight": ("#8d98a3", .42, 0),
     "bone": ("#e6d8b8", .42, 0), "cartilage": ("#8fb8c9", .3, 0), "nerve": ("#e2b63c", .4, 0), "orange": ("#f26a12", .38, 0),
-    "teal": ("#0f8f8a", .5, 0), "mat": ("#3a3d44", .85, 0), "iron": ("#1c2027", .4, .4), "grip": ("#e2571a", .55, 0), "slate": ("#33475f", .55, 0), "face": ("#f6f6f2", .4, 0), "smoke": ("#4a2a1c", .18, 0), "sand": ("#d8b98c", .6, 0),
+    "teal": ("#0f8f8a", .5, 0), "mat": ("#5a606b", .85, 0), "iron": ("#1c2027", .4, .4), "grip": ("#e2571a", .55, 0), "slate": ("#33475f", .55, 0), "face": ("#f6f6f2", .4, 0), "smoke": ("#4a2a1c", .18, 0), "sand": ("#d8b98c", .6, 0),
 }
 
 
@@ -166,7 +167,7 @@ def spine(b, u, y, d, height):
             .0042, "steel", 12)
 
 
-def dumbbell(b, at, k, tone="rubber"):
+def dumbbell(b, at, k, tone="weight"):
     """Hexagonal, lying along the frame's x."""
     n, r = .030 * k, .043 * k
     hexagon = circle(r, 6)
@@ -225,16 +226,16 @@ def build(s):
         b.slab(u, 0, d0, u + .022, .90, d1, "walnut", r=.002, steps=1)
     for y in (.05, .345, .62):
         b.slab(u0 + .022, y, d0, u1 - .022, y + .022, d1 - .01, "walnut", r=.002, steps=1)
-    b.slab(u0 + .022, .05, d0, u1 - .022, .90, d0 + .01, "black", r=0)
+    b.slab(u0 + .022, .05, d0, u1 - .022, .90, d0 + .01, "sand", r=0)
     b.deck((u0 + u1) / 2, .93, (d0 + d1) / 2, u1 - u0, d1 - d0, .032, "corian", corner=.018)
     for y in (.340, .615, .892):
         on.quad((u0 + .03, y, d0 + .012), (u1 - .03, y, d0 + .012), (u1 - .03, y, d0 + .020), (u0 + .03, y, d0 + .020), led)
     spine(b, 1.775, .965, .30, .74)
     kettlebell(b, 1.67, .072, .32, .92, "slate")
     kettlebell(b, 1.87, .072, .34, 1.06, "orange")
-    for i, u in enumerate((1.665, 1.885)):
-        dumbbell(b, Frame((u, .367, .24), (1, 0, 0), (0, 1, 0)), .98)
-        dumbbell(b, Frame((u, .367, .41), (1, 0, 0), (0, 1, 0)), .84)
+    for i, u in enumerate((1.680, 1.870)):
+        dumbbell(b, Frame((u, .367, .24), (1, 0, 0), (0, 1, 0)), .78)
+        dumbbell(b, Frame((u, .367, .41), (1, 0, 0), (0, 1, 0)), .72)
     roller(b, 1.60, 1.95, .642, .40, .068, "teal")
     for i, tone in enumerate(("orange", "sand", "slate")):          # rolled elastic bands
         b.lathe((1.65 + i * .125, .642, .19), (0, 1, 0), [(.030, 0), (.047, 0), (.047, .10), (.036, .10), (.034, .092), (.026, .092), (.024, .10),
@@ -261,4 +262,5 @@ def build(s):
     s.lamp((1.03, 2.10, 1.05), (1.03, 1.30, .1), power=32, color="#ffe9d6", angle=44, size=.05)
     s.lamp((.275, 2.10, .95), (.275, 1.02, .38), power=34, color="#fff3e6", angle=24, size=.04)
     s.lamp((1.775, 2.10, .95), (1.775, 1.30, .30), power=42, color="#fff3e6", angle=32, size=.04)
+    s.lamp((1.775, .60, .49), (1.775, .37, .30), power=5, color="#fff0e0", angle=120, size=.05)
     s.lamp((1.775, 1.9, 1.28), (1.775, .35, .35), power=36, color="#fff0e0", angle=34, size=.04)
