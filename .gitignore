@@ -1,0 +1,10 @@
+node_modules/
+dist/
+tools/
+.work/
+reference/
+__pycache__/
+*.pyc
+*.blend1
+.env*
+*.log
