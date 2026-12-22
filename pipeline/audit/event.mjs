@@ -10,7 +10,7 @@ const look = (p, t) => {
   return { position: p, quaternion: [cy * sx, sy * cx, -sy * sx, cy * cx], vfov: 60, width: 1280, height: 800 }
 }
 const views = {
-  porta: look([-0.54, 1.6, 1.6], [-2.2, 1.4, -6]), entrada: look([-1.75, 1.6, -0.5], [-3.46, 1.5, -14.86]),
+  porta: look([-0.54, 1.6, 1.6], [-2.2, 1.4, -6]), entrada: look([-3.46, 1.6, -0.6], [-3.46, 1.5, -14.86]),
   meio: look([-3.46, 1.6, -6], [-3.46, 1.5, -14.86]), volta: look([-3.46, 1.6, -13.5], [-3.46, 1.4, 0]),
 }
 for (const s of plan.stands) {
@@ -31,7 +31,7 @@ try {
     // Read the canvas in the same task that draws it: a page screenshot waits for the playing videos.
     await page.evaluate(v => __sala.setView(v), views[name])
     await page.waitForTimeout(900)
-    const image = await page.evaluate(v => (__sala.setView(v), document.querySelector('canvas').toDataURL('image/png')), views[name])
+    const image = await page.evaluate(v => (__sala.internals.quality.scale = 1, __sala.setView(v), document.querySelector('canvas').toDataURL('image/png')), views[name])
     await writeFile(`${out}/${name}.png`, Buffer.from(image.split(',')[1], 'base64'))
   }
   console.log(JSON.stringify(await page.evaluate(() => __sala.stats())))

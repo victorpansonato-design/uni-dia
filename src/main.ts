@@ -44,9 +44,11 @@ async function start() {
     }
     planar.draw(renderer, scene, camera, quality.high)
     const adapting = exposure.update(scene, camera, dt, now, moving)
-    frame.draw(scene, camera, moving ? quality.scale : 1, moving || adapting)
+    // With a video in view each picture lasts one frame, too short to gather samples: smooth its edges instead.
+    const live = !!room.screens?.live
+    frame.draw(scene, camera, moving ? quality.scale : 1, moving || adapting || live)
     canvas.style.opacity = viewer.travel.opacity < 1 ? String(viewer.travel.opacity) : ''
-    return adapting || !frame.done
+    return adapting || (!live && !frame.done)
   }
   /** The finished picture at once: exposure settled and every sample in. */
   function settle() {

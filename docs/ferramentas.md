@@ -85,3 +85,44 @@ Tempo e maior pico de memória residente por processo, amostrado via psutil (sem
 - Três bakes puros de 512², 206775 texels válidos e 32 amostras levaram 29,78–31,75 s.
   Para quatro atlas de 2048² a 128 amostras, multiplicar por 4 × 16 × 4 resulta em 2,12–2,26 h só de bake.
   É uma projeção com ocupação e materiais equivalentes. Faltam cena real, custo real em 2K, ASTC HDR e fallback RGBA16F.
+
+# Entrega web
+
+```powershell
+node pipeline/encode/model.mjs .work/luz/v2/room.glb public/assets/room/room.glb
+```
+
+Copie antes os mapas e o `manifest.json` da luz para a pasta de destino: o script acrescenta `bytes` (total da barra de carregamento) e
+`nav`, se houver `nav.json`. Texturas codificadas ficam em `.work/ktx` por conteúdo, e a segunda execução só codifica o que mudou.
+
+## Texturas
+
+Teto de 3000 texels por metro para cor e 1500 para dados: a 0,35 m da parede a tela mostra cerca de 2700 pixels por metro. A rua fica
+em 90. Com a luz pré-calculada, normal e rugosidade só ficam onde o reflexo tem forma (tijolo, piso, atlas de objetos). Nas demais a
+rugosidade vira a média. UASTC em normais, recortes, letras e na rua, ETC1S q255 no resto. As duas viram BC7 no computador, 1 byte por texel.
+
+| Textura | Tamanho | texel/m | KTX2 |
+|---|---|---:|---:|
+| tijolo, cor | 4096×1660 | 592 | 823 KiB |
+| tijolo, normal | 2048×832 | 296 | 1112 KiB |
+| piso, cor | 2048×4456 | 296 | 818 KiB |
+| parede branca, cor | 4096×864 | 272 | 126 KiB |
+| forro, cor | 1536×3344 | 222 | 169 KiB |
+| corredor, parede | 2112×1584 | 409 | 382 KiB |
+| telas | 492×492 | 3000 | 190 e 206 KiB |
+
+Sala: 11,54 MiB sem o código (modelo 9,08, luz e sonda 2,46) e 72,5 MiB de memória de vídeo em texturas do modelo. A resolução de origem
+limita piso, parede e forro: mais perto que isso só com textura nova.
+
+## Campos opcionais do manifesto
+
+- `exposure`: número é a base da adaptação (0,6 a 1,7 vezes). Par `[min, max]` são os limites absolutos.
+- `nav`: arquivo com a forma de `nav` em `data/room.spec.json`.
+- `screens`: `{id: arquivo}` para malhas com `userData.screen`. O material precisa de imagem emissiva. Tocam no máximo dois.
+- `userData.reflect = false` tira a malha do reflexo do piso.
+
+## Medição de quadros
+
+`node tests/bench.mjs [url]` mostra o custo de cada parte com temporizador da GPU. `node tests/walk.mjs [url]` mostra o ritmo andando em
+1920×1080, e `--empty` repete com a cena vazia: se os dois forem iguais, quem limita é a máquina. Meça sem Blender aberto.
+`DIST=<pasta>` faz `tests/browser.mjs` e `tests/event.mjs` usarem outra compilação.

@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "model": "room.glb",
+  "lightmaps": [
+    {
+      "id": "ceiling",
+      "intensity": 3.141592653589793,
+      "high": "ceiling.512.ktx2",
+      "low": "ceiling.256.ktx2"
+    },
+    {
+      "id": "corridor",
+      "intensity": 3.141592653589793,
+      "high": "corridor.256.ktx2",
+      "low": "corridor.128.ktx2"
+    },
+    {
+      "id": "fittings",
+      "intensity": 3.141592653589793,
+      "high": "fittings.1k.ktx2",
+      "low": "fittings.512.ktx2"
+    },
+    {
+      "id": "joinery",
+      "intensity": 3.141592653589793,
+      "high": "joinery.1k.ktx2",
+      "low": "joinery.512.ktx2"
+    },
+    {
+      "id": "props",
+      "intensity": 3.141592653589793,
+      "high": "props.512.ktx2",
+      "low": "props.256.ktx2"
+    },
+    {
+      "id": "shades",
+      "intensity": 3.141592653589793,
+      "high": "shades.256.ktx2",
+      "low": "shades.128.ktx2"
+    },
+    {
+      "id": "shell",
+      "intensity": 3.141592653589793,
+      "high": "shell.512.ktx2",
+      "low": "shell.256.ktx2"
+    }
+  ],
+  "probe": {
+    "center": [
+      -3.46,
+      1.6,
+      -7.53
+    ],
+    "boxMin": [
+      -6.921,
+      0,
+      -15.062
+    ],
+    "boxMax": [
+      0,
+      3.17,
+      0
+    ],
+    "url": "probe.ktx2"
+  },
+  "exposure": 1,
+  "bytes": {
+    "room.glb": 9519996,
+    "probe.ktx2": 29176,
+    "ceiling.512.ktx2": 226558,
+    "corridor.256.ktx2": 68281,
+    "fittings.1k.ktx2": 967248,
+    "joinery.1k.ktx2": 702943,
+    "props.512.ktx2": 267187,
+    "shades.256.ktx2": 67310,
+    "shell.512.ktx2": 254547
+  }
+}

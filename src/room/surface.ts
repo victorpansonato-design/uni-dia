@@ -176,7 +176,9 @@ export function surface(source: MeshStandardMaterial, lightMap?: Texture, intens
   }
   // For the loader, which uploads them before entering, and for live screens.
   material.userData.maps = own
-  material.userData.roughness = { map: roughnessMap, factor: source.roughness }
+  material.userData.roughness = {
+    map: roughnessMap, factor: source.roughness, mean: source.userData.roughnessMean ?? source.roughness,
+  }
   material.onBeforeCompile = shader => {
     Object.assign(shader.uniforms, environment, own, floor?.uniforms)
     shader.vertexShader = varyings + shader.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>' + vertex)

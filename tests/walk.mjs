@@ -3,7 +3,7 @@ import { chromium } from 'playwright'
 import { createServer } from 'vite'
 
 const empty = process.argv.includes('--empty') // pacing of the machine itself: same walk, nothing to draw
-let [url] = process.argv.slice(2).filter(a => a !== '--empty'), server
+let [url] = process.argv.slice(2).filter(a => !a.startsWith('--')), server
 if (!url) {
   server = await createServer({ server: { host: '127.0.0.1', port: 5242 }, logLevel: 'warn' })
   await server.listen()
@@ -17,7 +17,7 @@ try {
   page.on('pageerror', e => console.log('pageerror', e.message))
   page.on('console', m => { if (['error', 'warning'].includes(m.type())) console.log(m.text().slice(0, 600)) })
   const start = Date.now()
-  await page.goto(url + '?sala=atual&audit=1', { waitUntil: 'commit' })
+  await page.goto(url + '?audit=1' + (process.argv.includes('--atual') ? '&sala=atual' : '') + '', { waitUntil: 'commit' })
   await page.waitForFunction(() => window.__sala?.ready, null, { timeout: 90000 })
   console.log('ready', Date.now() - start, 'ms')
   const times = await page.evaluate(async empty => {

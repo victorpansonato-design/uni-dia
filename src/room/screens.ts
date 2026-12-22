@@ -21,6 +21,8 @@ export class Screens {
   private matrix = new Matrix4()
   private middle = new Vector3()
   private asleep = false
+  /** A video plays in view, so the picture is never final. */
+  live = false
 
   constructor(meshes: Map<string, Mesh[]>, files: Record<string, string>, private wake: () => void) {
     for (const [id, group] of meshes) {
@@ -71,6 +73,7 @@ export class Screens {
         || a.box.getCenter(this.middle).distanceTo(camera.position) - b.box.getCenter(this.middle).distanceTo(camera.position))
       .slice(0, PLAYING)
     let changed = false
+    this.live = near.some(s => s.video && s.video.readyState > 1 && !s.video.paused)
     for (const screen of this.list) {
       if (near.includes(screen)) {
         if (!screen.video) this.open(screen)

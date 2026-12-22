@@ -6,7 +6,8 @@ const plain = (light: number) => new Float32Array(8 * 4 * 4).fill(light)
 it('opens for a dark view and closes for a bright one, within limits', () => {
   expect(meter(plain(0.001), 8, 4)).toBe(LIMITS[1])
   expect(meter(plain(100), 8, 4)).toBe(LIMITS[0])
-  expect(meter(plain(0.4), 8, 4)).toBeGreaterThan(meter(plain(0.45), 8, 4))
+  expect(meter(plain(0.001), 8, 4, [0.9, 1.15])).toBe(1.15)
+  expect(meter(plain(0.33), 8, 4)).toBeGreaterThan(meter(plain(0.36), 8, 4))
 })
 
 it('gives the centre more weight than the border', () => {

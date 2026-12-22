@@ -1,0 +1,186 @@
+{
+ "version": 1,
+ "model": "room.glb",
+ "lightmaps": [
+  {
+   "id": "corridor",
+   "intensity": 3.141592653589793,
+   "high": "corridor.512.ktx2",
+   "low": "corridor.256.ktx2"
+  },
+  {
+   "id": "hall",
+   "intensity": 3.141592653589793,
+   "high": "hall.1k.ktx2",
+   "low": "hall.512.ktx2"
+  },
+  {
+   "id": "rig",
+   "intensity": 3.141592653589793,
+   "high": "rig.1k.ktx2",
+   "low": "rig.512.ktx2"
+  },
+  {
+   "id": "s01",
+   "intensity": 3.141592653589793,
+   "high": "s01.512.ktx2",
+   "low": "s01.256.ktx2"
+  },
+  {
+   "id": "s02",
+   "intensity": 3.141592653589793,
+   "high": "s02.512.ktx2",
+   "low": "s02.256.ktx2"
+  },
+  {
+   "id": "s03",
+   "intensity": 3.141592653589793,
+   "high": "s03.512.ktx2",
+   "low": "s03.256.ktx2"
+  },
+  {
+   "id": "s04",
+   "intensity": 3.141592653589793,
+   "high": "s04.512.ktx2",
+   "low": "s04.256.ktx2"
+  },
+  {
+   "id": "s05",
+   "intensity": 3.141592653589793,
+   "high": "s05.512.ktx2",
+   "low": "s05.256.ktx2"
+  },
+  {
+   "id": "s06",
+   "intensity": 3.141592653589793,
+   "high": "s06.512.ktx2",
+   "low": "s06.256.ktx2"
+  },
+  {
+   "id": "s07",
+   "intensity": 3.141592653589793,
+   "high": "s07.512.ktx2",
+   "low": "s07.256.ktx2"
+  },
+  {
+   "id": "s08",
+   "intensity": 3.141592653589793,
+   "high": "s08.512.ktx2",
+   "low": "s08.256.ktx2"
+  },
+  {
+   "id": "s09",
+   "intensity": 3.141592653589793,
+   "high": "s09.512.ktx2",
+   "low": "s09.256.ktx2"
+  },
+  {
+   "id": "s10",
+   "intensity": 3.141592653589793,
+   "high": "s10.512.ktx2",
+   "low": "s10.256.ktx2"
+  },
+  {
+   "id": "s11",
+   "intensity": 3.141592653589793,
+   "high": "s11.512.ktx2",
+   "low": "s11.256.ktx2"
+  },
+  {
+   "id": "s12",
+   "intensity": 3.141592653589793,
+   "high": "s12.512.ktx2",
+   "low": "s12.256.ktx2"
+  }
+ ],
+ "probe": {
+  "center": [
+   -3.46,
+   1.5,
+   -7.53
+  ],
+  "boxMin": [
+   -6.921,
+   0,
+   -15.062
+  ],
+  "boxMax": [
+   0,
+   2.84,
+   0
+  ],
+  "url": "probe.ktx2"
+ },
+ "exposure": [
+  0.9,
+  1.15
+ ],
+ "nav": "nav.json",
+ "screens": {
+  "s01-memory": "screens/s01-memory.mp4",
+  "s01-video": "screens/s01-video.mp4",
+  "s02-ultrasound": "screens/s02-ultrasound.mp4",
+  "s02-video": "screens/s02-video.mp4",
+  "s03-micro": "screens/s03-micro.mp4",
+  "s03-video": "screens/s03-video.mp4",
+  "s04-main": "screens/s04-main.mp4",
+  "s05-main": "screens/s05-main.mp4",
+  "s06-main": "screens/s06-main.mp4",
+  "s06-vu": "screens/s06-vu.mp4",
+  "s08-editor": "screens/s08-editor.mp4",
+  "s09-legal": "screens/s09-legal.mp4",
+  "s10-live": "screens/s10-live.mp4",
+  "s11-ceo": "screens/s11-ceo.mp4",
+  "telao": "screens/telao.mp4"
+ },
+ "bytes": {
+  "corridor.256.ktx2": 59902,
+  "corridor.512.ktx2": 211469,
+  "hall.1k.ktx2": 1003621,
+  "hall.512.ktx2": 271844,
+  "nav.json": 422,
+  "probe.ktx2": 29594,
+  "rig.1k.ktx2": 918760,
+  "rig.512.ktx2": 255324,
+  "room.glb": 15352704,
+  "s01.256.ktx2": 57973,
+  "s01.512.ktx2": 203777,
+  "s02.256.ktx2": 64302,
+  "s02.512.ktx2": 235214,
+  "s03.256.ktx2": 66611,
+  "s03.512.ktx2": 243570,
+  "s04.256.ktx2": 62509,
+  "s04.512.ktx2": 226725,
+  "s05.256.ktx2": 65757,
+  "s05.512.ktx2": 242347,
+  "s06.256.ktx2": 65844,
+  "s06.512.ktx2": 230814,
+  "s07.256.ktx2": 57432,
+  "s07.512.ktx2": 190869,
+  "s08.256.ktx2": 66260,
+  "s08.512.ktx2": 240130,
+  "s09.256.ktx2": 66248,
+  "s09.512.ktx2": 242202,
+  "s10.256.ktx2": 66236,
+  "s10.512.ktx2": 233745,
+  "s11.256.ktx2": 60276,
+  "s11.512.ktx2": 210360,
+  "s12.256.ktx2": 63581,
+  "s12.512.ktx2": 225421,
+  "screens/s01-memory.mp4": 112447,
+  "screens/s01-video.mp4": 598514,
+  "screens/s02-ultrasound.mp4": 587477,
+  "screens/s02-video.mp4": 480290,
+  "screens/s03-micro.mp4": 600399,
+  "screens/s03-video.mp4": 500925,
+  "screens/s04-main.mp4": 117631,
+  "screens/s05-main.mp4": 362262,
+  "screens/s06-main.mp4": 298630,
+  "screens/s06-vu.mp4": 54971,
+  "screens/s08-editor.mp4": 128574,
+  "screens/s09-legal.mp4": 176784,
+  "screens/s10-live.mp4": 165935,
+  "screens/s11-ceo.mp4": 306853,
+  "screens/telao.mp4": 2455632
+ }
+}

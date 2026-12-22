@@ -1,7 +1,7 @@
 import {
-  Camera, HalfFloatType, LinearMipmapLinearFilter, MathUtils, Matrix4, Mesh, NoBlending, PerspectiveCamera, Plane, PlaneGeometry,
-  Scene, ShaderMaterial, Vector2, Vector3, Vector4, WebGLRenderTarget, type Material, type Texture,
-  type WebGLRenderer,
+  Box3, Camera, DepthTexture, HalfFloatType, LinearMipmapLinearFilter, MathUtils, Matrix4, Mesh, NoBlending,
+  PerspectiveCamera, Plane, PlaneGeometry, Scene, ShaderMaterial, UnsignedIntType, Vector2, Vector3, Vector4,
+  WebGLRenderTarget, type Material, type Texture, type WebGLRenderer,
 } from 'three'
 import { MIRRORED } from './materials'
 import type { BoxProbe } from './surface'
@@ -9,8 +9,9 @@ import type { BoxProbe } from './surface'
 const TAPS = 16
 // The mirrored view is wider than the screen so rough lobes near the border still find something to hit.
 const MARGIN = 1.35
-const MIRROR_SCALE = 0.25
-const RESOLVE_SCALE = 1 / 5
+// Share of the screen each buffer has. A satin floor blurs everything, a polished one shows shapes and needs the pixels.
+const SATIN = { roughness: 0.33, mirror: 0.25, resolve: 1 / 5, blur: 1 }
+const POLISHED = { roughness: 0.22, mirror: 0.45, resolve: 1 / 3, blur: 0.3 }
 
 // Hammersley set in polar form, shared by every pixel: no noise, the prefiltered mips hide the pattern.
 const taps = Array.from({ length: TAPS }, (_, i) => {
@@ -19,17 +20,27 @@ const taps = Array.from({ length: TAPS }, (_, i) => {
   return new Vector2(Math.sqrt((i + 0.5) / TAPS), bits * 2 * Math.PI)
 })
 
-// Rough mirror. For each floor point, sample the visible GGX lobe, find where each ray leaves the room and
-// read that point in the mirrored image. Blur therefore grows with the distance from object to floor and stretches
+// Rough mirror. For each floor point, sample the visible GGX lobe, find what each ray meets and read that
+// point in the mirrored image. Blur therefore grows with the distance from object to floor and stretches
 // at grazing angles by itself. alpha is how much of the lobe the image covers; the probe supplies the rest.
 const resolve = `
   uniform sampler2D image, roughnessMap;
+  uniform highp sampler2D depth;
   uniform bool hasRoughnessMap;
-  uniform float roughnessFactor, texel;
-  uniform mat4 unproject, projection;
+  uniform float roughnessFactor, texel, blur;
+  uniform mat4 unproject, projection, unprojection;
   uniform vec3 eye, roomMin, roomMax;
   uniform vec2 taps[${TAPS}];
   varying vec2 at;
+  vec2 onImage(vec4 hit) { return hit.xy / hit.w * 0.5 + 0.5; }
+  // Distance from the floor to what the mirrored image shows at uv; where it shows nothing, keep the guess.
+  float reach(vec3 origin, vec2 uv, float guess) {
+    if (any(lessThan(uv, vec2(0.0))) || any(greaterThan(uv, vec2(1.0)))) return guess;
+    float d = textureLod(depth, uv, 0.0).r;
+    if (d >= 1.0) return guess;
+    vec4 point = unprojection * vec4(vec3(uv, d) * 2.0 - 1.0, 1.0);
+    return clamp(distance(point.xyz / point.w, origin), 0.02, 1e3);
+  }
   void main() {
     gl_FragColor = vec4(0.0);
     vec4 far = unproject * vec4(at, 1.0, 1.0);
@@ -44,6 +55,9 @@ const resolve = `
     vec3 side = normalize(vec3(-stretched.y, stretched.x + 1e-6, 0.0));
     vec3 up = cross(stretched, side);
     float maskV = 2.0 / (1.0 + sqrt(1.0 + a2 * (1.0 / (v.z * v.z) - 1.0)));
+    // Along the mirror direction every distance projects to the same point, so its depth is exact.
+    vec4 straight = projection * vec4(origin + reflect(ray, vec3(0.0, 1.0, 0.0)), 1.0);
+    float nearest = straight.w > 0.0 ? reach(origin, onImage(straight), 1e3) : 1e3;
     vec3 sum = vec3(0.0);
     float covered = 0.0, total = 0.0;
     for (int i = 0; i < ${TAPS}; i++) {
@@ -57,10 +71,14 @@ const resolve = `
       total += weight;
       vec3 dir = l.xzy;
       vec3 exits = (mix(roomMin, roomMax, step(vec3(0.0), dir)) - inside) / (sign(dir) * max(abs(dir), vec3(1e-5)));
-      float travel = max(0.02, min(min(exits.x, exits.y), exits.z));
+      float travel = max(0.02, min(nearest, min(min(exits.x, exits.y), exits.z)));
       vec4 hit = projection * vec4(origin + dir * travel, 1.0);
       if (hit.w <= 0.0) continue;
-      vec2 uv = hit.xy / hit.w * 0.5 + 0.5;
+      // One step of refinement: a tap that leaves the outline of the nearest object lands on what is behind it.
+      travel = reach(origin, onImage(hit), travel);
+      hit = projection * vec4(origin + dir * travel, 1.0);
+      if (hit.w <= 0.0) continue;
+      vec2 uv = onImage(hit);
       vec2 border = min(uv, 1.0 - uv);
       weight *= smoothstep(0.0, 0.08, min(border.x, border.y));
       if (weight <= 0.0) continue;
@@ -71,7 +89,7 @@ const resolve = `
       float cosine = hit.w / length(seen);
       float area = travel * travel / (float(${TAPS}) * pdf);
       float pixel = texel * texel * cosine * cosine * cosine * dot(seen, seen);
-      float lod = max(0.0, 0.5 * log2(area / pixel) + 1.0);
+      float lod = max(0.0, 0.5 * log2(area / pixel) + blur);
       sum += weight * textureLod(image, uv, lod).rgb;
       covered += weight;
     }
@@ -85,19 +103,20 @@ export class Planar {
   private clip = new Vector4()
   private corner = new Vector4()
   private forward = new Vector3()
-  private projection = new Matrix4()
   private view = new Matrix4()
   private drawn = new Matrix4()
   private size = new Vector2()
   private target = new WebGLRenderTarget(1, 1, {
     type: HalfFloatType, generateMipmaps: true, minFilter: LinearMipmapLinearFilter,
+    depthTexture: new DepthTexture(1, 1, UnsignedIntType),
   })
   private resolved = new WebGLRenderTarget(1, 1, { type: HalfFloatType, depthBuffer: false })
   private material = new ShaderMaterial({
     uniforms: {
-      image: { value: this.target.texture }, roughnessMap: { value: null as Texture | null },
-      hasRoughnessMap: { value: false }, roughnessFactor: { value: 1 }, texel: { value: 0 },
-      unproject: { value: new Matrix4() }, projection: { value: new Matrix4() }, eye: { value: new Vector3() },
+      image: { value: this.target.texture }, depth: { value: this.target.depthTexture }, roughnessMap: { value: null as Texture | null },
+      hasRoughnessMap: { value: false }, roughnessFactor: { value: 1 }, texel: { value: 0 }, blur: { value: 0 },
+      unproject: { value: new Matrix4() }, projection: { value: new Matrix4() },
+      unprojection: { value: new Matrix4() }, eye: { value: new Vector3() },
       roomMin: { value: new Vector3() }, roomMax: { value: new Vector3() }, taps: { value: taps },
     },
     vertexShader: 'varying vec2 at; void main() { at = position.xy; gl_Position = vec4(position.xy, 0.0, 1.0); }',
@@ -119,8 +138,14 @@ export class Planar {
     this.pass.add(quad)
   }
 
+  /** The largest floor sets the roughness of the reflection. */
   add(floor: Mesh) {
+    const area = (mesh: Mesh) => {
+      const { min, max } = new Box3().setFromObject(mesh)
+      return (max.x - min.x) * (max.z - min.z)
+    }
     this.floors.push(floor)
+    this.floors.sort((a, b) => area(b) - area(a))
     this.refresh()
   }
 
@@ -147,10 +172,13 @@ export class Planar {
     camera.updateMatrixWorld()
     view.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)
     renderer.getDrawingBufferSize(size)
-    const width = Math.ceil(size.x * MIRROR_SCALE), height = Math.ceil(size.y * MIRROR_SCALE)
+    const gloss = (this.floors[0].material as Material).userData.roughness
+    const polish = MathUtils.clamp((SATIN.roughness - gloss.mean) / (SATIN.roughness - POLISHED.roughness), 0, 1)
+    const share = (key: 'mirror' | 'resolve' | 'blur') => MathUtils.lerp(SATIN[key], POLISHED[key], polish)
+    const width = Math.ceil(size.x * share('mirror')), height = Math.ceil(size.y * share('mirror'))
     if (!this.dirty && view.equals(this.drawn) && target.width === width && target.height === height) return
     target.setSize(width, height)
-    resolved.setSize(Math.ceil(size.x * RESOLVE_SCALE), Math.ceil(size.y * RESOLVE_SCALE))
+    resolved.setSize(Math.ceil(size.x * share('resolve')), Math.ceil(size.y * share('resolve')))
 
     mirror.copy(camera, false)
     mirror.layers.set(MIRRORED)
@@ -183,12 +211,13 @@ export class Planar {
     mirror.projectionMatrixInverse.copy(mirror.projectionMatrix).invert()
 
     const inputs = this.material.uniforms
-    const gloss = this.floors.map(f => (f.material as Material).userData.roughness).sort((a, b) => +!!b.map - +!!a.map)[0]
     inputs.roughnessMap.value = gloss.map
     inputs.hasRoughnessMap.value = !!gloss.map
     inputs.roughnessFactor.value = gloss.factor
+    inputs.blur.value = share('blur')
     inputs.texel.value = 2 * tangent / height
     inputs.projection.value.multiplyMatrices(mirror.projectionMatrix, mirror.matrixWorldInverse)
+    inputs.unprojection.value.copy(inputs.projection.value).invert()
     inputs.unproject.value.copy(view).invert()
     inputs.eye.value.setFromMatrixPosition(camera.matrixWorld)
 

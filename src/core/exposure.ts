@@ -6,12 +6,13 @@ import { MIRRORED } from '../room/materials'
 const WIDTH = 48, HEIGHT = 32
 const KEY = 0.34 // display-linear mean that puts the white wall near 215 of 255
 const LAMP = 3 // brighter pixels are light sources and count only up to here
-export const LIMITS = [0.6, 1.7] as const
+export type Range = readonly [number, number]
+export const LIMITS: Range = [0.6, 1.7] // around the exposure of the manifest, unless it brings its own pair
 const SETTLE = 0.8 // seconds to cover 95% of the way
 const INTERVAL = 250
 
 /** Exposure factor for a small linear RGBA frame, weighting the centre like a phone does. */
-export function meter(pixels: ArrayLike<number>, width: number, height: number) {
+export function meter(pixels: ArrayLike<number>, width: number, height: number, [low, high] = LIMITS) {
   let sum = 0, total = 0
   for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
     const i = (x + y * width) * 4
@@ -22,7 +23,7 @@ export function meter(pixels: ArrayLike<number>, width: number, height: number) 
     total += weight
   }
   const mean = sum / total
-  return mean > 0 ? Math.min(LIMITS[1], Math.max(LIMITS[0], KEY / mean)) : 1
+  return mean > 0 ? Math.min(high, Math.max(low, KEY / mean)) : high
 }
 
 export function approach(value: number, goal: number, dt: number) {
@@ -41,10 +42,14 @@ export class Exposure {
   private pending = false
   private value = 1
   private goal = 1
+  private base = 1
+  private range = LIMITS
   private enabled: boolean
 
-  constructor(private renderer: WebGLRenderer, private base: number, private wake: () => void) {
+  constructor(private renderer: WebGLRenderer, setting: number | Range, private wake: () => void) {
     const { extensions } = renderer
+    if (typeof setting === 'number') this.base = setting
+    else this.range = setting
     this.enabled = extensions.has('EXT_color_buffer_float') || extensions.has('EXT_color_buffer_half_float')
   }
 
@@ -61,7 +66,7 @@ export class Exposure {
     camera.layers.mask = layers
   }
 
-  private read() { return meter(Array.from(this.raw, DataUtils.fromHalfFloat), WIDTH, HEIGHT) }
+  private read() { return meter(Array.from(this.raw, DataUtils.fromHalfFloat), WIDTH, HEIGHT, this.range) }
 
   private apply() { this.renderer.toneMappingExposure = this.base * this.value }
 

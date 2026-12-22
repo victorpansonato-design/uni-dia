@@ -14,7 +14,8 @@ interface Manifest {
   model: string
   lightmaps: { id: string, high: string, low: string, intensity: number }[]
   probe: BoxProbe & { url: string }
-  exposure: number
+  /** A number is the base the eye adapts around. A pair is the lowest and highest exposure it may reach. */
+  exposure?: number | [number, number]
   /** Size of each file, so the bar knows the total from the start. */
   bytes?: Record<string, number>
   nav?: string
@@ -137,6 +138,6 @@ export async function loadRoom(found: Awaited<ReturnType<typeof openRoom>>, rend
   }
   const videos = Object.fromEntries(Object.entries(data.screens ?? {}).map(([id, file]) => [id, new URL(file, base).href]))
   return {
-    targets, root: model.scene, exposure: data.exposure, restore, screens: new Screens(screens, videos, wake),
+    targets, root: model.scene, exposure: data.exposure ?? 1, restore, screens: new Screens(screens, videos, wake),
   }
 }

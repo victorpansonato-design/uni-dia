@@ -7,5 +7,5 @@
   "obstacles": [
     {"id": "credential-desk", "min": [-5.76, -1.2], "max": [-5.2, -0.3]}
   ],
-  "start": {"position": [-1.75, -0.5], "lookAt": [-3.46, 1.5, -14.86]}
+  "start": {"position": [-3.46, -0.6], "lookAt": [-3.46, 1.5, -14.86]}
 }

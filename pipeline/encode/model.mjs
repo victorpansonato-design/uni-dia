@@ -61,6 +61,8 @@ for (const material of doc.getRoot().listMaterials()) {
   const rough = material.getMetallicRoughnessTexture()
   let mean = material.getRoughnessFactor()
   if (rough) mean *= (await sharp(rough.getImage(), { limitInputPixels: false }).stats()).channels[1].mean / 255
+  // The floor reflection sizes its buffers by this.
+  if (rough && floors.has(material)) material.setExtras({ ...material.getExtras(), roughnessMean: mean })
   if (!coated && (floors.has(material) || mean > SATIN)) material.setNormalTexture(null)
   if (rough && !coated && !floors.has(material) && material.getMetallicFactor() === 0) {
     material.setMetallicRoughnessTexture(null).setRoughnessFactor(mean)
