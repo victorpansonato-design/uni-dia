@@ -10,6 +10,50 @@ import bpy
 import numpy as np
 
 
+TINY = .03                                         # metres; screws and the beads of the blind chains
+CELL = 4                                           # texels reserved for each tiny part
+
+
+def tiny_parts(mesh):
+    """Number of the loose part of each face, or -1 when the part is large enough for a real unwrap."""
+    parent = list(range(len(mesh.vertices)))
+
+    def root(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    for edge in mesh.edges:
+        a, b = map(root, edge.vertices)
+        parent[a] = b
+    _, part = np.unique([root(i) for i in range(len(parent))], return_inverse=True)
+    co = np.empty(len(parent) * 3)
+    mesh.vertices.foreach_get("co", co)
+    co = co.reshape(-1, 3)
+    low, high = np.full((part.max() + 1, 3), np.inf), np.full((part.max() + 1, 3), -np.inf)
+    np.minimum.at(low, part, co)
+    np.maximum.at(high, part, co)
+    small = np.linalg.norm(high - low, axis=1) < TINY
+    number = np.where(small, small.cumsum() - 1, -1)
+    return number[part[[face.vertices[0] for face in mesh.polygons]]], int(small.sum())
+
+
+def cells(mesh, number, first, size):
+    """All faces of a tiny part share one small square: one light value is all the eye can tell apart."""
+    uv = {}
+    for face, part in zip(mesh.polygons, number):
+        if part < 0:
+            continue
+        row, column = divmod(first + part, size // CELL)
+        n = face.loop_total
+        for k in range(n):
+            angle = 2 * math.pi * k / n + math.pi / 4
+            uv[face.loop_start + k] = ((column + .5) * CELL + 1.35 * math.cos(angle),
+                                       (row + .5) * CELL + 1.35 * math.sin(angle))
+    return uv
+
+
 def prepare_uv(objects, size, padding):
     bpy.ops.object.select_all(action="DESELECT")
     for obj in objects:
@@ -30,31 +74,52 @@ def prepare_uv(objects, size, padding):
         mesh.uv_layers.active_index = 1
         mesh.uv_layers[0].active_render = True
 
+    tiny, count = [], 0
     for obj in objects:
+        number, found = tiny_parts(obj.data)
+        tiny.append((number, count))
+        count += found
+        obj.data.polygons.foreach_set("select", number < 0)
         obj.select_set(True)
-    print('Unwrap', flush=True)
+    strip = math.ceil(count / (size // CELL)) * CELL / size
+    print(f'Unwrap, {count} tiny parts in {strip:.1%} of the atlas', flush=True)
     bpy.ops.object.transform_apply(location=False, rotation=False, scale=True, isolate_users=True)
+    bpy.context.tool_settings.mesh_select_mode = (False, False, True)
     bpy.ops.object.mode_set(mode="EDIT")
-    bpy.ops.mesh.select_all(action="SELECT")
     print('Project', flush=True)
-    bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=.001)
+    bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=.001, correct_aspect=False)
     bpy.ops.uv.select_all(action='SELECT')
     bpy.ops.uv.average_islands_scale()
     print('Pack', flush=True)
     bpy.ops.uv.pack_islands(margin_method="FRACTION", margin=padding / size, shape_method="AABB")
     bpy.ops.object.mode_set(mode="OBJECT")
-    for obj in objects:
-        uv = obj.data.uv_layers[1].uv
-        coords = np.empty(len(uv)*2, dtype=np.float32)
-        uv.foreach_get("vector", coords)
+    # Thousands of small charts plus their margins can exceed the square. Shrink the whole layout to fit.
+    layers = [obj.data.uv_layers[1] for obj in objects]
+    charts = [np.empty(len(layer.uv)*2, dtype=np.float32) for layer in layers]
+    for layer, coords in zip(layers, charts):
+        layer.uv.foreach_get("vector", coords)
+    normal = [np.repeat(number < 0, [face.loop_total for face in obj.data.polygons])
+              for obj, (number, _) in zip(objects, tiny)]
+    top = max(coords.reshape(-1, 2)[keep].max(initial=0) for coords, keep in zip(charts, normal)) / (1 - strip)
+    print(f"Atlas extent {top:.3f}, margin {padding / max(top, 1):.1f} px", flush=True)
+    if padding / max(top, 1) < 1.5:
+        raise ValueError(f"Too many charts for {size} px")
+    for obj, layer, coords, (number, first) in zip(objects, layers, charts, tiny):
+        coords /= max(top, 1) * 1.00001
+        coords[1::2] += strip
+        for loop, (u, v) in cells(obj.data, number, first, size).items():
+            coords[2*loop:2*loop+2] = u / size, v / size
+        layer.uv.foreach_set("vector", coords)
         if not np.isfinite(coords).all() or coords.min() < -1e-5 or coords.max() > 1.00001:
             raise ValueError(f"Atlas overflow: {obj.name}")
-        obj.data.uv_layers[1].name = "uv1"
+        layer.name = "uv1"
 
 
 def bake(atlas, objects, args):
-    size = args.size
-    prepare_uv(objects, size, args.padding or max(4, size // 128))
+    share = dict(item.split("=") for item in args.scale.split(",") if item)
+    size = max(256, int(args.size * float(share.get(atlas, 1))))
+    if size.bit_count() != 1:
+        raise ValueError(f"Atlas size must be a power of two: {atlas} {size}")
     image = bpy.data.images.new(atlas, width=size, height=size, float_buffer=True, alpha=True)
     image.generated_color = (0., 0., 0., 0.)
     image.colorspace_settings.name = "Linear Rec.709"
@@ -69,6 +134,8 @@ def bake(atlas, objects, args):
         node.image = image
         nodes.active = node
         targets.append((nodes, old, node))
+    # Blender stretches UVs by the aspect of each active image, so unwrap only after the square target is active.
+    prepare_uv(objects, size, args.padding or max(4, size // 256))
     start = time.perf_counter()
     print('Start bake', flush=True)
     result = bpy.ops.object.bake(type="DIFFUSE", pass_filter={"DIRECT", "INDIRECT"},
@@ -103,6 +170,7 @@ def main():
     parser.add_argument("--size", type=int, required=True)
     parser.add_argument("--samples", type=int, required=True)
     parser.add_argument("--padding", type=int)
+    parser.add_argument("--scale", default="", help="Atlas size relative to --size, e.g. corridor=0.25,props=0.5")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
     args.out.mkdir(parents=True, exist_ok=True)
     scene = bpy.context.scene

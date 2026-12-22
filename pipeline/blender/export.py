@@ -23,6 +23,15 @@ if scene.get("synthetic_fixture", False):
     node.inputs["Emission Strength"].default_value = 1.
     tree.links.new(node.outputs[0], tree.nodes["Material Output"].inputs["Surface"])
 
+# Fabric that lets light through is a mix in Cycles. The baked atlas already holds the transmitted light
+# (the DIFFUSE pass includes the translucent lobe), so glTF only needs the Principled half.
+for mat in bpy.data.materials:
+    nodes = mat.node_tree.nodes if mat.node_tree else []
+    if not scene.get("synthetic_fixture", False) and any(n.type == "BSDF_TRANSLUCENT" for n in nodes):
+        principled = next(n for n in nodes if n.type == "BSDF_PRINCIPLED")
+        output = next(n for n in nodes if n.type == "OUTPUT_MATERIAL")
+        mat.node_tree.links.new(principled.outputs[0], output.inputs["Surface"])
+
 bpy.ops.export_scene.gltf(filepath=str(model), export_format="GLB", export_texcoords=True,
                           export_extras=True, export_yup=True, export_animations=False,
                           export_cameras=True, export_lights=False, use_renderable=True)

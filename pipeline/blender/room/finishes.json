@@ -1,0 +1,21 @@
+{
+  "light": {"tubes": 90.0, "backdrop": 25.0, "world": 15.0, "sun": 15.0, "viewTransform": "AgX", "exposure": 0.0, "source": "one set for p23 p24 p26 p28 p36: tubes, backdrop and sky rendered apart and fitted together against the greys of the photos; radiance in units of 100 cd/m2; the bake uses these values"},
+  "tray": {"color": [214, 214, 209], "roughness": 0.45, "source": "p24 p36, white painted steel"},
+  "tray-inside": {"color": [34, 33, 32], "roughness": 0.9, "source": "p36, slots and open caps"},
+  "cable": {"color": [26, 26, 28], "roughness": 0.55, "source": "p39"},
+  "fixture-silver": {"color": [176, 179, 177], "roughness": 0.35, "metallic": 0.2, "source": "p26 p39, caps of the lit rows and closed duct"},
+  "tube-off": {"color": [196, 200, 201], "roughness": 0.3, "source": "p36"},
+  "tube-on": {"color": [255, 255, 255], "roughness": 0.4, "emission": [250, 252, 255], "strength": 90.0, "source": "radiance in units of 100 cd/m2, so a white wall under classroom light sits near 1"},
+  "skirting": {"color": [38, 38, 39], "roughness": 0.42, "source": "p02 p35"},
+  "frame": {"color": [222, 220, 220], "roughness": 0.28, "source": "p01 p02"},
+  "aluminium": {"color": [168, 172, 172], "roughness": 0.35, "metallic": 0.6, "source": "p02"},
+  "track": {"color": [52, 52, 54], "roughness": 0.6, "source": "p01 p02"},
+  "glass": {"color": [222, 235, 230], "roughness": 0.03, "alpha": 0.1, "two_sided": true, "source": "p01"},
+  "vinyl-blue": {"color": [6, 14, 98], "roughness": 0.3, "two_sided": true, "source": "p02, assets/graphics colours"},
+  "shade": {"color": [188, 188, 189], "roughness": 0.55, "alpha": 0.95, "two_sided": true, "transmission": 0.15, "source": "p01 p25", "tile": [0.16, 0.16]},
+  "blind": {"color": [214, 208, 198], "roughness": 0.7, "alpha": 0.74, "two_sided": true, "transmission": 0.05, "source": "p36: the street stays sharp behind the cloth, so a fifth of the light crosses the weave straight (alpha times the opacity map) and only a veil is diffused", "tile": [0.16, 0.16]},
+  "olive": {"roughness": 0.6, "source": "inventory window-piers"},
+  "corridor-ceiling": {"color": [206, 200, 194], "roughness": 0.8, "source": "p01"},
+  "corridor-floor": {"tile": [2.0, 2.0], "source": "pipeline/textures/surfaces/tiles.py, until assets/surfaces/index.json exists"},
+  "window-film": {"backlight": 1.2, "source": "p36 p37, bare film between the shades against a white wall near 1"}
+}

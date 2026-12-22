@@ -1,0 +1,511 @@
+{
+ "brick": {
+  "kind": "plane",
+  "plane": "z=-L",
+  "sizeM": [
+   6.9209,
+   2.8045
+  ],
+  "origin": [
+   -6.9209,
+   0,
+   -15.0619
+  ],
+  "u": "+x",
+  "v": "+y",
+  "pixels": [
+   4096,
+   1660
+  ],
+  "pixelsNormalRoughness": [
+   2048,
+   830
+  ],
+  "pxPerM": 591.8,
+  "scalars": {
+   "metallic": 0,
+   "ior": 1.5,
+   "clearcoat": 0.55,
+   "clearcoatRoughness": 0.16,
+   "clearcoatMap": "clearcoat.png"
+  },
+  "photos": [
+   "p15",
+   "p16",
+   "p17",
+   "p14",
+   "p18",
+   "p19",
+   "p24"
+  ],
+  "synthesizedFraction": 0.268,
+  "confidence": "alta até a 15ª fiada; média nas de trás das carteiras",
+  "deltaE00": {
+   "p16": {
+    "deltaE00_exposure": 5.48,
+    "deltaE00_lightRemoved": 3.71,
+    "p90": 8.55,
+    "blocks": 158
+   },
+   "p17": {
+    "deltaE00_exposure": 3.05,
+    "deltaE00_lightRemoved": 1.71,
+    "p90": 2.85,
+    "blocks": 91
+   }
+  },
+  "note": "Fração por tijolo sem cor medida. Estrias, poros, argamassa e brilho por face são sintetizados mesmo nos observados. A faixa atrás do pilar é só argamassa. Verniz só na face: use clearcoat.png.",
+  "files": [
+   "basecolor.png",
+   "clearcoat.png",
+   "normal.png",
+   "roughness.png"
+  ]
+ },
+ "floor": {
+  "kind": "plane",
+  "plane": "y=0",
+  "sizeM": [
+   6.9209,
+   15.0619
+  ],
+  "origin": [
+   -6.9209,
+   0,
+   0
+  ],
+  "u": "+x",
+  "v": "-z",
+  "pixels": [
+   2048,
+   4456
+  ],
+  "pixelsNormalRoughness": [
+   1024,
+   2228
+  ],
+  "pxPerM": 295.9,
+  "scalars": {
+   "metallic": 0,
+   "ior": 1.5,
+   "clearcoat": 0
+  },
+  "photos": [
+   "p05",
+   "p07",
+   "p11",
+   "p12",
+   "p13",
+   "p23",
+   "p24",
+   "p25",
+   "p26",
+   "p28",
+   "p30",
+   "p31",
+   "p32",
+   "p33",
+   "p34",
+   "p35"
+  ],
+  "synthesizedFraction": 0.899,
+  "confidence": "alta no corredor junto à parede branca; média no restante",
+  "deltaE00": {
+   "p34": {
+    "deltaE00_exposure": 6.93,
+    "deltaE00_lightRemoved": 2.26,
+    "p90": 3.96,
+    "blocks": 187
+   },
+   "p12": {
+    "deltaE00_exposure": 3.6,
+    "deltaE00_lightRemoved": 1.49,
+    "p90": 2.2,
+    "blocks": 109
+   },
+   "p07": {
+    "deltaE00_exposure": 2.96,
+    "deltaE00_lightRemoved": 1.33,
+    "p90": 2.43,
+    "blocks": 62
+   }
+  },
+  "note": "Desgaste já mesclado: falhas grandes recortadas de p11 e p25, lascas traçadas à mão em p11, p25 e p26. Fora da área vista, a textura vem de recortes do piso observado. Continuação da junta remendada até o vidro é suposição.",
+  "deltaE00MissingPaint": {
+   "p11": {
+    "deltaE00_exposure": 3.02,
+    "deltaE00_lightRemoved": 2.06,
+    "p90": 3.85,
+    "blocks": 115
+   },
+   "p25": {
+    "deltaE00_exposure": 2.43,
+    "deltaE00_lightRemoved": 2.38,
+    "p90": 3.39,
+    "blocks": 23
+   }
+  },
+  "files": [
+   "basecolor.png",
+   "normal.png",
+   "roughness.png"
+  ]
+ },
+ "wall": {
+  "kind": "plane",
+  "plane": "x=0",
+  "sizeM": [
+   15.0619,
+   3.17
+  ],
+  "origin": [
+   0,
+   0,
+   -15.0619
+  ],
+  "u": "+z",
+  "v": "+y",
+  "pixels": [
+   4096,
+   864
+  ],
+  "pixelsNormalRoughness": [
+   2048,
+   432
+  ],
+  "pxPerM": 271.9,
+  "scalars": {
+   "metallic": 0,
+   "ior": 1.46
+  },
+  "photos": [
+   "p05",
+   "p07",
+   "p24",
+   "p30",
+   "p31",
+   "p32",
+   "p33",
+   "p34",
+   "p35"
+  ],
+  "synthesizedFraction": 0.625,
+  "confidence": "alta na faixa baixa vista; média no restante",
+  "deltaE00": {
+   "p34": {
+    "deltaE00_exposure": 1.62,
+    "deltaE00_lightRemoved": 1.3,
+    "p90": 2.16,
+    "blocks": 162
+   },
+   "p33": {
+    "deltaE00_exposure": 2.61,
+    "deltaE00_lightRemoved": 1.55,
+    "p90": 2.38,
+    "blocks": 276
+   }
+  },
+  "note": "Marcas acima de 60% da altura descartadas (eram sombras dos aparelhos).",
+  "files": [
+   "basecolor.png",
+   "normal.png",
+   "roughness.png"
+  ]
+ },
+ "ceiling": {
+  "kind": "plane",
+  "plane": "y=H",
+  "sizeM": [
+   6.9209,
+   15.0619
+  ],
+  "origin": [
+   -6.9209,
+   3.17,
+   0
+  ],
+  "u": "+x",
+  "v": "-z",
+  "pixels": [
+   1536,
+   3344
+  ],
+  "pixelsNormalRoughness": [
+   768,
+   1672
+  ],
+  "pxPerM": 221.9,
+  "scalars": {
+   "metallic": 0,
+   "ior": 1.46
+  },
+  "photos": [
+   "p05",
+   "p07",
+   "p11",
+   "p12",
+   "p13",
+   "p16",
+   "p17",
+   "p23",
+   "p24",
+   "p25",
+   "p26",
+   "p28",
+   "p30",
+   "p31",
+   "p37",
+   "p38",
+   "p40"
+  ],
+  "synthesizedFraction": 0.727,
+  "confidence": "média",
+  "deltaE00": {
+   "p38": {
+    "deltaE00_exposure": 3.65,
+    "deltaE00_lightRemoved": 1.66,
+    "p90": 2.73,
+    "blocks": 227
+   },
+   "p25": {
+    "deltaE00_exposure": 3.57,
+    "deltaE00_lightRemoved": 1.68,
+    "p90": 2.47,
+    "blocks": 117
+   }
+  },
+  "note": "Uma imagem para os dois planos do teto. O cordão das emendas (25 mm, relevo) é da geometria; aqui só a sujeira das bordas e a massa em volta, nas posições de measurements.json.",
+  "files": [
+   "basecolor.png",
+   "normal.png",
+   "roughness.png"
+  ]
+ },
+ "blind": {
+  "kind": "tile",
+  "sizeM": [
+   0.16,
+   0.16
+  ],
+  "pixels": [
+   1024,
+   1024
+  ],
+  "pxPerM": 6400.0,
+  "scalars": {
+   "metallic": 0,
+   "ior": 1.5,
+   "openness": 0.1,
+   "transmission": 0.319,
+   "opacityMap": "opacity.png",
+   "transmissionMap": "transmission.png",
+   "doubleSided": true
+  },
+  "photos": [
+   "p25",
+   "p37",
+   "p26",
+   "p36"
+  ],
+  "synthesizedFraction": 1.0,
+  "confidence": "média",
+  "note": "Trama de 1,25 mm. Abertura e transmissão estimadas pelo contraste do exterior em p37.",
+  "files": [
+   "basecolor.png",
+   "normal.png",
+   "opacity.png",
+   "roughness.png",
+   "transmission.png"
+  ]
+ },
+ "shade": {
+  "kind": "tile",
+  "sizeM": [
+   0.16,
+   0.16
+  ],
+  "pixels": [
+   1024,
+   1024
+  ],
+  "pxPerM": 6400.0,
+  "scalars": {
+   "metallic": 0,
+   "ior": 1.5,
+   "openness": 0.045,
+   "transmission": 0.106,
+   "opacityMap": "opacity.png",
+   "transmissionMap": "transmission.png",
+   "doubleSided": true
+  },
+  "photos": [
+   "p26",
+   "p37",
+   "p30"
+  ],
+  "synthesizedFraction": 1.0,
+  "confidence": "média",
+  "note": "Mesma trama, cinza, mais fechada e acetinada: reflete as lâmpadas.",
+  "files": [
+   "basecolor.png",
+   "normal.png",
+   "opacity.png",
+   "roughness.png",
+   "transmission.png"
+  ]
+ },
+ "olive": {
+  "kind": "tile",
+  "sizeM": [
+   1.0,
+   1.0
+  ],
+  "pixels": [
+   1024,
+   1024
+  ],
+  "pxPerM": 1024.0,
+  "scalars": {
+   "metallic": 0,
+   "ior": 1.5
+  },
+  "photos": [
+   "p11",
+   "p16",
+   "p19",
+   "p26"
+  ],
+  "synthesizedFraction": 1.0,
+  "confidence": "média",
+  "note": "Cor pela razão com a parede branca na mesma foto.",
+  "files": [
+   "basecolor.png",
+   "normal.png",
+   "roughness.png"
+  ]
+ },
+ "corridor-floor": {
+  "kind": "tile",
+  "sizeM": [
+   2.0,
+   2.0
+  ],
+  "pixels": [
+   1024,
+   1024
+  ],
+  "pxPerM": 512.0,
+  "scalars": {
+   "metallic": 0,
+   "ior": 1.5
+  },
+  "photos": [
+   "p01",
+   "p31",
+   "p35",
+   "p38"
+  ],
+  "synthesizedFraction": 1.0,
+  "confidence": "média",
+  "note": "Cor em p01. Juntas ficam na geometria.",
+  "files": [
+   "basecolor.png",
+   "normal.png",
+   "roughness.png"
+  ]
+ },
+ "corridor-brick": {
+  "kind": "tile",
+  "sizeM": [
+   2.053,
+   2.012
+  ],
+  "pixels": [
+   1536,
+   1504
+  ],
+  "pxPerM": 748.2,
+  "scalars": {
+   "metallic": 0,
+   "ior": 1.5,
+   "clearcoat": 0.35,
+   "clearcoatRoughness": 0.2
+  },
+  "photos": [
+   "p31",
+   "p35",
+   "p38"
+  ],
+  "synthesizedFraction": 1.0,
+  "confidence": "média",
+  "note": "Mesmo módulo do tijolo da sala, lote mais vermelho. Paginação sintetizada.",
+  "files": [
+   "basecolor.png",
+   "normal.png",
+   "roughness.png"
+  ]
+ },
+ "floor-detail": {
+  "kind": "tile",
+  "sizeM": [
+   0.6,
+   0.6
+  ],
+  "pixels": [
+   1024,
+   1024
+  ],
+  "pxPerM": 1706.7,
+  "scalars": {
+   "blend": "basecolor multiplica por 2 em linear; roughness soma (r-0,5); normal combina"
+  },
+  "photos": [
+   "p01",
+   "p34"
+  ],
+  "synthesizedFraction": 1.0,
+  "confidence": "média",
+  "note": "Microrrelevo e riscos finos, para somar ao floor de perto.",
+  "files": [
+   "basecolor.png",
+   "normal.png",
+   "roughness.png"
+  ]
+ },
+ "wall-detail": {
+  "kind": "tile",
+  "sizeM": [
+   0.5,
+   0.5
+  ],
+  "pixels": [
+   1024,
+   1024
+  ],
+  "pxPerM": 2048.0,
+  "scalars": {
+   "blend": "basecolor multiplica por 2 em linear; roughness soma (r-0,5); normal combina"
+  },
+  "photos": [
+   "p33",
+   "p34"
+  ],
+  "synthesizedFraction": 1.0,
+  "confidence": "baixa",
+  "note": "Textura de rolo. As fotos não resolvem o relevo.",
+  "files": [
+   "basecolor.png",
+   "normal.png",
+   "roughness.png"
+  ]
+ },
+ "_about": {
+  "units": "m",
+  "uv": "u para a direita e v para cima na imagem; v=0 é a borda de baixo",
+  "basecolor": "sRGB",
+  "data": "linear (normal OpenGL, +Y)",
+  "generator": "pipeline/textures/surfaces/build.py",
+  "externalTextures": [],
+  "deltaE00": "exposure: um ganho por canal; lightRemoved: sem o gradiente suave de luz. Médias de blocos de 64 px na foto em alta."
+ }
+}

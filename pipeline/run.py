@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 BLENDER = ROOT / "tools/blender/blender.exe"
 PIPE = ROOT / "pipeline"
 os.environ.update(OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="6", MKL_NUM_THREADS="6")
+# Planes hold the soft gradients the eye reads; small parts and the corridor need far fewer texels.
+SCALE = "shell=1,ceiling=1,joinery=0.5,props=0.5,shades=0.25,corridor=0.25"
 PROFILES = {"draft": (512, 32, 256, 16, 0), "final": (2048, 128, 1024, 64, 2)}
 
 
@@ -62,6 +64,7 @@ if __name__ == "__main__":
     parser.add_argument("--out", type=Path)
     parser.add_argument("--size", type=int, choices=[512, 1024, 2048])
     parser.add_argument("--samples", type=int)
+    parser.add_argument("--scale", default=SCALE, help="Size of each atlas relative to --size")
     parser.add_argument("--verify", action="store_true", help="Render fixture and run local web comparison")
     args = parser.parse_args()
     if bool(args.blend) != bool(args.probe) or (args.verify and args.blend):
@@ -78,7 +81,8 @@ if __name__ == "__main__":
     params = json.loads((args.probe or work/"fixture.json").read_text())
     box = {k: params[k] for k in ("center", "boxMin", "boxMax")}
     (work/"probe.json").write_text(json.dumps(box))
-    blender("bake", source, "--size", args.size or size, "--samples", args.samples or samples)
+    blender("bake", source, "--size", args.size or size, "--samples", args.samples or samples,
+            "--scale", args.scale)
     blender("export", work/"baked.blend")
     blender("probe", source, "--width", width, "--samples", probe_samples, "--center", *box["center"])
     run("encode", [sys.executable, PIPE/"encode/maps.py", "--work", work, "--out", out, "--quality", quality])

@@ -68,29 +68,38 @@ def invoke(cmd, log):
     return time.perf_counter() - start, peak
 
 
-def denoise(rgb, labels, work):
-    # Process each connected chart in isolation, extending its edge into the filter halo.
-    target = np.zeros_like(rgb)
-    elapsed, peak = 0., 0
+def filtered(rgb, work):
+    h, w, _ = rgb.shape
     src, dst = work / 'input.pfm', work / 'output.pfm'
+    with src.open('wb') as f:
+        f.write(f"PF\n{w} {h}\n-1.0\n".encode())
+        rgb[::-1].tofile(f)
+    cost = invoke([TOOLS/'oidn/bin/oidnDenoise.exe', '--device', 'cpu', '--threads', 6,
+                   '--filter', 'RTLightmap', '--hdr', src, '--maxmem', 512, '-o', dst], work / 'oidn.log')
+    with dst.open('rb') as f:
+        if f.readline().strip() != b'PF' or list(map(int, f.readline().split())) != [w, h] or float(f.readline()) >= 0:
+            raise ValueError("Invalid output PFM")
+        return np.fromfile(f, '<f4').reshape(h, w, 3)[::-1], cost
+
+
+def denoise(rgb, labels, work, alone=48):
+    """Large charts are filtered one by one, so light never crosses a seam. Starting the filter once per small
+    part would take minutes, so those share a single pass over the dilated atlas."""
+    target, (elapsed, peak) = filtered(dilate(rgb, labels > 0), work)
+    target = np.where(labels[..., None] > 0, target, 0)
+    large = 0
     for index, bounds in enumerate(ndimage.find_objects(labels), 1):
+        if min(s.stop - s.start for s in bounds) < alone:
+            continue
+        large += 1
         mask = labels[bounds] == index
+        # Extend the chart edge into the filter halo.
         patch = np.pad(dilate(rgb[bounds], mask), ((16, 16), (16, 16), (0, 0)), mode='reflect')
-        h, w, _ = patch.shape
-        with src.open('wb') as f:
-            f.write(f"PF\n{w} {h}\n-1.0\n".encode())
-            patch[::-1].tofile(f)
-        t, mem = invoke([TOOLS/'oidn/bin/oidnDenoise.exe', '--device', 'cpu', '--threads', 6,
-                         '--filter', 'RTLightmap', '--hdr', src, '--maxmem', 512, '-o', dst],
-                        work / 'oidn.log')
+        clean, (t, mem) = filtered(patch, work)
         elapsed += t
         peak = max(peak, mem)
-        with dst.open('rb') as f:
-            if f.readline().strip() != b'PF' or list(map(int, f.readline().split())) != [w, h] or float(f.readline()) >= 0:
-                raise ValueError("Invalid output PFM")
-            filtered = np.fromfile(f, '<f4').reshape(h, w, 3)[::-1, :, :][16:-16, 16:-16]
-            target[bounds][mask] = filtered[mask]
-    print(f"OIDN {elapsed:.2f}s peak {peak/2**20:.1f} MiB", flush=True)
+        target[bounds][mask] = clean[16:-16, 16:-16][mask]
+    print(f"OIDN {elapsed:.2f}s, {large} charts alone, peak {peak/2**20:.1f} MiB", flush=True)
     return target
 
 
