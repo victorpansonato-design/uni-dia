@@ -1,0 +1,22 @@
+{
+  "name": "uni-dia",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --maxWorkers=2",
+    "test:browser": "node tests/browser.mjs"
+  },
+  "dependencies": { "three": "0.188.0" },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/three": "0.188.0",
+    "playwright": "1.66.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.5",
+    "vitest": "5.1.2"
+  }
+}
