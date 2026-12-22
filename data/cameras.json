@@ -1,0 +1,1242 @@
+[
+  {
+    "id": "p01",
+    "width": 960,
+    "height": 1280,
+    "model": "RADIAL",
+    "params": [
+      510.7593,
+      480,
+      640,
+      -0.00056527,
+      -0.00044239
+    ],
+    "position": [
+      -0.933163,
+      1.515871,
+      1.951468
+    ],
+    "quaternion": [
+      -0.028069594,
+      0.126121742,
+      -0.007149708,
+      0.991591794
+    ],
+    "vfov": 102.81597,
+    "reprojErrorPx": 3.928,
+    "controlCount": 19,
+    "medianErrorPx": 2.2,
+    "confidence": "high",
+    "method": "SfM + ajuste estrutural",
+    "registeredBySfM": true
+  },
+  {
+    "id": "p02",
+    "width": 960,
+    "height": 1280,
+    "model": "RADIAL",
+    "params": [
+      888.96597,
+      480,
+      640,
+      0.10432126,
+      -0.14565952
+    ],
+    "position": [
+      -0.763786,
+      1.508311,
+      1.763679
+    ],
+    "quaternion": [
+      -0.049906766,
+      0.018240489,
+      -0.004317485,
+      0.998577968
+    ],
+    "vfov": 71.50306,
+    "reprojErrorPx": 4.386,
+    "controlCount": 23,
+    "medianErrorPx": 3.872,
+    "confidence": "high",
+    "method": "SfM + ajuste estrutural",
+    "registeredBySfM": true
+  },
+  {
+    "id": "p03",
+    "width": 960,
+    "height": 1280,
+    "model": "RADIAL",
+    "params": [
+      508.63532,
+      480,
+      640,
+      -0.00056527,
+      -0.00044239
+    ],
+    "position": [
+      -0.401615,
+      1.359194,
+      -0.245704
+    ],
+    "quaternion": [
+      -0.055319828,
+      0.503808377,
+      0.048907498,
+      0.860653759
+    ],
+    "vfov": 103.04867,
+    "reprojErrorPx": 6.683,
+    "controlCount": 21,
+    "medianErrorPx": 4.399,
+    "confidence": "medium",
+    "method": "SfM + ajuste estrutural",
+    "registeredBySfM": true
+  },
+  {
+    "id": "p04",
+    "width": 960,
+    "height": 1280,
+    "model": "RADIAL",
+    "params": [
+      889.41065,
+      480,
+      640,
+      0.10432126,
+      -0.14565952
+    ],
+    "position": [
+      -0.320979,
+      1.224974,
+      -0.346931
+    ],
+    "quaternion": [
+      -0.025419776,
+      0.631247293,
+      0.056713439,
+      0.773087495
+    ],
+    "vfov": 71.47589,
+    "reprojErrorPx": 3.338,
+    "controlCount": 16,
+    "medianErrorPx": 1.964,
+    "confidence": "high",
+    "method": "SfM + ajuste estrutural",
+    "registeredBySfM": true
+  },
+  {
+    "id": "p05",
+    "width": 960,
+    "height": 1280,
+    "model": "RADIAL",
+    "params": [
+      508.31366,
+      480,
+      640,
+      -0.00056527,
+      -0.00044239
+    ],
+    "position": [
+      -0.399078,
+      1.397734,
+      -0.400353
+    ],
+    "quaternion": [
+      -0.091278315,
+      0.173561505,
+      -2.8801e-05,
+      0.980583843
+    ],
+    "vfov": 103.08398,
+    "reprojErrorPx": 4.432,
+    "controlCount": 42,
+    "medianErrorPx": 2.979,
+    "confidence": "high",
+    "method": "SfM + ajuste estrutural",
+    "registeredBySfM": true
+  },
+  {
+    "id": "p06",
+    "width": 960,
+    "height": 1280,
+    "model": "RADIAL",
+    "params": [
+      890.70848,
+      480,
+      640,
+      0.10432126,
+      -0.14565952
+    ],
+    "position": [
+      -0.606616,
+      1.380085,
+      -1.16134
+    ],
+    "quaternion": [
+      -0.068417115,
+      0.028907658,
+      -0.017290078,
+      0.99708801
+    ],
+    "vfov": 71.39669,
+    "reprojErrorPx": 3.781,
+    "controlCount": 20,
+    "medianErrorPx": 3.303,
+    "confidence": "high",
+    "method": "SfM + ajuste estrutural",
+    "registeredBySfM": true
+  },
+  {
+    "id": "p07",
+    "width": 960,
+    "height": 1280,
+    "model": "RADIAL",
+    "params": [
+      914.29148,
+      480,
+      640,
+      0.10432126,
+      -0.14565952
+    ],
+    "position": [
+      -0.5786,
+      1.359537,
+      -2.30305
+    ],
+    "quaternion": [
+      -0.068972801,
+      0.007167474,
+      -0.004494752,
+      0.997582667
+    ],
+    "vfov": 69.9837,
+    "reprojErrorPx": 6.921,
+    "controlCount": 34,
+    "medianErrorPx": 5.085,
+    "confidence": "medium",
+    "method": "SfM + ajuste estrutural",
+    "registeredBySfM": true
+  },
+  {
+    "id": "p08",
+    "width": 960,
+    "height": 1280,
+    "model": "RADIAL",
+    "params": [
+      507.43759,
+      480,
+      640,
+      -0.00056527,
+      -0.00044239
+    ],
+    "position": [
+      -0.51821,
+      1.263791,
+      -3.748835
+    ],
+    "quaternion": [
+      -0.073837853,
+      0.478140012,
+      0.039186606,
+      0.87429658
+    ],
+    "vfov": 103.18023,
+    "reprojErrorPx": 5.197,
+    "controlCount": 10,
+    "medianErrorPx": 4.313,
+    "confidence": "high",
+    "method": "SfM + ajuste estrutural",
+    "registeredBySfM": true
+  },
+  {
+    "id": "p09",
+    "width": 960,
+    "height": 1280,
+    "model": "RADIAL",
+    "params": [
+      506.99177,
+      480,
+      640,
+      -0.00056527,
+      -0.00044239
+    ],
+    "position": [
+      -0.495459,
+      1.445651,
+      -3.697444
+    ],
+    "quaternion": [
+      -0.096629357,
+      0.124264696,
+      0.007683395,
+      0.987502921
+    ],
+    "vfov": 103.22926,
+    "reprojErrorPx": 4.735,
+    "controlCount": 20,
+    "medianErrorPx": 2.725,
+    "confidence": "high",
+    "method": "SfM + ajuste estrutural",
+    "registeredBySfM": true
+  },
+  {
+    "id": "p10",
+    "width": 960,
+    "height": 1280,
+    "model": "RADIAL",
+    "params": [
+      507.82706,
+      480,
+      640,
+      -0.00056527,
+      -0.00044239
+    ],
+    "position": [
+      -0.679477,
+      1.407826,
+      -4.65376
+    ],
+    "quaternion": [
+      -0.084308267,
+      0.14583056,
+      0.01667895,
+      0.98556957
+    ],
+    "vfov": 103.13742,
+    "reprojErrorPx": 2.956,
+    "controlCount": 18,
+    "medianErrorPx": 1.693,
+    "confidence": "high",
+    "method": "SfM + ajuste estrutural",
+    "registeredBySfM": true
+  },
+  {
+    "id": "p11",
+    "width": 960,
+    "height": 1280,
+    "model": "RADIAL",
+    "params": [
+      878.09766,
+      480,
+      640,
+      0.10432126,
+      -0.14565952
+    ],
+    "position": [
+      -0.855467,
+      1.108987,
+      -6.119932
+    ],
+    "quaternion": [
+      -0.058438953,
+      0.581944008,
+      0.045429145,
+      0.809853229
+    ],
+    "vfov": 72.17275,
+    "reprojErrorPx": 6.518,
+    "controlCount": 14,
+    "medianErrorPx": 4.279,
+    "confidence": "low",
+    "method": "SfM + ajuste estrutural",
+    "registeredBySfM": true
+  },
+  {
+    "id": "p12",
+    "width": 960,
+    "height": 1280,
+    "model": "RADIAL",
+    "params": [
+      509.47,
+      480,
+      640,
+      -0.00056527,
+      -0.00044239
+    ],
+    "position": [
+      -0.536577,
+      1.40917,
+      -6.502776
+    ],
+    "quaternion": [
+      -0.113242144,
+      0.204382833,
+      0.017308784,
+      0.972164739
+    ],
+    "vfov": 102.95713,
+    "reprojErrorPx": 4.005,
+    "controlCount": 41,
+    "medianErrorPx": 2.219,
+    "confidence": "high",
+    "method": "SfM + ajuste estrutural",
+    "registeredBySfM": true
+  },
+  {
+    "id": "p13",
+    "width": 960,
+    "height": 1280,
+    "model": "RADIAL",
+    "params": [
+      507.68185,
+      480,
+      640,
+      -0.00056527,
+      -0.00044239
+    ],
+    "position": [
+      -0.65188,
+      1.470971,
+      -8.102118
+    ],
+    "quaternion": [
+      -0.086830206,
+      0.050405558,
+      -0.006339009,
+      0.994926938
+    ],
+    "vfov": 103.15338,
+    "reprojErrorPx": 7.727,
+    "controlCount": 21,
+    "medianErrorPx": 5.682,
+    "confidence": "medium",
+    "method": "SfM + ajuste estrutural",
+    "registeredBySfM": true
+  },
+  {
+    "id": "p14",
+    "width": 960,
+    "height": 1280,
+    "model": "RADIAL",
+    "params": [
+      507.67698,
+      480,
+      640,
+      -0.00056527,
+      -0.00044239
+    ],
+    "position": [
+      -0.803829,
+      1.29562,
+      -8.297791
+    ],
+    "quaternion": [
+      -0.087421661,
+      0.46664869,
+      0.025577278,
+      0.87973988
+    ],
+    "vfov": 103.15391,
+    "reprojErrorPx": 5.566,
+    "controlCount": 10,
+    "medianErrorPx": 3.1,
+    "confidence": "high",
+    "method": "SfM + ajuste estrutural",
+    "registeredBySfM": true
+  },
+  {
+    "id": "p15",
+    "width": 960,
+    "height": 1280,
+    "model": "RADIAL",
+    "params": [
+      508.85246,
+      480,
+      640,
+      -0.00056527,
+      -0.00044239
+    ],
+    "position": [
+      -0.683637,
+      1.365292,
+      -10.090838
+    ],
+    "quaternion": [
+      -0.078707374,
+      0.243295075,
+      0.010914034,
+      0.96669206
+    ],
+    "vfov": 103.02485,
+    "reprojErrorPx": 3.525,
+    "controlCount": 14,
+    "medianErrorPx": 1.761,
+    "confidence": "high",
+    "method": "SfM + ajuste estrutural",
+    "registeredBySfM": true
+  },
+  {
+    "id": "p16",
+    "width": 960,
+    "height": 1280,
+    "model": "RADIAL",
+    "params": [
+      897.98207,
+      480,
+      640,
+      0.10432126,
+      -0.14565952
+    ],
+    "position": [
+      -0.566501,
+      1.394702,
+      -10.09955
+    ],
+    "quaternion": [
+      -0.0693123,
+      0.029359466,
+      -0.005862114,
+      0.997145658
+    ],
+    "vfov": 70.95564,
+    "reprojErrorPx": 3.307,
+    "controlCount": 20,
+    "medianErrorPx": 2.268,
+    "confidence": "high",
+    "method": "SfM + ajuste estrutural",
+    "registeredBySfM": true
+  },
+  {
+    "id": "p17",
+    "width": 960,
+    "height": 1280,
+    "model": "RADIAL",
+    "params": [
+      892.24487,
+      480,
+      640,
+      0.10432126,
+      -0.14565952
+    ],
+    "position": [
+      -0.593298,
+      1.496429,
+      -10.134624
+    ],
+    "quaternion": [
+      -0.080732489,
+      0.463431675,
+      0.022385532,
+      0.882163384
+    ],
+    "vfov": 71.30313,
+    "reprojErrorPx": 4.123,
+    "controlCount": 6,
+    "medianErrorPx": 3.845,
+    "confidence": "medium",
+    "method": "SfM + ajuste estrutural",
+    "registeredBySfM": true
+  },
+  {
+    "id": "p18",
+    "width": 960,
+    "height": 1280,
+    "model": "RADIAL",
+    "params": [
+      507.64487,
+      480,
+      640,
+      -0.00056527,
+      -0.00044239
+    ],
+    "position": [
+      -0.590425,
+      1.369537,
+      -10.635406
+    ],
+    "quaternion": [
+      -0.047998339,
+      0.668211895,
+      0.063545949,
+      0.739696516
+    ],
+    "vfov": 103.15744,
+    "reprojErrorPx": 7.074,
+    "controlCount": 16,
+    "medianErrorPx": 3.088,
+    "confidence": "medium",
+    "method": "SfM + ajuste estrutural",
+    "registeredBySfM": true
+  },
+  {
+    "id": "p19",
+    "width": 960,
+    "height": 1280,
+    "model": "RADIAL",
+    "params": [
+      507.76432,
+      480,
+      640,
+      -0.00056527,
+      -0.00044239
+    ],
+    "position": [
+      -0.351507,
+      1.397688,
+      -12.368719
+    ],
+    "quaternion": [
+      -0.114467836,
+      0.287266997,
+      0.031125673,
+      0.950476711
+    ],
+    "vfov": 103.14431,
+    "reprojErrorPx": 3.234,
+    "controlCount": 11,
+    "medianErrorPx": 3.393,
+    "confidence": "high",
+    "method": "SfM + ajuste estrutural",
+    "registeredBySfM": true
+  },
+  {
+    "id": "p20",
+    "width": 960,
+    "height": 1280,
+    "model": "RADIAL",
+    "params": [
+      507.67434,
+      480,
+      640,
+      -0.00056527,
+      -0.00044239
+    ],
+    "position": [
+      -6.126402,
+      1.463989,
+      -13.568111
+    ],
+    "quaternion": [
+      0.02961851,
+      0.817133585,
+      0.167436675,
+      -0.55079979
+    ],
+    "vfov": 103.1542,
+    "reprojErrorPx": 6.444,
+    "controlCount": 16,
+    "medianErrorPx": 5.622,
+    "confidence": "medium",
+    "method": "Ajuste estrutural",
+    "registeredBySfM": true
+  },
+  {
+    "id": "p21",
+    "width": 960,
+    "height": 1280,
+    "model": "RADIAL",
+    "params": [
+      507.2162,
+      480,
+      640,
+      -0.00056527,
+      -0.00044239
+    ],
+    "position": [
+      -6.144476,
+      1.650487,
+      -13.117706
+    ],
+    "quaternion": [
+      0.043831416,
+      0.944963098,
+      0.05830888,
+      -0.318941414
+    ],
+    "vfov": 103.20457,
+    "reprojErrorPx": 6.171,
+    "controlCount": 23,
+    "medianErrorPx": 5.187,
+    "confidence": "medium",
+    "method": "Ajuste estrutural",
+    "registeredBySfM": true
+  },
+  {
+    "id": "p22",
+    "width": 960,
+    "height": 1280,
+    "model": "RADIAL",
+    "params": [
+      499.70324,
+      480,
+      640,
+      -0.00056527,
+      -0.00044239
+    ],
+    "position": [
+      -2.466863,
+      1.542995,
+      -12.846169
+    ],
+    "quaternion": [
+      0.023408647,
+      0.994835734,
+      0.093493784,
+      -0.031824663
+    ],
+    "vfov": 104.03554,
+    "reprojErrorPx": 8.165,
+    "controlCount": 45,
+    "medianErrorPx": 5.365,
+    "confidence": "medium",
+    "method": "Ajuste estrutural",
+    "registeredBySfM": false
+  },
+  {
+    "id": "p23",
+    "width": 960,
+    "height": 1280,
+    "model": "RADIAL",
+    "params": [
+      507.88075,
+      480,
+      640,
+      -0.00056527,
+      -0.00044239
+    ],
+    "position": [
+      -6.065757,
+      1.49573,
+      -7.557183
+    ],
+    "quaternion": [
+      0.055765601,
+      0.714095829,
+      0.061324474,
+      -0.695123481
+    ],
+    "vfov": 103.13152,
+    "reprojErrorPx": 4.458,
+    "controlCount": 46,
+    "medianErrorPx": 2.13,
+    "confidence": "high",
+    "method": "Ajuste estrutural",
+    "registeredBySfM": true
+  },
+  {
+    "id": "p24",
+    "width": 960,
+    "height": 1280,
+    "model": "RADIAL",
+    "params": [
+      509.31635,
+      480,
+      640,
+      -0.00056527,
+      -0.00044239
+    ],
+    "position": [
+      -6.219133,
+      1.550074,
+      -7.752832
+    ],
+    "quaternion": [
+      -0.080197323,
+      -0.258550827,
+      -0.039722708,
+      0.961843005
+    ],
+    "vfov": 102.97397,
+    "reprojErrorPx": 4.088,
+    "controlCount": 25,
+    "medianErrorPx": 3.255,
+    "confidence": "high",
+    "method": "SfM + ajuste estrutural",
+    "registeredBySfM": true
+  },
+  {
+    "id": "p25",
+    "width": 960,
+    "height": 1280,
+    "model": "RADIAL",
+    "params": [
+      508.056,
+      480,
+      640,
+      -0.00056527,
+      -0.00044239
+    ],
+    "position": [
+      -6.100676,
+      1.367428,
+      -7.529763
+    ],
+    "quaternion": [
+      0.009693555,
+      0.988440178,
+      0.059270953,
+      -0.139208487
+    ],
+    "vfov": 103.11227,
+    "reprojErrorPx": 3.579,
+    "controlCount": 27,
+    "medianErrorPx": 2.366,
+    "confidence": "high",
+    "method": "Ajuste estrutural",
+    "registeredBySfM": false
+  },
+  {
+    "id": "p26",
+    "width": 960,
+    "height": 1280,
+    "model": "RADIAL",
+    "params": [
+      508.93799,
+      480,
+      640,
+      -0.00056527,
+      -0.00044239
+    ],
+    "position": [
+      -0.913049,
+      1.356124,
+      -5.379157
+    ],
+    "quaternion": [
+      -0.053386601,
+      0.90876452,
+      0.082657065,
+      0.405542511
+    ],
+    "vfov": 103.01546,
+    "reprojErrorPx": 3.938,
+    "controlCount": 20,
+    "medianErrorPx": 3.404,
+    "confidence": "high",
+    "method": "Ajuste estrutural",
+    "registeredBySfM": false
+  },
+  {
+    "id": "p27",
+    "width": 960,
+    "height": 1280,
+    "model": "RADIAL",
+    "params": [
+      507.88701,
+      480,
+      640,
+      -0.00056527,
+      -0.00044239
+    ],
+    "position": [
+      -5.85374,
+      1.334812,
+      -0.637145
+    ],
+    "quaternion": [
+      -0.07184817,
+      -0.683824427,
+      -0.07510686,
+      0.722205617
+    ],
+    "vfov": 103.13083,
+    "reprojErrorPx": 3.316,
+    "controlCount": 22,
+    "medianErrorPx": 3.534,
+    "confidence": "high",
+    "method": "Ajuste estrutural",
+    "registeredBySfM": true
+  },
+  {
+    "id": "p28",
+    "width": 960,
+    "height": 1280,
+    "model": "RADIAL",
+    "params": [
+      506.43078,
+      480,
+      640,
+      -0.00056527,
+      -0.00044239
+    ],
+    "position": [
+      -5.946009,
+      1.389153,
+      -0.809427
+    ],
+    "quaternion": [
+      -0.097340834,
+      -0.181797985,
+      -0.041742285,
+      0.977615383
+    ],
+    "vfov": 103.291,
+    "reprojErrorPx": 3.354,
+    "controlCount": 42,
+    "medianErrorPx": 2.521,
+    "confidence": "high",
+    "method": "Ajuste estrutural",
+    "registeredBySfM": true
+  },
+  {
+    "id": "p29",
+    "width": 960,
+    "height": 1280,
+    "model": "RADIAL",
+    "params": [
+      509.13573,
+      480,
+      640,
+      -0.00056527,
+      -0.00044239
+    ],
+    "position": [
+      -1.211324,
+      1.608661,
+      -8.987503
+    ],
+    "quaternion": [
+      0.034588924,
+      -0.367054084,
+      0.053259628,
+      0.928029265
+    ],
+    "vfov": 102.99378,
+    "reprojErrorPx": 10.4,
+    "controlCount": 20,
+    "medianErrorPx": 6.011,
+    "confidence": "medium",
+    "method": "SfM + ajuste estrutural",
+    "registeredBySfM": true
+  },
+  {
+    "id": "p30",
+    "width": 960,
+    "height": 1280,
+    "model": "RADIAL",
+    "params": [
+      508.98438,
+      480,
+      640,
+      -0.00056527,
+      -0.00044239
+    ],
+    "position": [
+      -1.450188,
+      1.576544,
+      -8.570409
+    ],
+    "quaternion": [
+      -0.013380465,
+      0.995927867,
+      -0.041944791,
+      -0.07867199
+    ],
+    "vfov": 103.01038,
+    "reprojErrorPx": 5.656,
+    "controlCount": 46,
+    "medianErrorPx": 3.564,
+    "confidence": "high",
+    "method": "Ajuste estrutural",
+    "registeredBySfM": true
+  },
+  {
+    "id": "p31",
+    "width": 960,
+    "height": 1280,
+    "model": "RADIAL",
+    "params": [
+      894.73908,
+      480,
+      640,
+      0.10432126,
+      -0.14565952
+    ],
+    "position": [
+      -1.451494,
+      1.551344,
+      -8.531451
+    ],
+    "quaternion": [
+      -0.014557815,
+      0.994008492,
+      -0.052378596,
+      -0.094824421
+    ],
+    "vfov": 71.1517,
+    "reprojErrorPx": 7.756,
+    "controlCount": 28,
+    "medianErrorPx": 5.384,
+    "confidence": "medium",
+    "method": "Ajuste estrutural",
+    "registeredBySfM": true
+  },
+  {
+    "id": "p32",
+    "width": 960,
+    "height": 1280,
+    "model": "RADIAL",
+    "params": [
+      812.7633,
+      480,
+      640,
+      0.10432126,
+      -0.14565952
+    ],
+    "position": [
+      -0.975153,
+      1.114436,
+      -8.173912
+    ],
+    "quaternion": [
+      -0.173973868,
+      -0.286347827,
+      -0.073204731,
+      0.939350351
+    ],
+    "vfov": 76.43642,
+    "reprojErrorPx": 9.36,
+    "controlCount": 14,
+    "medianErrorPx": 5.382,
+    "confidence": "low",
+    "method": "SfM + ajuste estrutural",
+    "registeredBySfM": true
+  },
+  {
+    "id": "p33",
+    "width": 960,
+    "height": 1280,
+    "model": "RADIAL",
+    "params": [
+      892.16028,
+      480,
+      640,
+      0.10432126,
+      -0.14565952
+    ],
+    "position": [
+      -0.956238,
+      1.117292,
+      -7.811913
+    ],
+    "quaternion": [
+      -0.142495594,
+      -0.652441697,
+      -0.131862764,
+      0.732548325
+    ],
+    "vfov": 71.30828,
+    "reprojErrorPx": 1.091,
+    "controlCount": 8,
+    "medianErrorPx": 0.541,
+    "confidence": "low",
+    "method": "Ajuste estrutural",
+    "registeredBySfM": false
+  },
+  {
+    "id": "p34",
+    "width": 960,
+    "height": 1280,
+    "model": "RADIAL",
+    "params": [
+      895.62211,
+      480,
+      640,
+      0.10432126,
+      -0.14565952
+    ],
+    "position": [
+      -1.012909,
+      1.160265,
+      -7.433558
+    ],
+    "quaternion": [
+      0.073534129,
+      0.922536817,
+      0.173088369,
+      -0.336985117
+    ],
+    "vfov": 71.09822,
+    "reprojErrorPx": 3.222,
+    "controlCount": 10,
+    "medianErrorPx": 2.792,
+    "confidence": "high",
+    "method": "Ajuste estrutural",
+    "registeredBySfM": false
+  },
+  {
+    "id": "p35",
+    "width": 960,
+    "height": 1280,
+    "model": "RADIAL",
+    "params": [
+      904.82452,
+      480,
+      640,
+      0.10432126,
+      -0.14565952
+    ],
+    "position": [
+      -1.19575,
+      1.295032,
+      -7.180972
+    ],
+    "quaternion": [
+      0.032506163,
+      0.979376126,
+      0.144429114,
+      -0.137499031
+    ],
+    "vfov": 70.54503,
+    "reprojErrorPx": 5.731,
+    "controlCount": 15,
+    "medianErrorPx": 3.95,
+    "confidence": "high",
+    "method": "Ajuste estrutural",
+    "registeredBySfM": true
+  },
+  {
+    "id": "p36",
+    "width": 960,
+    "height": 1280,
+    "model": "RADIAL",
+    "params": [
+      1491.1902,
+      480,
+      640,
+      0.10432126,
+      -0.14565952
+    ],
+    "position": [
+      -2.631397,
+      1.996779,
+      -8.970006
+    ],
+    "quaternion": [
+      0.060946719,
+      0.44585637,
+      -0.032204802,
+      0.892446327
+    ],
+    "vfov": 46.4568,
+    "reprojErrorPx": 9.685,
+    "controlCount": 15,
+    "medianErrorPx": 5.562,
+    "confidence": "low",
+    "method": "SfM + ajuste estrutural",
+    "registeredBySfM": true
+  },
+  {
+    "id": "p37",
+    "width": 960,
+    "height": 1280,
+    "model": "RADIAL",
+    "params": [
+      1866.3888,
+      480,
+      640,
+      0.10432126,
+      -0.14565952
+    ],
+    "position": [
+      -1.159368,
+      1.585126,
+      -6.932795
+    ],
+    "quaternion": [
+      0.005633715,
+      0.92755445,
+      -0.06522846,
+      0.367907939
+    ],
+    "vfov": 37.85452,
+    "reprojErrorPx": 3.865,
+    "controlCount": 13,
+    "medianErrorPx": 2.753,
+    "confidence": "low",
+    "method": "Ajuste estrutural",
+    "registeredBySfM": false
+  },
+  {
+    "id": "p38",
+    "width": 960,
+    "height": 1280,
+    "model": "RADIAL",
+    "params": [
+      509.52396,
+      480,
+      640,
+      -0.00056527,
+      -0.00044239
+    ],
+    "position": [
+      -0.671923,
+      1.589581,
+      -5.620434
+    ],
+    "quaternion": [
+      0.056486986,
+      0.910573974,
+      -0.339712628,
+      0.228603563
+    ],
+    "vfov": 102.95122,
+    "reprojErrorPx": 7.117,
+    "controlCount": 24,
+    "medianErrorPx": 5.419,
+    "confidence": "medium",
+    "method": "Ajuste estrutural",
+    "registeredBySfM": true
+  },
+  {
+    "id": "p39",
+    "width": 960,
+    "height": 1280,
+    "model": "RADIAL",
+    "params": [
+      507.8856,
+      480,
+      640,
+      -0.00056527,
+      -0.00044239
+    ],
+    "position": [
+      -0.68031,
+      1.685298,
+      -6.13419
+    ],
+    "quaternion": [
+      0.275421763,
+      0.522841188,
+      -0.193720203,
+      0.783104353
+    ],
+    "vfov": 103.13099,
+    "reprojErrorPx": 5.485,
+    "controlCount": 11,
+    "medianErrorPx": 4.652,
+    "confidence": "high",
+    "method": "SfM + ajuste estrutural",
+    "registeredBySfM": true
+  },
+  {
+    "id": "p40",
+    "width": 960,
+    "height": 1280,
+    "model": "RADIAL",
+    "params": [
+      506.59579,
+      480,
+      640,
+      -0.00056527,
+      -0.00044239
+    ],
+    "position": [
+      -0.524509,
+      1.579914,
+      -6.279219
+    ],
+    "quaternion": [
+      0.306770115,
+      0.151345701,
+      -0.046504795,
+      0.938522178
+    ],
+    "vfov": 103.27283,
+    "reprojErrorPx": 7.437,
+    "controlCount": 34,
+    "medianErrorPx": 4.737,
+    "confidence": "medium",
+    "method": "SfM + ajuste estrutural",
+    "registeredBySfM": true
+  }
+]

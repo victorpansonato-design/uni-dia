@@ -1,0 +1,90 @@
+{
+  "status": "preliminary",
+  "note": "Dimensões do ajuste das 40 fotos. Escala absoluta pendente de trena (ver data/measurements.json).",
+  "units": "m",
+  "room": {
+    "width": 6.428,
+    "length": 13.99,
+    "height": 2.944
+  },
+  "nav": {
+    "eyeHeight": 1.6,
+    "area": [
+      [
+        -0.25,
+        2.4
+      ],
+      [
+        -0.25,
+        -0.4
+      ],
+      [
+        -0.35,
+        -0.4
+      ],
+      [
+        -0.35,
+        -13.64
+      ],
+      [
+        -6.078,
+        -13.64
+      ],
+      [
+        -6.078,
+        -0.4
+      ],
+      [
+        -0.75,
+        -0.4
+      ],
+      [
+        -0.75,
+        0.35
+      ],
+      [
+        -3.5,
+        0.35
+      ],
+      [
+        -3.5,
+        2.4
+      ]
+    ],
+    "obstacles": [
+      {
+        "id": "bin",
+        "min": [
+          -0.45,
+          -2.1
+        ],
+        "max": [
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "shelf",
+        "min": [
+          -0.6,
+          -9.67
+        ],
+        "max": [
+          0,
+          -8.67
+        ]
+      }
+    ],
+    "start": {
+      "position": [
+        -0.5,
+        1.9
+      ],
+      "lookAt": [
+        -2.2,
+        1.45,
+        -10
+      ]
+    }
+  }
+}

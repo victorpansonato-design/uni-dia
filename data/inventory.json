@@ -1,0 +1,1590 @@
+[
+  {
+    "id": "entrance-frame",
+    "category": "structure",
+    "plane": "z=0",
+    "description": "Duas ombreiras externas e dois montantes internos aparentes, retangulares, brancos brilhantes. Travessa contínua na altura da verga, mais perfil no teto e guia inferior fina nos fixos. Cantos aparafusados. Três vãos contados, incluindo a porta.",
+    "count": 3,
+    "order": "0 → −W, porta e dois módulos largos",
+    "estimatedSizeM": {
+      "postWidth": 0.1,
+      "crossbarHeight": 0.09
+    },
+    "colorSrgb": {
+      "photo": "p01",
+      "pixel": [590, 355],
+      "rgb": [217, 212, 208]
+    },
+    "material": "metal pintado",
+    "photos": ["p01", "p02", "p25", "p30", "p38"],
+    "confidence": "média",
+    "doubts": [
+      "Montante central sob os rolôs. Extremidade junto à janela pouco exposta."
+    ]
+  },
+  {
+    "id": "entrance-glazing",
+    "category": "glass",
+    "plane": "z=0",
+    "description": "Panorama transparente com reflexos fortes por fora. Primeiro módulo repartido por duas juntas verticais finas sem perfil opaco, formando três panos. Segundo deixa transparecer o estacionamento.",
+    "count": 2,
+    "order": "depois da porta, entre montantes",
+    "estimatedSizeM": null,
+    "colorSrgb": {
+      "photo": "p01",
+      "pixel": [468, 582],
+      "rgb": [155, 165, 154]
+    },
+    "material": "vidro incolor",
+    "photos": ["p01", "p02", "p26", "p30", "p37"],
+    "confidence": "alta",
+    "doubts": [
+      "Número de panos no segundo módulo ilegível sob os rolôs. Cor inclui o fundo."
+    ]
+  },
+  {
+    "id": "transom",
+    "category": "glass",
+    "plane": "z=0",
+    "description": "Bandeiras transparentes fixas até o teto. Sobre a porta, vidro claro e placa no terço inferior. No trecho vizinho as duas juntas continuam acima da travessa. Pequena área rugosa no teto do corredor acima do logo.",
+    "count": 3,
+    "order": "faixa superior dos três vãos",
+    "estimatedSizeM": {
+      "height": 0.62
+    },
+    "colorSrgb": {
+      "photo": "p01",
+      "pixel": [715, 270],
+      "rgb": [163, 163, 151]
+    },
+    "material": "vidro e perfis brancos",
+    "photos": ["p01", "p02", "p35", "p38"],
+    "confidence": "média",
+    "doubts": [
+      "Última bandeira inferida pelo alinhamento e pelos montantes."
+    ]
+  },
+  {
+    "id": "sliding-door",
+    "category": "door",
+    "plane": "z=0",
+    "description": "Folha de vidro sem aro aparente aberta quase toda. Borda vertical livre cerca de 1/7 da largura do vão além do montante. Recolhe para −X, esquerda para quem entra. Trilho escuro sob a verga branca, peça pequena superior, guia curta no piso junto ao montante. Passagem sem soleira alta.",
+    "count": 1,
+    "order": "junto a x=0",
+    "estimatedSizeM": {
+      "width": 1,
+      "height": 2.1
+    },
+    "colorSrgb": {
+      "photo": "p02",
+      "pixel": [446, 342],
+      "rgb": [166, 175, 170]
+    },
+    "material": "vidro incolor, ferragem metálica",
+    "photos": ["p02", "p01", "p30", "p35", "p38"],
+    "confidence": "alta",
+    "doubts": [
+      "Movimento de correr inferido pela sobreposição e pela guia. Não há manobra filmada."
+    ]
+  },
+  {
+    "id": "door-lock",
+    "category": "hardware",
+    "plane": "z=0",
+    "description": "Peça branca estreita de lado curvo envolvendo o vidro, dois círculos claros e um cilindro escuro entre eles. Pequeno ressalto para pega, contra-chapa no batente junto a x=0. Sem puxador longo discernível.",
+    "count": 1,
+    "order": "borda livre, sob as listras",
+    "estimatedSizeM": {
+      "width": 0.07,
+      "height": 0.13,
+      "centerY": 0.95
+    },
+    "colorSrgb": {
+      "photo": "p02",
+      "pixel": [469, 799],
+      "rgb": [179, 178, 173]
+    },
+    "material": "metal pintado",
+    "photos": ["p02", "p01", "p31", "p35", "p38"],
+    "confidence": "média",
+    "doubts": [
+      "Puxador independente não confirmado. Arco escuro em p38 pode estar atrás do vidro."
+    ]
+  },
+  {
+    "id": "room-sign",
+    "category": "sign",
+    "plane": "z=0",
+    "description": "“CERTIFICA” sobre “METODOLOGIAS ATIVAS”. Duas linhas brancas em caixa alta geométrica, pesadas e centradas, sobre azul-marinho em placa horizontal de moldura branca e filetes cinza. Verso claro liso visto de dentro.",
+    "count": 1,
+    "order": "centralizada sobre a porta",
+    "estimatedSizeM": {
+      "width": 0.53,
+      "height": 0.16
+    },
+    "colorSrgb": {
+      "photo": "p02",
+      "pixel": [787, 118],
+      "rgb": [12, 43, 90]
+    },
+    "material": "placa lisa com impressão",
+    "photos": ["p02", "p01", "p35", "p38"],
+    "confidence": "alta",
+    "doubts": [
+      "Substrato ilegível."
+    ]
+  },
+  {
+    "id": "entrance-logo",
+    "category": "sign",
+    "plane": "z=0",
+    "description": "“UNIANCHIETA” estilizado, branco inclinado à direita sobre recorte azul contornado em branco e azul. Atravessa duas juntas, largura de cerca de metade do módulo. Leitura correta no corredor.",
+    "count": 1,
+    "order": "centro do primeiro módulo fixo",
+    "estimatedSizeM": {
+      "width": 1.1,
+      "height": 0.29
+    },
+    "colorSrgb": {
+      "photo": "p01",
+      "pixel": [395, 718],
+      "rgb": [4, 17, 96]
+    },
+    "material": "adesivo sobre vidro",
+    "photos": ["p01", "p02"],
+    "confidence": "alta",
+    "doubts": [
+      "Só p01 enquadra o logo inteiro. Outro logo no módulo distante não comprovado."
+    ]
+  },
+  {
+    "id": "entrance-bands",
+    "category": "sign",
+    "plane": "z=0",
+    "description": "Duas barras azuis paralelas, separadas por intervalo transparente de aproximadamente um quarto de barra. Interrompidas pelo logo. Na folha recolhida ficam sobrepostas a parte das fixas. Outro trecho aparece através do último rolô.",
+    "count": 2,
+    "order": "horizontal, inclusive folha móvel",
+    "estimatedSizeM": {
+      "bandHeight": 0.065,
+      "centerY": 1.18
+    },
+    "colorSrgb": {
+      "photo": "p02",
+      "pixel": [285, 682],
+      "rgb": [2, 11, 86]
+    },
+    "material": "adesivo azul",
+    "photos": ["p02", "p01", "p30", "p35", "p37"],
+    "confidence": "alta",
+    "doubts": [
+      "O par isolado à esquerda na vista interna pode estar no vidro do corredor."
+    ]
+  },
+  {
+    "id": "entrance-shades",
+    "category": "shade",
+    "plane": "z=0",
+    "description": "Rolôs cinza-claro, face voltada à sala lisa e acetinada, reflexos lineares do teto. Até quase o chão. Primeiro par mais opaco com dobra diagonal embaixo junto à porta e barras desniveladas. Segundo par mostra carros e faixas por transparência. Tubos no teto, barras inferiores claras, laços de corrente nas bordas.",
+    "count": 4,
+    "order": "do batente às janelas, 2 + 2",
+    "estimatedSizeM": null,
+    "colorSrgb": {
+      "photo": "p30",
+      "pixel": [671, 706],
+      "rgb": [163, 162, 160]
+    },
+    "material": "tecido sintético aparente, perfil metálico",
+    "photos": ["p30", "p01", "p25", "p26", "p27", "p31", "p37", "p38"],
+    "confidence": "alta",
+    "doubts": [
+      "Mudança de transparência pode decorrer da luz externa. Número de correntes não verificável."
+    ]
+  },
+  {
+    "id": "corridor",
+    "category": "context",
+    "plane": "z=0",
+    "description": "Piso cinza com juntas, forro claro e luminárias lineares. Parede oposta de tijolos vermelho-escuros com faixa alta de vidros em grade preta e travessas claras. Guarda-corpo metálico e abertura lateral escura vistos em ângulo.",
+    "count": 1,
+    "order": "além da porta, +Z",
+    "estimatedSizeM": null,
+    "colorSrgb": {
+      "photo": "p35",
+      "pixel": [640, 426],
+      "rgb": [148, 69, 26]
+    },
+    "material": "alvenaria, vidro, metal",
+    "photos": ["p35", "p01", "p25", "p30", "p31", "p38"],
+    "confidence": "alta",
+    "doubts": [
+      "Profundidade e continuidade lateral fora do campo. Guarda-corpo também visível no vídeo a 6,6 s."
+    ]
+  },
+  {
+    "id": "tactile-warning",
+    "category": "context",
+    "plane": "z=0",
+    "description": "Uma faixa amarela de alerta logo fora da soleira, quatro placas quadradas com relevos circulares em grade. Outra faixa amarela paralela mais distante no corredor.",
+    "count": 2,
+    "order": "transversais à passagem no corredor",
+    "estimatedSizeM": {
+      "tileSide": 0.25
+    },
+    "colorSrgb": {
+      "photo": "p01",
+      "pixel": [726, 1080],
+      "rgb": [243, 185, 78]
+    },
+    "material": "placas em relevo",
+    "photos": ["p01", "p30", "p31", "p35"],
+    "confidence": "alta",
+    "doubts": [
+      "Só p01 permite separar as quatro placas próximas. Dimensão de placa assumida para escala."
+    ]
+  },
+  {
+    "id": "tactile-guide",
+    "category": "context",
+    "plane": "z=0",
+    "description": "Faixa azul de relevo longitudinal, uma placa de largura, centrada na passagem, ligando as duas faixas amarelas. Trecho transversal azul visível ao fundo.",
+    "count": 1,
+    "order": "em T com as faixas amarelas",
+    "estimatedSizeM": {
+      "width": 0.25
+    },
+    "colorSrgb": {
+      "photo": "p01",
+      "pixel": [798, 1194],
+      "rgb": [51, 69, 105]
+    },
+    "material": "placas estriadas",
+    "photos": ["p01", "p30", "p31", "p35"],
+    "confidence": "alta",
+    "doubts": [
+      "Percurso fora do vão oculto."
+    ]
+  },
+  {
+    "id": "exit-marker",
+    "category": "context",
+    "plane": "z=0",
+    "description": "Retângulo verde com figura clara de saída à esquerda e seta branca para a direita na vista de quem sai. Texto ilegível.",
+    "count": 1,
+    "order": "sobre os tijolos do corredor, alto",
+    "estimatedSizeM": null,
+    "colorSrgb": {
+      "photo": "p35",
+      "pixel": [694, 338],
+      "rgb": [69, 84, 53]
+    },
+    "material": "placa de sinalização",
+    "photos": ["p35", "p30", "p31", "p38"],
+    "confidence": "alta",
+    "doubts": [
+      "A imagem resolve pictogramas, sem palavra confirmada."
+    ]
+  },
+  {
+    "id": "white-wall",
+    "category": "structure",
+    "plane": "x=0",
+    "description": "Parede lisa clara, leve textura fosca. Cinza frio perto das janelas refletidas na lousa, creme junto ao tijolo. Muito campo vazio entre os aparelhos e acima das tomadas.",
+    "count": 1,
+    "order": "0 → −L",
+    "estimatedSizeM": null,
+    "colorSrgb": {
+      "photo": "p23",
+      "pixel": [741, 549],
+      "rgb": [225, 221, 210]
+    },
+    "material": "reboco pintado",
+    "photos": ["p23", "p05", "p20", "p22", "p27", "p29", "p32"],
+    "confidence": "alta",
+    "doubts": []
+  },
+  {
+    "id": "paint-wear",
+    "category": "wear",
+    "plane": "x=0",
+    "description": "Esfregões horizontais cinzentos, pequenos traços ocre e pretos, manchas verticais sob o canto da lousa do lado da porta. Riscos oblíquos acima do microfone. Preservar o branco predominante.",
+    "count": null,
+    "order": "sob a lousa, pontas e região baixa",
+    "estimatedSizeM": null,
+    "colorSrgb": {
+      "photo": "p33",
+      "pixel": [656, 664],
+      "rgb": [205, 187, 175]
+    },
+    "material": "pintura marcada",
+    "photos": ["p33", "p29", "p32", "p34", "p35"],
+    "confidence": "alta",
+    "doubts": [
+      "Sem contagem individual de riscos."
+    ]
+  },
+  {
+    "id": "skirting",
+    "category": "finish",
+    "plane": "x=0",
+    "description": "Faixa preta baixa levemente acetinada, borda superior arredondada. Pequenas emendas, lascas brancas e linha irregular clara no encontro com o piso.",
+    "count": 1,
+    "order": "pé da parede de ponta a ponta",
+    "estimatedSizeM": {
+      "height": 0.05
+    },
+    "colorSrgb": {
+      "photo": "p33",
+      "pixel": [525, 1078],
+      "rgb": [49, 49, 49]
+    },
+    "material": "perfil escuro pintado ou flexível",
+    "photos": ["p33", "p06", "p22", "p32", "p34"],
+    "confidence": "alta",
+    "doubts": [
+      "Material exato e continuidade atrás dos equipamentos incertos."
+    ]
+  },
+  {
+    "id": "sockets",
+    "category": "power",
+    "plane": "x=0",
+    "description": "Estimativa de espelhos baixos brancos. T1 antes da lixeira, T2 parcialmente encoberto, T3 e T4 até a lousa. T5–T9 perto das bordas, meios das chapas e emenda central, T9 sob prateleira com plugue. Mais três até o canto e um sob régua preta. Tipo dominante quadrado, quatro tomadas de três furos em 2 × 2.",
+    "count": 13,
+    "order": "T1 junto à porta → T13 junto ao tijolo",
+    "estimatedSizeM": {
+      "width": 0.12,
+      "height": 0.12,
+      "centerY": 0.35
+    },
+    "colorSrgb": {
+      "photo": "p33",
+      "pixel": [446, 831],
+      "rgb": [218, 215, 210]
+    },
+    "material": "plástico branco marfim",
+    "photos": ["p33", "p01", "p02", "p06", "p07", "p13", "p16", "p19", "p22", "p23", "p27", "p29", "p30", "p31", "p32", "p34", "p35"],
+    "confidence": "média",
+    "doubts": [
+      "Reconstrução por sobreposição. T2 fica parcialmente escondido na vista de frente e encoberto em p02, T13 de perfil pode ser simples. Não multiplicar por quatro sem verificar. Altura estimada pela proporção do espelho."
+    ]
+  },
+  {
+    "id": "switches",
+    "category": "power",
+    "plane": "x=0",
+    "description": "Duas caixas cinza salientes lado a lado, cada uma com tecla clara amarelada e frente escura. Eletroduto vertical aparente sobe por cima.",
+    "count": 2,
+    "order": "logo após batente, abaixo da placa",
+    "estimatedSizeM": {
+      "centerY": 1.28
+    },
+    "colorSrgb": {
+      "photo": "p02",
+      "pixel": [859, 610],
+      "rgb": [117, 113, 110]
+    },
+    "material": "metal galvanizado e plástico",
+    "photos": ["p02", "p01", "p25", "p27"],
+    "confidence": "média",
+    "doubts": [
+      "Teclas vistas de viés. Vídeo a 7,6 s confirma o par."
+    ]
+  },
+  {
+    "id": "entrance-conduit",
+    "category": "power",
+    "plane": "x=0",
+    "description": "Tubo estreito metálico sobe aprumado, muda para curva preta junto ao teto e segue até a primeira calha pelo lado do alto-falante.",
+    "count": 1,
+    "order": "sobre as caixas, no canto da porta",
+    "estimatedSizeM": {
+      "diameter": 0.02
+    },
+    "colorSrgb": {
+      "photo": "p02",
+      "pixel": [865, 430],
+      "rgb": [115, 117, 112]
+    },
+    "material": "metal e capa preta",
+    "photos": ["p02", "p01", "p27", "p38"],
+    "confidence": "alta",
+    "doubts": [
+      "Parte superior escondida na vista interna."
+    ]
+  },
+  {
+    "id": "metal-notice",
+    "category": "sign",
+    "plane": "x=0",
+    "description": "Placa horizontal prateada refletiva de borda escura. “ATENÇÃO” no topo, uma linha preta forte, duas menores e ilustração inferior. Restante ilegível.",
+    "count": 1,
+    "order": "entre as caixas e a lixeira, acima das teclas",
+    "estimatedSizeM": {
+      "width": 0.32,
+      "height": 0.22,
+      "centerY": 1.55
+    },
+    "colorSrgb": {
+      "photo": "p02",
+      "pixel": [812, 529],
+      "rgb": [130, 129, 125]
+    },
+    "material": "metal aparente",
+    "photos": ["p02", "p01", "p25", "p27"],
+    "confidence": "alta",
+    "doubts": [
+      "Cabeçalho também no vídeo a 7,6 s. Mesmo desenho do aviso no pilar, texto completo incerto."
+    ]
+  },
+  {
+    "id": "bin",
+    "category": "equipment",
+    "plane": "x=0",
+    "description": "Lixeira alta azul-acinzentada, corpo retangular levemente afunilado para baixo com nervuras verticais. Saco preto dobrado em faixa larga sob tampa mais clara com portinhola basculante em duas águas.",
+    "count": 1,
+    "order": "junto a T2, antes do primeiro split",
+    "estimatedSizeM": {
+      "width": 0.31,
+      "depth": 0.32,
+      "height": 0.63
+    },
+    "colorSrgb": {
+      "photo": "p05",
+      "pixel": [782, 1070],
+      "rgb": [77, 87, 99]
+    },
+    "material": "plástico semibrilho",
+    "photos": ["p05", "p01", "p02", "p27", "p30", "p31", "p35"],
+    "confidence": "alta",
+    "doubts": []
+  },
+  {
+    "id": "ac-front",
+    "category": "hvac",
+    "plane": "x=0",
+    "description": "Split branco horizontal com cantos arredondados, frente lisa levemente convexa, ponto central escuro e defletor inferior de fenda escura. Etiqueta azul, amarela e branca e pequeno retângulo preto na lateral vista da lousa. Sem fita amarela frontal visível.",
+    "count": 1,
+    "order": "entre lixeira e início da lousa, alto",
+    "estimatedSizeM": {
+      "width": 1.12,
+      "height": 0.31,
+      "depth": 0.23
+    },
+    "colorSrgb": {
+      "photo": "p27",
+      "pixel": [248, 413],
+      "rgb": [217, 218, 212]
+    },
+    "material": "plástico brilhante",
+    "photos": ["p27", "p02", "p05", "p20", "p23", "p30", "p31", "p38"],
+    "confidence": "alta",
+    "doubts": [
+      "Marca, modelo e textos ilegíveis. Não transferir automaticamente a marca do segundo."
+    ]
+  },
+  {
+    "id": "glass-board",
+    "category": "equipment",
+    "plane": "x=0",
+    "description": "Duas chapas retangulares iguais, juntas formam painel com proporção aproximada 4:1. Uma emenda vertical estreita no centro, sem moldura ou calha inferior. Verde-água leitoso, bordas mais escuras, leve afastamento e sombra na parede. Reflexos nítidos de luzes e vidros, nenhum escrito.",
+    "count": 2,
+    "order": "trecho central entre os splits, T5 → T9",
+    "estimatedSizeM": {
+      "panelWidth": 2,
+      "panelHeight": 1,
+      "bottomY": 0.86
+    },
+    "colorSrgb": {
+      "photo": "p23",
+      "pixel": [594, 556],
+      "rgb": [196, 212, 201]
+    },
+    "material": "vidro liso com fundo opaco",
+    "photos": ["p23", "p07", "p09", "p10", "p20", "p21", "p22", "p28", "p30", "p33", "p34"],
+    "confidence": "alta",
+    "doubts": [
+      "Linhas brancas internas mudam com o ângulo e são reflexos."
+    ]
+  },
+  {
+    "id": "board-mounts",
+    "category": "hardware",
+    "plane": "x=0",
+    "description": "Seis botões cilíndricos cromados por chapa. Em cada borda horizontal, um perto de cada canto e outro no meio. Duas duplas muito próximas na emenda, nenhuma linha intermediária. Centros afastados cerca de um diâmetro da borda.",
+    "count": 12,
+    "order": "em cima e embaixo de cada chapa",
+    "estimatedSizeM": {
+      "diameter": 0.045,
+      "inset": 0.05
+    },
+    "colorSrgb": {
+      "photo": "p33",
+      "pixel": [348, 428],
+      "rgb": [148, 140, 121]
+    },
+    "material": "metal espelhado com espaçador",
+    "photos": ["p33", "p07", "p10", "p23", "p28", "p30", "p32", "p34"],
+    "confidence": "alta",
+    "doubts": [
+      "A face pode parecer preta pelo reflexo."
+    ]
+  },
+  {
+    "id": "shelf",
+    "category": "equipment",
+    "plane": "x=0",
+    "description": "Tampo branco fino, frente de cantos arredondados, sem pés, um pouco abaixo do vidro. Parte sob a chapa e parte sobre parede nua. Mãos francesas brancas triangulares sob as extremidades.",
+    "count": 1,
+    "order": "na ponta da lousa voltada ao tijolo",
+    "estimatedSizeM": {
+      "width": 0.75,
+      "depth": 0.4,
+      "topY": 0.82,
+      "thickness": 0.02
+    },
+    "colorSrgb": {
+      "photo": "p32",
+      "pixel": [613, 512],
+      "rgb": [240, 241, 235]
+    },
+    "material": "placa lisa revestida e metal",
+    "photos": ["p32", "p12", "p13", "p22", "p23", "p29"],
+    "confidence": "alta",
+    "doubts": [
+      "Uma mão francesa nítida em p32, segunda provável em p22."
+    ]
+  },
+  {
+    "id": "shelf-blue",
+    "category": "equipment",
+    "plane": "x=0",
+    "description": "Estojo azul vivo retangular de cantos arredondados, etiqueta branca com texto ilegível e base cinza escura espessa. Pequena peça azul e verde espreita por trás.",
+    "count": 1,
+    "order": "prateleira lado da porta, junto ao vidro",
+    "estimatedSizeM": {
+      "width": 0.15,
+      "height": 0.055
+    },
+    "colorSrgb": {
+      "photo": "p32",
+      "pixel": [746, 438],
+      "rgb": [0, 86, 196]
+    },
+    "material": "plástico e possível feltro",
+    "photos": ["p32", "p12", "p13", "p29"],
+    "confidence": "média",
+    "doubts": [
+      "Forma também compatível com apagador. Função e peça atrás incertas."
+    ]
+  },
+  {
+    "id": "markers",
+    "category": "equipment",
+    "plane": "x=0",
+    "description": "Marcador cilíndrico vermelho e branco com rótulo amarelo, texto ilegível. Pequeno elemento preto paralelo aos controles.",
+    "count": 1,
+    "order": "entre estojo e controles",
+    "estimatedSizeM": {
+      "length": 0.14
+    },
+    "colorSrgb": {
+      "photo": "p13",
+      "pixel": [826, 858],
+      "rgb": [161, 74, 65]
+    },
+    "material": "plástico",
+    "photos": ["p13", "p32"],
+    "confidence": "alta",
+    "doubts": [
+      "Elemento preto pode ser outra caneta ou parte de um controle."
+    ]
+  },
+  {
+    "id": "shelf-remotes",
+    "category": "equipment",
+    "plane": "x=0",
+    "description": "Três controles brancos próximos. Dois com visor cinza, um com teclas esverdeadas. Terceiro com várias teclas pequenas e faixa preta, junto ao estojo. Legendas ilegíveis.",
+    "count": 3,
+    "order": "junto à borda livre do notebook",
+    "estimatedSizeM": {
+      "length": 0.15,
+      "width": 0.05
+    },
+    "colorSrgb": {
+      "photo": "p13",
+      "pixel": [754, 844],
+      "rgb": [255, 255, 235]
+    },
+    "material": "plástico",
+    "photos": ["p13", "p32"],
+    "confidence": "alta",
+    "doubts": [
+      "Não é possível associar cada controle ao aparelho."
+    ]
+  },
+  {
+    "id": "microphone",
+    "category": "audio",
+    "plane": "x=0",
+    "description": "Microfone de mão preto deitado, cabeça arredondada de tela prata voltada ao tijolo, tampa circular laranja voltada à porta. Pequena marca branca ilegível.",
+    "count": 1,
+    "order": "atrás do notebook, paralelo à parede",
+    "estimatedSizeM": {
+      "length": 0.24
+    },
+    "colorSrgb": {
+      "photo": "p32",
+      "pixel": [560, 417],
+      "rgb": [31, 29, 30]
+    },
+    "material": "metal e plástico",
+    "photos": ["p32", "p13", "p29"],
+    "confidence": "alta",
+    "doubts": []
+  },
+  {
+    "id": "laptop",
+    "category": "equipment",
+    "plane": "x=0",
+    "description": "Notebook fechado, retângulo fino grafite de tampo fosco com pequeno logotipo claro oblíquo no canto, ilegível. Conectores na lateral.",
+    "count": 1,
+    "order": "extremidade da prateleira voltada ao tijolo",
+    "estimatedSizeM": {
+      "width": 0.32,
+      "depth": 0.23
+    },
+    "colorSrgb": {
+      "photo": "p13",
+      "pixel": [727, 782],
+      "rgb": [82, 83, 77]
+    },
+    "material": "acabamento fosco",
+    "photos": ["p32", "p13", "p29"],
+    "confidence": "alta",
+    "doubts": []
+  },
+  {
+    "id": "shelf-wiring",
+    "category": "power",
+    "plane": "x=0",
+    "description": "Conjunto de cabos pretos em várias alças curvas cruzadas, um sai pela frente sobre os controles. Plugue preto na fileira inferior de T9. Fonte retangular escura no piso, laçada solta. Placa vertical creme com conexão preta à altura do tampo, do lado do tijolo.",
+    "count": 1,
+    "order": "sob a prateleira e junto ao rodapé",
+    "estimatedSizeM": {
+      "portY": 0.88
+    },
+    "colorSrgb": {
+      "photo": "p32",
+      "pixel": [474, 790],
+      "rgb": [119, 118, 123]
+    },
+    "material": "PVC e plástico",
+    "photos": ["p32", "p10", "p12", "p13", "p22", "p29"],
+    "confidence": "alta",
+    "doubts": [
+      "Quantidade exata de cabos e padrão da conexão alta ilegíveis."
+    ]
+  },
+  {
+    "id": "ac-rear",
+    "category": "hvac",
+    "plane": "x=0",
+    "description": "Segundo split branco alto, acima de parede livre. Fenda inferior preta longa. Marca frontal parece “Elgin”. Selo tipo fita amarelo com disco preto e amarelo à direita do centro. Etiqueta lateral azul com faixas coloridas mais etiqueta cinza. Demais dizeres ilegíveis.",
+    "count": 1,
+    "order": "depois da prateleira, junto ao degrau do teto",
+    "estimatedSizeM": {
+      "width": 1.12,
+      "height": 0.31,
+      "depth": 0.23
+    },
+    "colorSrgb": {
+      "photo": "p29",
+      "pixel": [582, 368],
+      "rgb": [202, 195, 189]
+    },
+    "material": "plástico brilhante",
+    "photos": ["p29", "p10", "p12", "p13", "p20", "p22", "p23", "p24", "p40"],
+    "confidence": "média",
+    "doubts": [
+      "Marca provável somente em p29. Não há leitura de capacidade ou modelo."
+    ]
+  },
+  {
+    "id": "cabinet",
+    "category": "equipment",
+    "plane": "x=0",
+    "description": "Caixa branca suspensa, frente para a sala com grade retangular horizontal, lateral visível da porta com pequenas ranhuras verticais no alto e fresta escura na aresta oposta à parede. Tampo plano.",
+    "count": 1,
+    "order": "canto com o tijolo, acima de T13",
+    "estimatedSizeM": {
+      "width": 0.44,
+      "depth": 0.38,
+      "height": 0.27
+    },
+    "colorSrgb": {
+      "photo": "p16",
+      "pixel": [632, 602],
+      "rgb": [232, 242, 244]
+    },
+    "material": "chapa pintada",
+    "photos": ["p16", "p15", "p19", "p20", "p24", "p29", "p32"],
+    "confidence": "alta",
+    "doubts": [
+      "Dimensões estimadas por comparação com fiadas. Parede de apoio provável x=0."
+    ]
+  },
+  {
+    "id": "router",
+    "category": "equipment",
+    "plane": "x=0",
+    "description": "Aparelho baixo preto com duas hastes curtas verticais junto ao fundo e cabos. Atrás, objeto circular claro com desenho escuro, texto ilegível.",
+    "count": 1,
+    "order": "sobre a caixa branca",
+    "estimatedSizeM": {
+      "width": 0.17
+    },
+    "colorSrgb": {
+      "photo": "p19",
+      "pixel": [886, 600],
+      "rgb": [67, 48, 42]
+    },
+    "material": "plástico",
+    "photos": ["p19", "p15", "p16", "p20", "p24"],
+    "confidence": "média",
+    "doubts": [
+      "Pode ser receptor sem fio em vez de roteador. Segunda haste pode ser reflexo. Objeto circular sem identificação."
+    ]
+  },
+  {
+    "id": "cabinet-remote",
+    "category": "equipment",
+    "plane": "x=0",
+    "description": "Controle preto deitado com grande anel branco e teclas pequenas claras. Marcas ilegíveis.",
+    "count": 1,
+    "order": "sobre a caixa à frente do aparelho preto",
+    "estimatedSizeM": {
+      "length": 0.15
+    },
+    "colorSrgb": {
+      "photo": "p19",
+      "pixel": [923, 621],
+      "rgb": [41, 36, 30]
+    },
+    "material": "plástico",
+    "photos": ["p19", "p16"],
+    "confidence": "média",
+    "doubts": [
+      "p19 resolve o anel, p16 confirma formato."
+    ]
+  },
+  {
+    "id": "cabinet-wiring",
+    "category": "power",
+    "plane": "x=0",
+    "description": "Régua preta vertical com pelo menos dois blocos de alimentação salientes, pequeno indicador pontual e fios soltos pretos e claros que descem da caixa. Plugue na placa branca baixa.",
+    "count": 1,
+    "order": "entre caixa branca e última tomada",
+    "estimatedSizeM": {
+      "length": 0.27
+    },
+    "colorSrgb": {
+      "photo": "p16",
+      "pixel": [692, 724],
+      "rgb": [43, 47, 50]
+    },
+    "material": "plástico, cabos isolados",
+    "photos": ["p16", "p15", "p19", "p29", "p32"],
+    "confidence": "alta",
+    "doubts": [
+      "Total de conectores encoberto. Ponto luminoso muda de cor no vídeo a 31,89 s."
+    ]
+  },
+  {
+    "id": "brickwork",
+    "category": "structure",
+    "plane": "z=-L",
+    "description": "Tijolo laranja terracota aparente, face cerca de 2:1, fiadas horizontais amarradas com defasagem de meio tijolo. Trecho curto de aproximadamente sete módulos. Variação peça a peça de salmão a vermelho queimado, estrias verticais finas, pequenas pintas e riscos claros. Reflexo especular forte no trecho curto, difuso perto da janela.",
+    "count": 2,
+    "order": "x=0 → −W, trecho curto, pilar, trecho longo",
+    "estimatedSizeM": {
+      "moduleWidth": 0.22,
+      "moduleHeight": 0.11
+    },
+    "colorSrgb": {
+      "photo": "p16",
+      "pixel": [450, 550],
+      "rgb": [234, 150, 103]
+    },
+    "material": "cerâmica com acabamento brilhante aparente",
+    "photos": ["p16", "p06", "p12", "p13", "p15", "p17", "p19", "p24", "p40"],
+    "confidence": "alta",
+    "doubts": [
+      "Brilho compatível com selador, produto desconhecido. Módulo inclui junta."
+    ]
+  },
+  {
+    "id": "brick-courses",
+    "category": "finish",
+    "plane": "z=-L",
+    "description": "Cerca de 22 fiadas com junta horizontal contínua cinza quente escura, pouco recuada, espessura variável de 8–12% da altura de uma fiada. Juntas verticais de espessura parecida e ligeiramente irregulares.",
+    "count": 22,
+    "order": "de baixo da viga ao rodapé",
+    "estimatedSizeM": {
+      "joint": 0.011
+    },
+    "colorSrgb": {
+      "photo": "p16",
+      "pixel": [504, 475],
+      "rgb": [137, 111, 84]
+    },
+    "material": "argamassa aparente",
+    "photos": ["p16", "p15", "p17", "p19", "p24"],
+    "confidence": "média",
+    "doubts": [
+      "p16 permite seguir cerca de 16 inteiras e outras 6 em fragmentos. Última parcial e base ocultas em pontos, margem de uma fiada. Vídeo a 31,89 s."
+    ]
+  },
+  {
+    "id": "brick-pier",
+    "category": "structure",
+    "plane": "z=-L",
+    "description": "Pilar retangular saliente verde-oliva acinzentado, do solo ao teto, encontra a faixa superior. Cerca de 1,6 tijolo de largura. Fios verticais de textura, topo manchado, sombra fina lateral.",
+    "count": 1,
+    "order": "eixo a cerca de 0,30 W desde x=0",
+    "estimatedSizeM": {
+      "width": 0.36
+    },
+    "colorSrgb": {
+      "photo": "p16",
+      "pixel": [229, 519],
+      "rgb": [167, 161, 137]
+    },
+    "material": "concreto pintado aparente",
+    "photos": ["p16", "p06", "p12", "p15", "p19", "p24", "p40"],
+    "confidence": "alta",
+    "doubts": [
+      "Avanço exato sobre o tijolo indeterminado."
+    ]
+  },
+  {
+    "id": "brick-notice",
+    "category": "sign",
+    "plane": "z=-L",
+    "description": "Placa ou folha clara horizontal com “ATENÇÃO” centralizado em preto, linha de destaque abaixo e duas linhas menores sobre grafismo inferior. Restante ilegível.",
+    "count": 1,
+    "order": "centrado no pilar, perto da sétima fiada de cima",
+    "estimatedSizeM": {
+      "width": 0.26,
+      "height": 0.18
+    },
+    "colorSrgb": {
+      "photo": "p16",
+      "pixel": [211, 390],
+      "rgb": [241, 249, 252]
+    },
+    "material": "superfície impressa clara",
+    "photos": ["p16", "p06", "p13", "p15", "p19", "p24", "p40"],
+    "confidence": "alta",
+    "doubts": [
+      "Suporte pode ser metálico como na entrada. Leitura do cabeçalho melhor em p19."
+    ]
+  },
+  {
+    "id": "brick-beam",
+    "category": "structure",
+    "plane": "z=-L",
+    "description": "Faixa contínua oliva de altura próxima à de uma fiada, por trás do ressalto do pilar, bordo inferior irregular. Pequeno acabamento preto no extremo junto à persiana.",
+    "count": 1,
+    "order": "no alto, entre os dois cantos",
+    "estimatedSizeM": {
+      "height": 0.11
+    },
+    "colorSrgb": {
+      "photo": "p16",
+      "pixel": [519, 194],
+      "rgb": [128, 113, 90]
+    },
+    "material": "concreto pintado aparente",
+    "photos": ["p16", "p15", "p17", "p19", "p24"],
+    "confidence": "alta",
+    "doubts": [
+      "Função estrutural não verificável pela foto."
+    ]
+  },
+  {
+    "id": "brick-base",
+    "category": "finish",
+    "plane": "z=-L",
+    "description": "Faixa escura e estreita junto ao chão, visível em trechos sob os tijolos e pilar.",
+    "count": 1,
+    "order": "base da alvenaria",
+    "estimatedSizeM": null,
+    "colorSrgb": {
+      "photo": "p16",
+      "pixel": [330, 811],
+      "rgb": [40, 44, 47]
+    },
+    "material": "acabamento escuro",
+    "photos": ["p16", "p19", "p20"],
+    "confidence": "baixa",
+    "doubts": [
+      "Pode incluir sombra. Altura e continuidade encobertas."
+    ]
+  },
+  {
+    "id": "window-bays",
+    "category": "structure",
+    "plane": "x=-W",
+    "description": "Três grandes panos envidraçados do piso à faixa superior, separados por dois pilares. Travessa clara horizontal no quinto superior de cada vão, bandeira transparente acima. Sem peitoril opaco alto.",
+    "count": 3,
+    "order": "0 → −L, J1 / P1 / J2 / P2 / J3",
+    "estimatedSizeM": null,
+    "colorSrgb": {
+      "photo": "p18",
+      "pixel": [468, 493],
+      "rgb": [228, 229, 224]
+    },
+    "material": "vidro e perfis claros",
+    "photos": ["p18", "p03", "p08", "p11", "p14", "p26", "p36", "p39"],
+    "confidence": "alta",
+    "doubts": [
+      "Larguras aparentam semelhantes, sem comprovação de igualdade."
+    ]
+  },
+  {
+    "id": "window-piers",
+    "category": "structure",
+    "plane": "x=-W",
+    "description": "Pilares internos estreitos verde-oliva, retangulares e ligeiramente avançados. Faixa superior na mesma cor corre acima dos rolos, mais estreita na parte rebaixada do teto. Sem pilar intermediário extra nas fendas de tecido.",
+    "count": 2,
+    "order": "P1 entre J1 e J2, P2 entre J2 e J3",
+    "estimatedSizeM": {
+      "width": 0.22
+    },
+    "colorSrgb": {
+      "photo": "p11",
+      "pixel": [675, 339],
+      "rgb": [61, 57, 45]
+    },
+    "material": "estrutura pintada fosca",
+    "photos": ["p11", "p03", "p08", "p14", "p18", "p26", "p39"],
+    "confidence": "alta",
+    "doubts": [
+      "Contagem só dos intermediários. Espessura dos retornos de canto incerta."
+    ]
+  },
+  {
+    "id": "pier-conduit",
+    "category": "power",
+    "plane": "x=-W",
+    "description": "Cabo preto preso com presilhas claras à faixa superior, curva sobre eletroduto metálico vertical junto ao rolô. Caixa pequena escura com componentes claros na altura das faixas azuis ou pouco acima.",
+    "count": 1,
+    "order": "face de P2 junto a J2",
+    "estimatedSizeM": null,
+    "colorSrgb": {
+      "photo": "p11",
+      "pixel": [656, 461],
+      "rgb": [57, 56, 54]
+    },
+    "material": "metal, cabo preto",
+    "photos": ["p11", "p08", "p12", "p14", "p18", "p39"],
+    "confidence": "média",
+    "doubts": [
+      "Função e quantidade de módulos ilegíveis."
+    ]
+  },
+  {
+    "id": "window-glass",
+    "category": "glass",
+    "plane": "x=-W",
+    "description": "Vidros contíguos sem montante grosso entre folhas, juntas verticais quase invisíveis sob as telas. Pequenas chapas retangulares claras transversais às juntas na bandeira e pontos circulares escuros junto às faixas. Em J3 há quatro alinhamentos de ferragem superior visíveis em p36.",
+    "count": null,
+    "order": "atrás dos rolôs, nos três vãos",
+    "estimatedSizeM": null,
+    "colorSrgb": {
+      "photo": "p36",
+      "pixel": [510, 714],
+      "rgb": [137, 136, 131]
+    },
+    "material": "vidro transparente e ferragens metálicas",
+    "photos": ["p36", "p04", "p11", "p18", "p37"],
+    "confidence": "média",
+    "doubts": [
+      "Hipótese de cinco folhas por vão. Persianas escondem limites, tipo de abertura e número total de ferragens."
+    ]
+  },
+  {
+    "id": "solar-shades",
+    "category": "shade",
+    "plane": "x=-W",
+    "description": "Telas solares de trama fina cinza quente quase branca, descem até pouco acima do piso. J1 tem fenda antes do meio, J2 duas fendas com o primeiro pano mais largo, J3 uma fenda depois do meio. Rolos e barras de peso claros horizontais. Frestas expõem diretamente o azul intenso e filetes de sol. Laços de corrente de bolinhas claros junto aos extremos e pilares.",
+    "count": 7,
+    "order": "J1 × 2, J2 × 3, J3 × 2",
+    "estimatedSizeM": null,
+    "colorSrgb": {
+      "photo": "p25",
+      "pixel": [840, 625],
+      "rgb": [213, 205, 194]
+    },
+    "material": "tela microperfurada aparente e alumínio",
+    "photos": ["p25", "p03", "p04", "p08", "p11", "p14", "p17", "p18", "p24", "p26", "p36", "p37", "p39", "p40"],
+    "confidence": "alta",
+    "doubts": [
+      "Contagem por interrupções do tubo e cortes de luz. Número de correntes independentes e fator de abertura ilegíveis. Vídeo a 39,8 e 42,1 s."
+    ]
+  },
+  {
+    "id": "window-stripes",
+    "category": "sign",
+    "plane": "x=-W",
+    "description": "Duas faixas estreitas azuis com filete transparente entre elas. Parecem lavanda desfocada sob as telas, nítidas nos intervalos. Em J2 seguem sem logo aparente.",
+    "count": 3,
+    "order": "um par por vão, à altura do tronco",
+    "estimatedSizeM": {
+      "bandHeight": 0.065,
+      "centerY": 1.18
+    },
+    "colorSrgb": {
+      "photo": "p11",
+      "pixel": [502, 496],
+      "rgb": [76, 107, 187]
+    },
+    "material": "adesivo no vidro",
+    "photos": ["p11", "p03", "p04", "p17", "p18", "p26", "p36", "p37", "p39"],
+    "confidence": "alta",
+    "doubts": [
+      "Cor amostrada na fresta. Continuidade exata junto às juntas incerta."
+    ]
+  },
+  {
+    "id": "window-logos",
+    "category": "sign",
+    "plane": "x=-W",
+    "description": "Costas dos recortes azuis de contorno invertido compatível com “UNIANCHIETA”. Em J1 há uma falha vertical clara perto da borda voltada à entrada. Em J3 contorno muito difuso. Interrompem as barras.",
+    "count": 2,
+    "order": "J1 e J3, no meio das faixas",
+    "estimatedSizeM": {
+      "width": 1.1
+    },
+    "colorSrgb": {
+      "photo": "p37",
+      "pixel": [810, 1031],
+      "rgb": [93, 100, 116]
+    },
+    "material": "adesivo",
+    "photos": ["p37", "p04", "p08", "p14", "p17", "p18", "p26", "p36", "p39"],
+    "confidence": "média",
+    "doubts": [
+      "Texto do verso ilegível. Identificação por silhueta comparada à entrada."
+    ]
+  },
+  {
+    "id": "outside-front",
+    "category": "context",
+    "plane": "x=-W",
+    "description": "Piso pavimentado com demarcações azuis e amarelas, estacionamento com carros claros e vermelhos, mureta de pedra e talude gramado, escada, arcadas alaranjadas no alto. Na outra direção palmeiras, postes, prédio de faixas alaranjadas e brancas e começo da cobertura.",
+    "count": 1,
+    "order": "atrás de J1",
+    "estimatedSizeM": null,
+    "colorSrgb": {
+      "photo": "p37",
+      "pixel": [726, 817],
+      "rgb": [184, 184, 156]
+    },
+    "material": "exterior filtrado pela tela",
+    "photos": ["p37", "p03", "p04", "p26", "p38"],
+    "confidence": "alta",
+    "doubts": [
+      "Posição dos carros transitória e dependente da vista."
+    ]
+  },
+  {
+    "id": "outside-middle",
+    "category": "context",
+    "plane": "x=-W",
+    "description": "Área pavimentada sombreada, cobertura extensa escura com suportes metálicos diagonais, vegetação, troncos de palmeiras, volumes cinza e avermelhados e estruturas baixas horizontais.",
+    "count": 1,
+    "order": "atrás de J2",
+    "estimatedSizeM": null,
+    "colorSrgb": {
+      "photo": "p11",
+      "pixel": [409, 340],
+      "rgb": [191, 191, 193]
+    },
+    "material": "exterior filtrado pela tela",
+    "photos": ["p11", "p08", "p18", "p39"],
+    "confidence": "alta",
+    "doubts": [
+      "Detalhes e textos ilegíveis."
+    ]
+  },
+  {
+    "id": "outside-rear",
+    "category": "context",
+    "plane": "x=-W",
+    "description": "Passagem coberta em profundidade, treliças claras, estruturas com faces vermelha e branca, cinza, amarela e verde. Bancos ou mesas baixos, recipiente cilíndrico azul de topo amarelo, grafismos claros em painel escuro, árvores, edifícios altos e céu em cima. Faixa de sol no piso.",
+    "count": 1,
+    "order": "atrás de J3",
+    "estimatedSizeM": null,
+    "colorSrgb": {
+      "photo": "p36",
+      "pixel": [256, 966],
+      "rgb": [195, 151, 148]
+    },
+    "material": "exterior filtrado pela tela",
+    "photos": ["p36", "p14", "p17", "p18", "p39", "p40"],
+    "confidence": "alta",
+    "doubts": [
+      "Inscrições ilegíveis. Formas de quiosques possíveis, função incerta. Vídeo a 39,8–42,1 s."
+    ]
+  },
+  {
+    "id": "ceiling-panels",
+    "category": "structure",
+    "plane": "y=H",
+    "description": "Planos brancos foscos longos com juntas finas quase paralelas a X, salientes ou sombreadas. Bordas irregulares de pintura, reparo cinza em linha sobre o primeiro projetor, poucos furos e pontinhos escuros. Sem malha de placas quadradas.",
+    "count": null,
+    "order": "da entrada ao rebaixo",
+    "estimatedSizeM": null,
+    "colorSrgb": {
+      "photo": "p39",
+      "pixel": [310, 311],
+      "rgb": [168, 167, 162]
+    },
+    "material": "painéis ou laje pintada",
+    "photos": ["p39", "p03", "p11", "p23", "p24", "p28", "p30", "p31", "p37", "p38", "p40"],
+    "confidence": "alta",
+    "doubts": [
+      "Contagem de painéis incerta, juntas coincidem em parte com perfis e eletrocalhas."
+    ]
+  },
+  {
+    "id": "ceiling-step",
+    "category": "structure",
+    "plane": "y=H",
+    "description": "Um degrau transversal branco de largura total com face vertical de viga. Plano do teto segue mais baixo e liso até o tijolo. C8 fica suspensa junto à quina, C9 junto ao teto baixo. Na volta, o rebaixo esconde parte das fileiras.",
+    "count": 1,
+    "order": "entre C7 e C8, perto do segundo split e de J3",
+    "estimatedSizeM": {
+      "drop": 0.22
+    },
+    "colorSrgb": {
+      "photo": "p24",
+      "pixel": [623, 341],
+      "rgb": [218, 216, 201]
+    },
+    "material": "laje ou forro pintado",
+    "photos": ["p24", "p10", "p12", "p13", "p14", "p18", "p20", "p21", "p22", "p29", "p36", "p39", "p40"],
+    "confidence": "alta",
+    "doubts": [
+      "Um rebaixo interno inequívoco. Faixas perimetrais inventariadas à parte. Seção estrutural desconhecida."
+    ]
+  },
+  {
+    "id": "cable-trays",
+    "category": "power",
+    "plane": "y=H",
+    "description": "Perfis estreitos brancos perfurados em linha regular, transversais de x=0 a −W. C1–C7 sobre espaçadores curtos, C8 em hastes verticais maiores, C9 em espaçadores do plano baixo. Distância maior entre C8 e C9. Ligações longitudinais junto à parede branca e trecho metálico cinza perpendicular perto das janelas.",
+    "count": 9,
+    "order": "C1 junto à fachada → C9 junto ao tijolo",
+    "estimatedSizeM": {
+      "width": 0.045,
+      "typicalDrop": 0.08,
+      "suspendedDrop": 0.29
+    },
+    "colorSrgb": {
+      "photo": "p36",
+      "pixel": [210, 171],
+      "rgb": [142, 144, 141]
+    },
+    "material": "metal pintado",
+    "photos": ["p40", "p03", "p05", "p06", "p08", "p10", "p11", "p12", "p15", "p22", "p24", "p28", "p30", "p36", "p37", "p38", "p39"],
+    "confidence": "alta",
+    "doubts": [
+      "Alturas relativas à face local do teto. Contagem só de perfis portadores de luminárias. Ponta de C1 se confunde com a esquadria."
+    ]
+  },
+  {
+    "id": "lit-fixtures",
+    "category": "lighting",
+    "plane": "y=H",
+    "description": "Duas luminárias na C1, sobre os rolôs. Três em cada C2–C5, ao longo de X, com intervalos variáveis. Corpos brancos tubulares duplos paralelos, extremidades envolvidas por capas arredondadas, emissão branca intensa. C3 junto do projetor da entrada, C4 com grade oval, C5 com disco.",
+    "count": 14,
+    "order": "C1 a C5, da porta ao centro",
+    "estimatedSizeM": {
+      "length": 1.2,
+      "width": 0.1
+    },
+    "colorSrgb": {
+      "photo": "p40",
+      "pixel": [363, 334],
+      "rgb": [249, 249, 249]
+    },
+    "material": "tubos difusores e capas brancas",
+    "photos": ["p40", "p01", "p02", "p03", "p04", "p05", "p06", "p07", "p08", "p09", "p10", "p11", "p20", "p21", "p22", "p23", "p25", "p26", "p27", "p28", "p30", "p31", "p35", "p37", "p38", "p39"],
+    "confidence": "média",
+    "doubts": [
+      "Em p25, p30 e p38 não se distingue terceira luminária em C1 sobre a porta. Não contar reflexos ou lâmpadas do corredor. Tecnologia e comprimento incertos."
+    ],
+    "visibleRowsByPhoto": {
+      "p01": ["C3", "C4", "C5"],
+      "p02": ["C3", "C4", "C5"],
+      "p03": ["C1", "C2", "C3", "C4", "C5"],
+      "p04": ["C1", "C2", "C3"],
+      "p05": ["C2", "C3", "C4", "C5"],
+      "p06": ["C4", "C5"],
+      "p07": ["C4", "C5"],
+      "p08": ["C3", "C4", "C5"],
+      "p09": ["C4", "C5"],
+      "p10": ["C5"],
+      "p11": ["C5"],
+      "p12": [],
+      "p13": [],
+      "p14": [],
+      "p15": [],
+      "p16": [],
+      "p17": [],
+      "p18": [],
+      "p19": [],
+      "p20": ["C2", "C3", "C4", "C5"],
+      "p21": ["C1", "C2", "C3", "C4", "C5"],
+      "p22": ["C1", "C2", "C3", "C4", "C5"],
+      "p23": ["C3", "C4", "C5"],
+      "p24": [],
+      "p25": ["C1", "C2", "C3", "C4"],
+      "p26": ["C1", "C2", "C3", "C4"],
+      "p27": ["C1", "C2", "C3", "C4"],
+      "p28": ["C3", "C4", "C5"],
+      "p29": [],
+      "p30": ["C1", "C2", "C3", "C4", "C5"],
+      "p31": ["C1", "C2", "C3", "C4", "C5"],
+      "p32": [],
+      "p33": [],
+      "p34": [],
+      "p35": ["C1", "C2"],
+      "p36": [],
+      "p37": ["C1", "C2", "C3", "C4"],
+      "p38": ["C1", "C2", "C3", "C4"],
+      "p39": ["C4", "C5"],
+      "p40": ["C5"]
+    }
+  },
+  {
+    "id": "unlit-fixtures",
+    "category": "lighting",
+    "plane": "y=H",
+    "description": "Três corpos duplos por perfil, todos sem emissão aparente. Tubos cinza-prata paralelos, interior das ponteiras escuro. C6 e C7 acima do plano alto, C8 junto ao degrau e projetor do fundo, C9 entre as caixas de som.",
+    "count": 12,
+    "order": "C6 a C9, até o tijolo",
+    "estimatedSizeM": {
+      "length": 1.2,
+      "width": 0.1
+    },
+    "colorSrgb": {
+      "photo": "p36",
+      "pixel": [420, 48],
+      "rgb": [151, 157, 155]
+    },
+    "material": "tubos difusores e capas brancas",
+    "photos": ["p36", "p01", "p02", "p03", "p05", "p06", "p07", "p08", "p09", "p10", "p11", "p12", "p13", "p14", "p15", "p16", "p17", "p18", "p20", "p21", "p22", "p23", "p24", "p28", "p29", "p39", "p40"],
+    "confidence": "alta",
+    "doubts": [
+      "Leitura por conjuntos complementares. C6 e C7 cortadas em parte dos enquadramentos. Não se sabe se os tubos funcionam."
+    ],
+    "visibleRowsByPhoto": {
+      "p01": ["C6", "C7", "C8", "C9"],
+      "p02": ["C6", "C7", "C8", "C9"],
+      "p03": ["C6", "C7", "C8", "C9"],
+      "p04": [],
+      "p05": ["C6", "C7", "C8", "C9"],
+      "p06": ["C6", "C7", "C8", "C9"],
+      "p07": ["C6", "C7", "C8", "C9"],
+      "p08": ["C6", "C7", "C8", "C9"],
+      "p09": ["C6", "C7", "C8", "C9"],
+      "p10": ["C6", "C7", "C8", "C9"],
+      "p11": ["C6", "C7", "C8"],
+      "p12": ["C6", "C7", "C8", "C9"],
+      "p13": ["C8", "C9"],
+      "p14": ["C6", "C7", "C8", "C9"],
+      "p15": ["C9"],
+      "p16": ["C9"],
+      "p17": ["C9"],
+      "p18": ["C6", "C7", "C8", "C9"],
+      "p19": [],
+      "p20": ["C6", "C7", "C8", "C9"],
+      "p21": ["C6", "C7", "C8"],
+      "p22": ["C6", "C7", "C8"],
+      "p23": ["C6", "C7", "C8"],
+      "p24": ["C7", "C8", "C9"],
+      "p25": [],
+      "p26": [],
+      "p27": [],
+      "p28": ["C6", "C7", "C8", "C9"],
+      "p29": ["C7", "C8", "C9"],
+      "p30": [],
+      "p31": [],
+      "p32": [],
+      "p33": [],
+      "p34": [],
+      "p35": [],
+      "p36": ["C7", "C8", "C9"],
+      "p37": [],
+      "p38": [],
+      "p39": ["C6", "C7", "C8", "C9"],
+      "p40": ["C6", "C7", "C8", "C9"]
+    }
+  },
+  {
+    "id": "ceiling-disc",
+    "category": "equipment",
+    "plane": "y=H",
+    "description": "Disco branco baixo, aro circular menor concêntrico por baixo e borda arredondada. Pequeno fio azul ou escuro passa junto ao perfil.",
+    "count": 1,
+    "order": "C5 entre luminária do lado branco e central",
+    "estimatedSizeM": {
+      "diameter": 0.17
+    },
+    "colorSrgb": {
+      "photo": "p30",
+      "pixel": [744, 342],
+      "rgb": [127, 127, 127]
+    },
+    "material": "plástico fosco aparente",
+    "photos": ["p30", "p06", "p07", "p08", "p09", "p10", "p22", "p23", "p31", "p39", "p40"],
+    "confidence": "alta",
+    "doubts": [
+      "Pode ser ponto de acesso ou sensor. Função e marca ilegíveis, sem confirmação de detector de fumaça."
+    ]
+  },
+  {
+    "id": "ceiling-guards",
+    "category": "equipment",
+    "plane": "y=H",
+    "description": "Peças ovais de núcleo cinza protegido por grade branca de arcos, fixadas paralelas às calhas. Sem emissão perceptível. A da entrada se vê de ambos os lados.",
+    "count": 2,
+    "order": "C1 e C4 entre o corpo central e o das janelas",
+    "estimatedSizeM": {
+      "length": 0.18
+    },
+    "colorSrgb": {
+      "photo": "p27",
+      "pixel": [541, 35],
+      "rgb": [137, 133, 124]
+    },
+    "material": "grade pintada e interior translúcido",
+    "photos": ["p27", "p03", "p04", "p05", "p08", "p11", "p25", "p26", "p30", "p38", "p39"],
+    "confidence": "média",
+    "doubts": [
+      "Podem ser luminárias auxiliares. Não há prova de tipo de sensor ou função. Não incluídas na contagem de corpos duplos."
+    ]
+  },
+  {
+    "id": "projectors",
+    "category": "av",
+    "plane": "y=H",
+    "description": "Voltados a +X para a parede branca, um diante de J1 e outro de J3. Projetor claro dentro de gaiola branca retangular, três orifícios redondos laterais, seis inferiores em duas linhas, grandes janelas retangulares com divisórias, lente e grelha. Haste tubular vertical com flange circular no teto, parafusos e fio preto curvo. Sem feixe visível.",
+    "count": 2,
+    "order": "um junto a C3 e outro a C8, ambos na metade das janelas",
+    "estimatedSizeM": {
+      "cageWidth": 0.36,
+      "cageDepth": 0.32,
+      "cageHeight": 0.15,
+      "stemLength": 0.46
+    },
+    "colorSrgb": {
+      "photo": "p36",
+      "pixel": [447, 565],
+      "rgb": [161, 175, 178]
+    },
+    "material": "metal branco pintado, plástico, lente",
+    "photos": ["p36", "p03", "p05", "p08", "p12", "p14", "p18", "p21", "p24", "p25", "p26", "p28", "p37", "p39", "p40"],
+    "confidence": "alta",
+    "doubts": [
+      "Marca ilegível. Alinhamento das hastes próximo às calhas, sem presumir que estejam presas a elas."
+    ]
+  },
+  {
+    "id": "speakers",
+    "category": "audio",
+    "plane": "y=H",
+    "description": "Caixas pretas compactas de frente retangular com tela e suporte em U articulado junto ao teto, inclinadas para baixo e para o centro. Duas junto a x=0, duas junto a x=−W. Pequeno ponto ou marca clara na caixa do canto do tijolo.",
+    "count": 4,
+    "order": "dois em C1 e dois em C9, um de cada lado",
+    "estimatedSizeM": {
+      "width": 0.23,
+      "height": 0.17,
+      "depth": 0.16
+    },
+    "colorSrgb": {
+      "photo": "p16",
+      "pixel": [664, 45],
+      "rgb": [42, 42, 44]
+    },
+    "material": "plástico preto e grade",
+    "photos": ["p16", "p01", "p04", "p06", "p12", "p15", "p17", "p21", "p24", "p25", "p27", "p29", "p35", "p36", "p37", "p38"],
+    "confidence": "alta",
+    "doubts": [
+      "Marca ilegível. Pontos de fixação parcialmente escondidos."
+    ]
+  },
+  {
+    "id": "ceiling-cabling",
+    "category": "power",
+    "plane": "y=H",
+    "description": "Trechos de conduíte preto arqueado sobre a faixa oliva de J2. Fios pretos curtos fazem laços nos suportes dos dois projetores, pequeno V sobre C4 perto da parede branca, curva solta no canto C6/C7 e trecho preto junto ao segundo split. Perfil cinza estreito corre em Z perto de P2.",
+    "count": null,
+    "order": "da entrada às janelas, ramais centrais e posteriores",
+    "estimatedSizeM": null,
+    "colorSrgb": {
+      "photo": "p11",
+      "pixel": [189, 208],
+      "rgb": [37, 39, 38]
+    },
+    "material": "cabos isolados, metal",
+    "photos": ["p11", "p05", "p06", "p08", "p10", "p14", "p24", "p28", "p29", "p31", "p36", "p37", "p39", "p40"],
+    "confidence": "alta",
+    "doubts": [
+      "Rotas internas e quantidade total de fios não verificáveis."
+    ]
+  },
+  {
+    "id": "floor",
+    "category": "finish",
+    "plane": "y=0",
+    "description": "Piso contínuo cinza-chumbo, leve tom marrom sob luz quente. Granulação fina irregular, reflexos largos e suaves com pontos mais brilhantes, pouca nitidez. Escurece muito no fundo. Descascados revelam substrato mais claro.",
+    "count": 1,
+    "order": "toda a sala",
+    "estimatedSizeM": null,
+    "colorSrgb": {
+      "photo": "p07",
+      "pixel": [611, 981],
+      "rgb": [86, 86, 78]
+    },
+    "material": "aparência de cimentado pintado ou resinado",
+    "photos": ["p32", "p02", "p05", "p06", "p07", "p09", "p13", "p24", "p27", "p30", "p33", "p34", "p35"],
+    "confidence": "alta",
+    "doubts": [
+      "Composição da base e tipo de revestimento incertos."
+    ]
+  },
+  {
+    "id": "floor-joints",
+    "category": "finish",
+    "plane": "y=0",
+    "description": "Linhas finas retilíneas em grandes panos, algumas transversais à passagem e outras na direção do comprimento. Junta em frente à prateleira encontra linha sinuosa. Sulco mais irregular e largo na região da lousa. Pequenos furos circulares junto ao rodapé.",
+    "count": null,
+    "order": "através da sala, perto da porta e da prateleira",
+    "estimatedSizeM": null,
+    "colorSrgb": {
+      "photo": "p34",
+      "pixel": [561, 1123],
+      "rgb": [92, 91, 87]
+    },
+    "material": "cortes ou emendas do revestimento",
+    "photos": ["p34", "p01", "p06", "p08", "p11", "p13", "p32", "p33"],
+    "confidence": "média",
+    "doubts": [
+      "Traçado completo oculto. Distinguir juntas de fissuras e riscos, sem impor grade regular."
+    ]
+  },
+  {
+    "id": "floor-peel",
+    "category": "wear",
+    "plane": "y=0",
+    "description": "Grande zona de perda da película escura com borda branca recortada, miolo cinza-bege áspero e ilhas do acabamento original. Atravessa uma linha reta. Pequenas manchas isoladas ao redor, em especial na direção das janelas.",
+    "count": 1,
+    "order": "faixa média no sentido de Z, diante de J2",
+    "estimatedSizeM": null,
+    "colorSrgb": {
+      "photo": "p11",
+      "pixel": [583, 1201],
+      "rgb": [123, 117, 105]
+    },
+    "material": "base mineral aparente",
+    "photos": ["p11", "p12", "p25", "p26", "p30", "p31"],
+    "confidence": "média",
+    "doubts": [
+      "Ocultações impedem delimitar se p11, p25 e p30 mostram uma única área contínua ou mais de uma. Não repetir a mesma silhueta."
+    ]
+  },
+  {
+    "id": "floor-chips",
+    "category": "wear",
+    "plane": "y=0",
+    "description": "Lascas claras esparsas, um raspado longo estreito de borda serrilhada perto de J1, pontos em grupos junto ao segundo pilar. Filete luminoso sob as telas não faz parte da pintura.",
+    "count": null,
+    "order": "ao longo dos vidros, principalmente J1–J2",
+    "estimatedSizeM": null,
+    "colorSrgb": {
+      "photo": "p28",
+      "pixel": [363, 1010],
+      "rgb": [135, 126, 109]
+    },
+    "material": "revestimento gasto",
+    "photos": ["p28", "p24", "p25", "p26"],
+    "confidence": "alta",
+    "doubts": [
+      "Quantidade e extensão ocultas em parte. Raspado também no vídeo perto de 2,5 s."
+    ]
+  },
+  {
+    "id": "floor-scratches",
+    "category": "wear",
+    "plane": "y=0",
+    "description": "Risco retilíneo claro quase paralelo ao rodapé perto de T5. Riscos curvos e pequenos arcos, pontos de tinta e marcas pretas. Linha longa fina sinuosa parte da junta diante da prateleira em direção ao fundo. Pequena marca retangular escura ao lado dela.",
+    "count": null,
+    "order": "passagem da parede branca",
+    "estimatedSizeM": null,
+    "colorSrgb": {
+      "photo": "p32",
+      "pixel": [221, 893],
+      "rgb": [90, 80, 70]
+    },
+    "material": "abrasão e manchas",
+    "photos": ["p32", "p06", "p07", "p09", "p10", "p12", "p13", "p33", "p34", "p35"],
+    "confidence": "alta",
+    "doubts": [
+      "Linha sinuosa pode ser fissura. Sem contagem de sinais individuais."
+    ]
+  },
+  {
+    "id": "electric-light",
+    "category": "light",
+    "plane": "y=H",
+    "description": "Branco aparente neutro a frio. Faixas especulares saturadas no vidro da lousa, brilho pontual no piso, iluminação mais uniforme perto da porta. C6–C9 sem brilho próprio. Região mais escura no canto da caixa branca. Rebatimento alaranjado no teto baixo.",
+    "count": 1,
+    "order": "zona da fachada até C5",
+    "estimatedSizeM": null,
+    "colorSrgb": {
+      "photo": "p38",
+      "pixel": [322, 305],
+      "rgb": [247, 253, 253]
+    },
+    "material": "luz artificial observada",
+    "photos": ["p38", "p05", "p06", "p12", "p13", "p20", "p22", "p23", "p28", "p31", "p37", "p39", "p40"],
+    "confidence": "alta",
+    "doubts": [
+      "Uma zona acesa observada. Temperatura em kelvin, fluxo e número de circuitos desconhecidos. Balanço automático varia."
+    ]
+  },
+  {
+    "id": "daylight",
+    "category": "light",
+    "plane": "x=-W",
+    "description": "Luz difusa lateral pelas três telas. J1 aberto para céu e estacionamento, J2 mais sombreado pela cobertura, J3 com céu no alto e piso ensolarado. Linhas brilhantes verticais nas frestas e horizontais no chão. Luz adicional pela porta. Reflexo largo esbranquiçado sobre tijolos perto do pilar.",
+    "count": 3,
+    "order": "J1 → J3",
+    "estimatedSizeM": null,
+    "colorSrgb": {
+      "photo": "p26",
+      "pixel": [749, 467],
+      "rgb": [203, 202, 181]
+    },
+    "material": "luz natural filtrada",
+    "photos": ["p26", "p03", "p04", "p08", "p11", "p15", "p16", "p17", "p19", "p24", "p25", "p28", "p36", "p37", "p39"],
+    "confidence": "alta",
+    "doubts": [
+      "Três fontes correspondem aos vãos. Não inferir orientação solar nem intensidade absoluta de fotos com exposições distintas."
+    ]
+  }
+]

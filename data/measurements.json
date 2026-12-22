@@ -1,0 +1,2661 @@
+{
+  "status": "estimated",
+  "units": "m",
+  "source": "pipeline/sfm/deliver.py",
+  "convention": "Escalares de posição em distâncias positivas desde x=0 ou z=0, salvo afastamentos locais indicados. Vetores XYZ no sistema do AGENTS.md.",
+  "scale": {
+    "note": "A4 como restrição de escala. Sem dimensão certificada. Sigma combina incerteza local estimada com 10% de escala comum.",
+    "checks": {
+      "paper": {
+        "value": 0.28897,
+        "nominalGuess": 0.297,
+        "scaleFactor": 1.02777,
+        "photos": [
+          "p16"
+        ],
+        "method": "Largura média das bordas sobre a face do pilar, com hipótese A4 incorporada ao ajuste."
+      },
+      "desk": {
+        "value": 0.65623,
+        "nominalGuess": 0.75,
+        "scaleFactor": 1.1429,
+        "photos": [
+          "p15",
+          "p16",
+          "p19"
+        ],
+        "method": "Mediana de quatro cantos de tampos triangulados. Altura nominal aproximada."
+      },
+      "tube": {
+        "value": 1.08359,
+        "nominalGuess": 1.2,
+        "scaleFactor": 1.10743,
+        "photos": [
+          "p16",
+          "p25",
+          "p28",
+          "p30",
+          "p38",
+          "p40"
+        ],
+        "method": "Mediana do vão luminoso sobre o plano de cada calha. As ponteiras cobrem parte dos tubos."
+      },
+      "plate": {
+        "value": 0.10921,
+        "nominalGuess": 0.115,
+        "scaleFactor": 1.05304,
+        "photos": [
+          "p34"
+        ],
+        "method": "Largura do espelho 4×4 no plano da parede. Dimensão externa nominal suposta."
+      }
+    }
+  },
+  "values": {
+    "W": 6.4285,
+    "L": 13.9903,
+    "Y": 2.9444,
+    "tilt": 0.0071,
+    "slope": -0.0271,
+    "beamZ": 10.5929,
+    "rearStep": 0.1934,
+    "I": 4.5897,
+    "J": 9.3604,
+    "post": 1.8359,
+    "postWidth": 0.3961,
+    "postDepth": 0.0306,
+    "notice": 1.8675,
+    "door": 0.9294,
+    "jamb": 0.0371,
+    "head": 2.0503,
+    "U": 3.7083,
+    "V": 4.9635,
+    "speakerA": 0.792,
+    "ssA": 0.1801,
+    "speakerDrop": 0.1664,
+    "speakerB": 0.756,
+    "ssB": 0.165,
+    "speakerC": 1.3486,
+    "ssC": 0.2013,
+    "speakerD": 1.3902,
+    "ssD": 0.2022,
+    "Qx": 4.5054,
+    "Qz": 3.42,
+    "Qdrop": 0.6169,
+    "Rx": 4.6086,
+    "Rz": 10.4766,
+    "Rdrop": 0.5002,
+    "boardStart": 4.8325,
+    "boardWidth": 4.2966,
+    "boardY": 0.9308,
+    "boardHeight": 1.0319,
+    "acX": 3.4369,
+    "acWidth": 1.0518,
+    "acDrop": 0.368,
+    "acH": 0.2972,
+    "acDepth": 0.1994,
+    "acZ": 9.9071,
+    "outletY": 0.4202,
+    "o0": 0.9252,
+    "o1": 2.8844,
+    "o2": 3.8015,
+    "o3": 5.058,
+    "o4": 6.02,
+    "o5": 6.9341,
+    "o6": 7.9653,
+    "o7": 9.0821,
+    "o8": 10.0344,
+    "o9": 11.1226,
+    "o10": 12.1763,
+    "o11": 13.2233,
+    "shelfY": 0.896,
+    "shelfZ": 9.1239,
+    "boxY": 1.058,
+    "boxZ": 0.4038,
+    "switchY": 1.3683,
+    "switchZ": 0.1987,
+    "signY": 1.5974,
+    "signZ": 0.584,
+    "tray0": 0.5539,
+    "drop0": 0.0714,
+    "tray1": 2.0925,
+    "drop1": 0.0803,
+    "tray2": 3.6262,
+    "drop2": 0.0754,
+    "tray3": 5.178,
+    "drop3": 0.1123,
+    "tray4": 6.6891,
+    "drop4": 0.1001,
+    "tray5": 8.028,
+    "drop5": 0.1562,
+    "tray6": 9.3507,
+    "drop6": 0.1331,
+    "tray7": 10.5495,
+    "drop7": 0.0616,
+    "tray8": 12.8332,
+    "drop8": 0.0786,
+    "seam2": 4.7138,
+    "seam3": 5.6439,
+    "seam4": 7.438,
+    "seam5": 8.4017
+  },
+  "measurements": {
+    "W": {
+      "value": 6.42846,
+      "sigma": 0.65058,
+      "method": "Ajuste conjunto dos planos ortogonais, do piso e dos cantos. Y no canto da porta.",
+      "photos": [
+        "p01",
+        "p02",
+        "p03",
+        "p05",
+        "p06",
+        "p07",
+        "p09",
+        "p10",
+        "p12",
+        "p13",
+        "p15",
+        "p16",
+        "p18",
+        "p21",
+        "p22",
+        "p23",
+        "p24",
+        "p25",
+        "p26",
+        "p27",
+        "p28",
+        "p30",
+        "p31",
+        "p40"
+      ]
+    },
+    "L": {
+      "value": 13.99027,
+      "sigma": 1.4026,
+      "method": "Ajuste conjunto dos planos ortogonais, do piso e dos cantos. Y no canto da porta.",
+      "photos": [
+        "p01",
+        "p02",
+        "p03",
+        "p05",
+        "p06",
+        "p07",
+        "p09",
+        "p10",
+        "p12",
+        "p13",
+        "p15",
+        "p16",
+        "p18",
+        "p21",
+        "p22",
+        "p23",
+        "p24",
+        "p25",
+        "p26",
+        "p27",
+        "p28",
+        "p30",
+        "p31",
+        "p40"
+      ]
+    },
+    "Y": {
+      "value": 2.94443,
+      "sigma": 0.31096,
+      "method": "Ajuste conjunto dos planos ortogonais, do piso e dos cantos. Y no canto da porta.",
+      "photos": [
+        "p01",
+        "p02",
+        "p03",
+        "p05",
+        "p06",
+        "p07",
+        "p09",
+        "p10",
+        "p12",
+        "p13",
+        "p15",
+        "p16",
+        "p18",
+        "p21",
+        "p22",
+        "p23",
+        "p24",
+        "p25",
+        "p26",
+        "p27",
+        "p28",
+        "p30",
+        "p31",
+        "p40"
+      ]
+    },
+    "tilt": {
+      "value": 0.00711,
+      "sigma": 0.06,
+      "method": "Variação total ajustada de altura em direção às janelas e ao fundo, sem o degrau. Compatível com zero.",
+      "photos": [
+        "p01",
+        "p02",
+        "p03",
+        "p05",
+        "p06",
+        "p07",
+        "p09",
+        "p10",
+        "p12",
+        "p13",
+        "p15",
+        "p16",
+        "p18",
+        "p21",
+        "p22",
+        "p23",
+        "p24",
+        "p25",
+        "p26",
+        "p27",
+        "p28",
+        "p30",
+        "p31",
+        "p40"
+      ]
+    },
+    "slope": {
+      "value": -0.02715,
+      "sigma": 0.06006,
+      "method": "Variação total ajustada de altura em direção às janelas e ao fundo, sem o degrau. Compatível com zero.",
+      "photos": [
+        "p01",
+        "p02",
+        "p03",
+        "p05",
+        "p06",
+        "p07",
+        "p09",
+        "p10",
+        "p12",
+        "p13",
+        "p15",
+        "p16",
+        "p18",
+        "p21",
+        "p22",
+        "p23",
+        "p24",
+        "p25",
+        "p26",
+        "p27",
+        "p28",
+        "p30",
+        "p31",
+        "p40"
+      ]
+    },
+    "beamZ": {
+      "value": 10.59293,
+      "sigma": 1.06194,
+      "method": "Ajuste dos extremos da face vertical do rebaixo e da borda inferior.",
+      "photos": [
+        "p11",
+        "p12",
+        "p14",
+        "p20",
+        "p21",
+        "p23",
+        "p24",
+        "p29",
+        "p36",
+        "p39",
+        "p40"
+      ]
+    },
+    "rearStep": {
+      "value": 0.19336,
+      "sigma": 0.07745,
+      "method": "Ajuste dos extremos da face vertical do rebaixo e da borda inferior.",
+      "photos": [
+        "p11",
+        "p12",
+        "p14",
+        "p20",
+        "p21",
+        "p23",
+        "p24",
+        "p29",
+        "p36",
+        "p39",
+        "p40"
+      ]
+    },
+    "height.entranceDoor": {
+      "value": 2.94443,
+      "sigma": 0.30153,
+      "method": "Plano de teto local nos cantos e no degrau.",
+      "photos": [
+        "p01",
+        "p02",
+        "p03",
+        "p05",
+        "p06",
+        "p07",
+        "p09",
+        "p10",
+        "p12",
+        "p13",
+        "p15",
+        "p16",
+        "p18",
+        "p21",
+        "p22",
+        "p23",
+        "p24",
+        "p25",
+        "p26",
+        "p27",
+        "p28",
+        "p30",
+        "p31",
+        "p40"
+      ]
+    },
+    "height.entranceWindows": {
+      "value": 2.95154,
+      "sigma": 0.30223,
+      "method": "Plano de teto local nos cantos e no degrau.",
+      "photos": [
+        "p01",
+        "p02",
+        "p03",
+        "p05",
+        "p06",
+        "p07",
+        "p09",
+        "p10",
+        "p12",
+        "p13",
+        "p15",
+        "p16",
+        "p18",
+        "p21",
+        "p22",
+        "p23",
+        "p24",
+        "p25",
+        "p26",
+        "p27",
+        "p28",
+        "p30",
+        "p31",
+        "p40"
+      ]
+    },
+    "height.brickWindows": {
+      "value": 2.73104,
+      "sigma": 0.28073,
+      "method": "Plano de teto local nos cantos e no degrau.",
+      "photos": [
+        "p01",
+        "p02",
+        "p03",
+        "p05",
+        "p06",
+        "p07",
+        "p09",
+        "p10",
+        "p12",
+        "p13",
+        "p15",
+        "p16",
+        "p18",
+        "p21",
+        "p22",
+        "p23",
+        "p24",
+        "p25",
+        "p26",
+        "p27",
+        "p28",
+        "p30",
+        "p31",
+        "p40"
+      ]
+    },
+    "height.brickWhite": {
+      "value": 2.72392,
+      "sigma": 0.28004,
+      "method": "Plano de teto local nos cantos e no degrau.",
+      "photos": [
+        "p01",
+        "p02",
+        "p03",
+        "p05",
+        "p06",
+        "p07",
+        "p09",
+        "p10",
+        "p12",
+        "p13",
+        "p15",
+        "p16",
+        "p18",
+        "p21",
+        "p22",
+        "p23",
+        "p24",
+        "p25",
+        "p26",
+        "p27",
+        "p28",
+        "p30",
+        "p31",
+        "p40"
+      ]
+    },
+    "height.stepLowWhite": {
+      "value": 2.73051,
+      "sigma": 0.28068,
+      "method": "Plano de teto local nos cantos e no degrau.",
+      "photos": [
+        "p01",
+        "p02",
+        "p03",
+        "p05",
+        "p06",
+        "p07",
+        "p09",
+        "p10",
+        "p12",
+        "p13",
+        "p15",
+        "p16",
+        "p18",
+        "p21",
+        "p22",
+        "p23",
+        "p24",
+        "p25",
+        "p26",
+        "p27",
+        "p28",
+        "p30",
+        "p31",
+        "p40"
+      ]
+    },
+    "height.stepLowWindows": {
+      "value": 2.73763,
+      "sigma": 0.28137,
+      "method": "Plano de teto local nos cantos e no degrau.",
+      "photos": [
+        "p01",
+        "p02",
+        "p03",
+        "p05",
+        "p06",
+        "p07",
+        "p09",
+        "p10",
+        "p12",
+        "p13",
+        "p15",
+        "p16",
+        "p18",
+        "p21",
+        "p22",
+        "p23",
+        "p24",
+        "p25",
+        "p26",
+        "p27",
+        "p28",
+        "p30",
+        "p31",
+        "p40"
+      ]
+    },
+    "height.beamHigh": {
+      "value": 2.92387,
+      "sigma": 0.29953,
+      "method": "Aresta superior do rebaixo.",
+      "photos": [
+        "p12",
+        "p23",
+        "p24",
+        "p29",
+        "p36",
+        "p40"
+      ]
+    },
+    "height.beamWHigh": {
+      "value": 2.93099,
+      "sigma": 0.30022,
+      "method": "Aresta superior do rebaixo.",
+      "photos": [
+        "p12",
+        "p23",
+        "p24",
+        "p29",
+        "p36",
+        "p40"
+      ]
+    },
+    "I": {
+      "value": 4.58965,
+      "sigma": 0.46225,
+      "method": "Distância à fachada do eixo do pilar das janelas.",
+      "photos": [
+        "p03",
+        "p04",
+        "p05",
+        "p08",
+        "p26"
+      ]
+    },
+    "windowPier.I.width": {
+      "value": 0.17,
+      "sigma": 0.04346,
+      "method": "Interseção das bordas com o plano das janelas, parcialmente cobertas por persianas.",
+      "photos": [
+        "p04",
+        "p26"
+      ]
+    },
+    "J": {
+      "value": 9.36038,
+      "sigma": 0.93765,
+      "method": "Distância à fachada do eixo do pilar das janelas.",
+      "photos": [
+        "p03",
+        "p05",
+        "p08",
+        "p09",
+        "p10",
+        "p11",
+        "p12",
+        "p14",
+        "p18",
+        "p39"
+      ]
+    },
+    "windowPier.J.width": {
+      "value": 0.21,
+      "sigma": 0.04518,
+      "method": "Interseção das bordas com o plano das janelas, parcialmente cobertas por persianas.",
+      "photos": [
+        "p11",
+        "p18"
+      ]
+    },
+    "windowBeamHeight": {
+      "value": 0.26,
+      "sigma": 0.05197,
+      "method": "Faixa entre topo da persiana e teto no segundo pilar.",
+      "photos": [
+        "p11",
+        "p26"
+      ]
+    },
+    "post": {
+      "value": 1.83592,
+      "sigma": 0.1869,
+      "method": "Eixo desde a parede branca, largura, avanço e cota do aviso no pilar do tijolo.",
+      "photos": [
+        "p06",
+        "p07",
+        "p12",
+        "p13",
+        "p15",
+        "p16",
+        "p19",
+        "p24",
+        "p28",
+        "p40"
+      ]
+    },
+    "postWidth": {
+      "value": 0.39607,
+      "sigma": 0.05286,
+      "method": "Eixo desde a parede branca, largura, avanço e cota do aviso no pilar do tijolo.",
+      "photos": [
+        "p06",
+        "p07",
+        "p12",
+        "p13",
+        "p15",
+        "p16",
+        "p19",
+        "p24",
+        "p28",
+        "p40"
+      ]
+    },
+    "postDepth": {
+      "value": 0.03064,
+      "sigma": 0.03513,
+      "method": "Eixo desde a parede branca, largura, avanço e cota do aviso no pilar do tijolo.",
+      "photos": [
+        "p06",
+        "p07",
+        "p12",
+        "p13",
+        "p15",
+        "p16",
+        "p19",
+        "p24",
+        "p28",
+        "p40"
+      ]
+    },
+    "notice": {
+      "value": 1.86754,
+      "sigma": 0.19001,
+      "method": "Eixo desde a parede branca, largura, avanço e cota do aviso no pilar do tijolo.",
+      "photos": [
+        "p06",
+        "p07",
+        "p12",
+        "p13",
+        "p15",
+        "p16",
+        "p19",
+        "p24",
+        "p28",
+        "p40"
+      ]
+    },
+    "brickBeamHeight": {
+      "value": 0.119,
+      "sigma": 0.02327,
+      "method": "Separação vertical do forro até a primeira fiada no plano do fundo.",
+      "photos": [
+        "p16"
+      ]
+    },
+    "brickWidth": {
+      "value": 0.23837,
+      "sigma": 0.02548,
+      "method": "Média sobre cinco módulos horizontais com junta.",
+      "photos": [
+        "p16"
+      ]
+    },
+    "brickHeight": {
+      "value": 0.1168,
+      "sigma": 0.01313,
+      "method": "Média sobre dezesseis fiadas com junta.",
+      "photos": [
+        "p16"
+      ]
+    },
+    "brickJoint": {
+      "value": 0.012,
+      "sigma": 0.00418,
+      "method": "Espessura visual de cerca de três pixels para 29 pixels de fiada.",
+      "photos": [
+        "p16"
+      ]
+    },
+    "door": {
+      "value": 0.92937,
+      "sigma": 0.09624,
+      "method": "Vão livre, altura de verga e distância da ombreira à parede branca.",
+      "photos": [
+        "p01",
+        "p02",
+        "p22",
+        "p25",
+        "p30",
+        "p31",
+        "p35",
+        "p38"
+      ]
+    },
+    "head": {
+      "value": 2.05031,
+      "sigma": 0.20655,
+      "method": "Vão livre, altura de verga e distância da ombreira à parede branca.",
+      "photos": [
+        "p01",
+        "p02",
+        "p22",
+        "p25",
+        "p30",
+        "p31",
+        "p35",
+        "p38"
+      ]
+    },
+    "jamb": {
+      "value": 0.03706,
+      "sigma": 0.02527,
+      "method": "Vão livre, altura de verga e distância da ombreira à parede branca.",
+      "photos": [
+        "p01",
+        "p02",
+        "p22",
+        "p25",
+        "p30",
+        "p31",
+        "p35",
+        "p38"
+      ]
+    },
+    "U": {
+      "value": 3.7083,
+      "sigma": 0.37355,
+      "method": "Montante intermediário da fachada, distância à parede branca.",
+      "photos": [
+        "p01",
+        "p25",
+        "p26",
+        "p30",
+        "p38"
+      ]
+    },
+    "V": {
+      "value": 4.96352,
+      "sigma": 0.50445,
+      "method": "Fenda entre persianas na metade próxima às janelas. Perfil estrutural não confirmado.",
+      "photos": [
+        "p25",
+        "p26",
+        "p30",
+        "p38"
+      ]
+    },
+    "doorOuterPost": {
+      "value": 1.02943,
+      "sigma": 0.10723,
+      "method": "Eixo estimado do perfil do lado da folha recolhida.",
+      "photos": [
+        "p01",
+        "p02"
+      ]
+    },
+    "frameWidth": {
+      "value": 0.127,
+      "sigma": 0.0189,
+      "method": "Perfis da porta e montante central no plano de entrada.",
+      "photos": [
+        "p01",
+        "p02"
+      ]
+    },
+    "transomFrameHeight": {
+      "value": 0.147,
+      "sigma": 0.029,
+      "method": "Face aparente do conjunto verga e trilho.",
+      "photos": [
+        "p01",
+        "p02"
+      ]
+    },
+    "glassSeamsFromWhite": {
+      "value": [
+        1.926,
+        2.798
+      ],
+      "sigma": [
+        0.19779,
+        0.2834
+      ],
+      "method": "Interseção das emendas visíveis com a fachada.",
+      "photos": [
+        "p01"
+      ]
+    },
+    "doorGlassEdge": {
+      "value": 0.82,
+      "sigma": 0.08916,
+      "method": "Posição em planta da borda do vidro na abertura observada.",
+      "photos": [
+        "p01",
+        "p02"
+      ]
+    },
+    "boardStart": {
+      "value": 4.83246,
+      "sigma": 0.4849,
+      "method": "Cantos e junta das duas chapas no plano da lousa. Distância inicial medida desde a fachada.",
+      "photos": [
+        "p02",
+        "p05",
+        "p06",
+        "p07",
+        "p09",
+        "p10",
+        "p12",
+        "p20",
+        "p21",
+        "p22",
+        "p23",
+        "p27",
+        "p28",
+        "p30",
+        "p31",
+        "p32",
+        "p34",
+        "p35"
+      ]
+    },
+    "boardWidth": {
+      "value": 4.29656,
+      "sigma": 0.43151,
+      "method": "Cantos e junta das duas chapas no plano da lousa. Distância inicial medida desde a fachada.",
+      "photos": [
+        "p02",
+        "p05",
+        "p06",
+        "p07",
+        "p09",
+        "p10",
+        "p12",
+        "p20",
+        "p21",
+        "p22",
+        "p23",
+        "p27",
+        "p28",
+        "p30",
+        "p31",
+        "p32",
+        "p34",
+        "p35"
+      ]
+    },
+    "boardY": {
+      "value": 0.93078,
+      "sigma": 0.10131,
+      "method": "Cantos e junta das duas chapas no plano da lousa. Distância inicial medida desde a fachada.",
+      "photos": [
+        "p02",
+        "p05",
+        "p06",
+        "p07",
+        "p09",
+        "p10",
+        "p12",
+        "p20",
+        "p21",
+        "p22",
+        "p23",
+        "p27",
+        "p28",
+        "p30",
+        "p31",
+        "p32",
+        "p34",
+        "p35"
+      ]
+    },
+    "boardHeight": {
+      "value": 1.03194,
+      "sigma": 0.11068,
+      "method": "Cantos e junta das duas chapas no plano da lousa. Distância inicial medida desde a fachada.",
+      "photos": [
+        "p02",
+        "p05",
+        "p06",
+        "p07",
+        "p09",
+        "p10",
+        "p12",
+        "p20",
+        "p21",
+        "p22",
+        "p23",
+        "p27",
+        "p28",
+        "p30",
+        "p31",
+        "p32",
+        "p34",
+        "p35"
+      ]
+    },
+    "boardOffset": {
+      "value": 0.035,
+      "sigma": 0.0203,
+      "method": "Hipótese para afastamento do vidro com fixadores, pouco visível de perfil.",
+      "photos": [
+        "p07",
+        "p32",
+        "p34"
+      ]
+    },
+    "acX": {
+      "value": 3.43687,
+      "sigma": 0.34806,
+      "method": "Centros longitudinais dos splits, dimensões compartilhadas e distância do centro ao teto. Ajuste pela face frontal.",
+      "photos": [
+        "p02",
+        "p05",
+        "p07",
+        "p12",
+        "p22",
+        "p23",
+        "p27",
+        "p29",
+        "p30",
+        "p31"
+      ]
+    },
+    "acZ": {
+      "value": 9.90708,
+      "sigma": 0.99223,
+      "method": "Centros longitudinais dos splits, dimensões compartilhadas e distância do centro ao teto. Ajuste pela face frontal.",
+      "photos": [
+        "p02",
+        "p05",
+        "p07",
+        "p12",
+        "p22",
+        "p23",
+        "p27",
+        "p29",
+        "p30",
+        "p31"
+      ]
+    },
+    "acWidth": {
+      "value": 1.05181,
+      "sigma": 0.11869,
+      "method": "Centros longitudinais dos splits, dimensões compartilhadas e distância do centro ao teto. Ajuste pela face frontal.",
+      "photos": [
+        "p02",
+        "p05",
+        "p07",
+        "p12",
+        "p22",
+        "p23",
+        "p27",
+        "p29",
+        "p30",
+        "p31"
+      ]
+    },
+    "acDrop": {
+      "value": 0.36799,
+      "sigma": 0.06618,
+      "method": "Centros longitudinais dos splits, dimensões compartilhadas e distância do centro ao teto. Ajuste pela face frontal.",
+      "photos": [
+        "p02",
+        "p05",
+        "p07",
+        "p12",
+        "p22",
+        "p23",
+        "p27",
+        "p29",
+        "p30",
+        "p31"
+      ]
+    },
+    "acH": {
+      "value": 0.29717,
+      "sigma": 0.06251,
+      "method": "Centros longitudinais dos splits, dimensões compartilhadas e distância do centro ao teto. Ajuste pela face frontal.",
+      "photos": [
+        "p02",
+        "p05",
+        "p07",
+        "p12",
+        "p22",
+        "p23",
+        "p27",
+        "p29",
+        "p30",
+        "p31"
+      ]
+    },
+    "acDepth": {
+      "value": 0.19939,
+      "sigma": 0.0585,
+      "method": "Centros longitudinais dos splits, dimensões compartilhadas e distância do centro ao teto. Ajuste pela face frontal.",
+      "photos": [
+        "p02",
+        "p05",
+        "p07",
+        "p12",
+        "p22",
+        "p23",
+        "p27",
+        "p29",
+        "p30",
+        "p31"
+      ]
+    },
+    "ac.X.center": {
+      "value": [
+        -0.0997,
+        2.56977,
+        -3.43687
+      ],
+      "sigma": [
+        0.06576,
+        0.26507,
+        0.34978
+      ],
+      "method": "Centro volumétrico aproximado entre a face e a parede.",
+      "photos": [
+        "p02",
+        "p05",
+        "p22",
+        "p23",
+        "p27",
+        "p30",
+        "p31"
+      ]
+    },
+    "ac.Z.center": {
+      "value": [
+        -0.0997,
+        2.55722,
+        -9.90708
+      ],
+      "sigma": [
+        0.06576,
+        0.26385,
+        0.99284
+      ],
+      "method": "Centro volumétrico aproximado entre a face e a parede.",
+      "photos": [
+        "p07",
+        "p12",
+        "p21",
+        "p22",
+        "p23",
+        "p29"
+      ]
+    },
+    "shelfY": {
+      "value": 0.89604,
+      "sigma": 0.09813,
+      "method": "Altura do tampo e centro em profundidade na parede branca.",
+      "photos": [
+        "p07",
+        "p12",
+        "p13",
+        "p22",
+        "p23",
+        "p28",
+        "p32"
+      ]
+    },
+    "shelfZ": {
+      "value": 9.12385,
+      "sigma": 0.91326,
+      "method": "Altura do tampo e centro em profundidade na parede branca.",
+      "photos": [
+        "p07",
+        "p12",
+        "p13",
+        "p22",
+        "p23",
+        "p28",
+        "p32"
+      ]
+    },
+    "shelfDepth": {
+      "value": 0.39,
+      "sigma": 0.05955,
+      "method": "Borda livre projetada no plano ajustado da prateleira.",
+      "photos": [
+        "p13",
+        "p32"
+      ]
+    },
+    "shelfWidth": {
+      "value": 0.59,
+      "sigma": 0.08415,
+      "method": "Comprimento da aresta frontal da prateleira.",
+      "photos": [
+        "p13",
+        "p32"
+      ]
+    },
+    "boxY": {
+      "value": 1.058,
+      "sigma": 0.11702,
+      "method": "Centro da caixa de equipamentos, altura e afastamento do fundo.",
+      "photos": [
+        "p12",
+        "p13",
+        "p15",
+        "p16",
+        "p19",
+        "p24",
+        "p29",
+        "p32"
+      ]
+    },
+    "boxZ": {
+      "value": 0.40384,
+      "sigma": 0.06427,
+      "method": "Centro da caixa de equipamentos, altura e afastamento do fundo.",
+      "photos": [
+        "p12",
+        "p13",
+        "p15",
+        "p16",
+        "p19",
+        "p24",
+        "p29",
+        "p32"
+      ]
+    },
+    "cabinetFrontSize": {
+      "value": [
+        0.37,
+        0.23
+      ],
+      "sigma": [
+        0.0622,
+        0.05504
+      ],
+      "method": "Vão aparente da face da caixa no plano paralelo ao fundo.",
+      "photos": [
+        "p16"
+      ]
+    },
+    "switchY": {
+      "value": 1.36833,
+      "sigma": 0.14256,
+      "method": "Centro das teclas e placa na parede da porta.",
+      "photos": [
+        "p01",
+        "p02",
+        "p25",
+        "p27"
+      ]
+    },
+    "switchZ": {
+      "value": 0.19869,
+      "sigma": 0.04466,
+      "method": "Centro das teclas e placa na parede da porta.",
+      "photos": [
+        "p01",
+        "p02",
+        "p25",
+        "p27"
+      ]
+    },
+    "signY": {
+      "value": 1.59738,
+      "sigma": 0.16467,
+      "method": "Centro das teclas e placa na parede da porta.",
+      "photos": [
+        "p01",
+        "p02",
+        "p25",
+        "p27"
+      ]
+    },
+    "signZ": {
+      "value": 0.58395,
+      "sigma": 0.07078,
+      "method": "Centro das teclas e placa na parede da porta.",
+      "photos": [
+        "p01",
+        "p02",
+        "p25",
+        "p27"
+      ]
+    },
+    "outletY": {
+      "value": 0.42022,
+      "sigma": 0.0489,
+      "method": "Cota média compartilhada dos espelhos baixos.",
+      "photos": [
+        "p01",
+        "p02",
+        "p06",
+        "p07",
+        "p13",
+        "p16",
+        "p22",
+        "p23",
+        "p27",
+        "p29",
+        "p30",
+        "p31",
+        "p32",
+        "p34",
+        "p35"
+      ]
+    },
+    "o0": {
+      "value": 0.92518,
+      "sigma": 0.12231,
+      "method": "Distância do eixo da tomada à fachada. Índice começa em zero. Não inclui a possível tomada encoberta pela lixeira.",
+      "photos": [
+        "p02",
+        "p27"
+      ]
+    },
+    "o1": {
+      "value": 2.88436,
+      "sigma": 0.29932,
+      "method": "Distância do eixo da tomada à fachada. Índice começa em zero. Não inclui a possível tomada encoberta pela lixeira.",
+      "photos": [
+        "p02",
+        "p05",
+        "p06",
+        "p27",
+        "p30",
+        "p31",
+        "p35"
+      ]
+    },
+    "o2": {
+      "value": 3.80153,
+      "sigma": 0.38848,
+      "method": "Distância do eixo da tomada à fachada. Índice começa em zero. Não inclui a possível tomada encoberta pela lixeira.",
+      "photos": [
+        "p02",
+        "p06",
+        "p07",
+        "p30",
+        "p31",
+        "p34",
+        "p35"
+      ]
+    },
+    "o3": {
+      "value": 5.058,
+      "sigma": 0.51209,
+      "method": "Distância do eixo da tomada à fachada. Índice começa em zero. Não inclui a possível tomada encoberta pela lixeira.",
+      "photos": [
+        "p06",
+        "p07",
+        "p22",
+        "p30",
+        "p31",
+        "p34",
+        "p35"
+      ]
+    },
+    "o4": {
+      "value": 6.02004,
+      "sigma": 0.6073,
+      "method": "Distância do eixo da tomada à fachada. Índice começa em zero. Não inclui a possível tomada encoberta pela lixeira.",
+      "photos": [
+        "p07",
+        "p22",
+        "p23",
+        "p30",
+        "p31",
+        "p34"
+      ]
+    },
+    "o5": {
+      "value": 6.93407,
+      "sigma": 0.69801,
+      "method": "Distância do eixo da tomada à fachada. Índice começa em zero. Não inclui a possível tomada encoberta pela lixeira.",
+      "photos": [
+        "p07",
+        "p22",
+        "p30",
+        "p34"
+      ]
+    },
+    "o6": {
+      "value": 7.96527,
+      "sigma": 0.80053,
+      "method": "Distância do eixo da tomada à fachada. Índice começa em zero. Não inclui a possível tomada encoberta pela lixeira.",
+      "photos": [
+        "p07",
+        "p12",
+        "p22",
+        "p23",
+        "p33"
+      ]
+    },
+    "o7": {
+      "value": 9.08207,
+      "sigma": 0.91172,
+      "method": "Distância do eixo da tomada à fachada. Índice começa em zero. Não inclui a possível tomada encoberta pela lixeira.",
+      "photos": [
+        "p12",
+        "p13",
+        "p22",
+        "p23",
+        "p32"
+      ]
+    },
+    "o8": {
+      "value": 10.03443,
+      "sigma": 1.00663,
+      "method": "Distância do eixo da tomada à fachada. Índice começa em zero. Não inclui a possível tomada encoberta pela lixeira.",
+      "photos": [
+        "p22",
+        "p29",
+        "p32"
+      ]
+    },
+    "o9": {
+      "value": 11.12264,
+      "sigma": 1.11514,
+      "method": "Distância do eixo da tomada à fachada. Índice começa em zero. Não inclui a possível tomada encoberta pela lixeira.",
+      "photos": [
+        "p13",
+        "p29",
+        "p32"
+      ]
+    },
+    "o10": {
+      "value": 12.17634,
+      "sigma": 1.22026,
+      "method": "Distância do eixo da tomada à fachada. Índice começa em zero. Não inclui a possível tomada encoberta pela lixeira.",
+      "photos": [
+        "p13",
+        "p16",
+        "p29",
+        "p32"
+      ]
+    },
+    "o11": {
+      "value": 13.22334,
+      "sigma": 1.32475,
+      "method": "Distância do eixo da tomada à fachada. Índice começa em zero. Não inclui a possível tomada encoberta pela lixeira.",
+      "photos": [
+        "p16",
+        "p29",
+        "p32"
+      ]
+    },
+    "outletNearBin": {
+      "value": 1.89371,
+      "sigma": 0.26127,
+      "method": "Distância à fachada de T2, parcialmente visível na borda da lixeira. Interseção com a parede branca. Identificação incerta.",
+      "photos": [
+        "p35"
+      ]
+    },
+    "outletPlateSize": {
+      "value": [
+        0.10921,
+        0.107
+      ],
+      "sigma": [
+        0.01623,
+        0.01608
+      ],
+      "method": "Diferença entre cantos opostos do espelho junto à emenda da lousa.",
+      "photos": [
+        "p34"
+      ]
+    },
+    "shelfOutletCenter": {
+      "value": [
+        0.0,
+        0.93,
+        -9.56
+      ],
+      "sigma": [
+        0.045,
+        0.10332,
+        0.95706
+      ],
+      "method": "Interseção do ponto de energia acima da prateleira com a parede.",
+      "photos": [
+        "p29",
+        "p32"
+      ]
+    },
+    "speakerA": {
+      "value": 0.79201,
+      "sigma": 0.11989,
+      "method": "Distâncias do centro à parede de extremidade e à parede lateral mais próximas.",
+      "photos": [
+        "p01",
+        "p21",
+        "p22",
+        "p25",
+        "p27",
+        "p30",
+        "p31",
+        "p35",
+        "p38"
+      ]
+    },
+    "ssA": {
+      "value": 0.18007,
+      "sigma": 0.09178,
+      "method": "Distâncias do centro à parede de extremidade e à parede lateral mais próximas.",
+      "photos": [
+        "p01",
+        "p21",
+        "p22",
+        "p25",
+        "p27",
+        "p30",
+        "p31",
+        "p35",
+        "p38"
+      ]
+    },
+    "speaker.A.center": {
+      "value": [
+        -0.18007,
+        2.77671,
+        -0.79201
+      ],
+      "sigma": [
+        0.082,
+        0.28897,
+        0.11257
+      ],
+      "method": "Centro aparente da caixa, ajustado pelas vistas cruzadas.",
+      "photos": [
+        "p01",
+        "p21",
+        "p22",
+        "p25",
+        "p27",
+        "p30",
+        "p31",
+        "p35",
+        "p38"
+      ]
+    },
+    "speakerB": {
+      "value": 0.75604,
+      "sigma": 0.11754,
+      "method": "Distâncias do centro à parede de extremidade e à parede lateral mais próximas.",
+      "photos": [
+        "p03",
+        "p04",
+        "p21",
+        "p22",
+        "p25",
+        "p26",
+        "p37",
+        "p38"
+      ]
+    },
+    "ssB": {
+      "value": 0.16505,
+      "sigma": 0.0915,
+      "method": "Distâncias do centro à parede de extremidade e à parede lateral mais próximas.",
+      "photos": [
+        "p03",
+        "p04",
+        "p21",
+        "p22",
+        "p25",
+        "p26",
+        "p37",
+        "p38"
+      ]
+    },
+    "speaker.B.center": {
+      "value": [
+        -6.26341,
+        2.78351,
+        -0.75604
+      ],
+      "sigma": [
+        0.63143,
+        0.28962,
+        0.11007
+      ],
+      "method": "Centro aparente da caixa, ajustado pelas vistas cruzadas.",
+      "photos": [
+        "p03",
+        "p04",
+        "p21",
+        "p22",
+        "p25",
+        "p26",
+        "p37",
+        "p38"
+      ]
+    },
+    "speakerC": {
+      "value": 1.34862,
+      "sigma": 0.16214,
+      "method": "Distâncias do centro à parede de extremidade e à parede lateral mais próximas.",
+      "photos": [
+        "p03",
+        "p05",
+        "p06",
+        "p08",
+        "p12",
+        "p14",
+        "p15",
+        "p17",
+        "p18",
+        "p24",
+        "p28",
+        "p36",
+        "p39",
+        "p40"
+      ]
+    },
+    "ssC": {
+      "value": 0.20133,
+      "sigma": 0.09222,
+      "method": "Distâncias do centro à parede de extremidade e à parede lateral mais próximas.",
+      "photos": [
+        "p03",
+        "p05",
+        "p06",
+        "p08",
+        "p12",
+        "p14",
+        "p15",
+        "p17",
+        "p18",
+        "p24",
+        "p28",
+        "p36",
+        "p39",
+        "p40"
+      ]
+    },
+    "speaker.C.center": {
+      "value": [
+        -6.22713,
+        2.56705,
+        -12.64165
+      ],
+      "sigma": [
+        0.62783,
+        0.26888,
+        1.26669
+      ],
+      "method": "Centro aparente da caixa, ajustado pelas vistas cruzadas.",
+      "photos": [
+        "p03",
+        "p05",
+        "p06",
+        "p08",
+        "p12",
+        "p14",
+        "p15",
+        "p17",
+        "p18",
+        "p24",
+        "p28",
+        "p36",
+        "p39",
+        "p40"
+      ]
+    },
+    "speakerD": {
+      "value": 1.39019,
+      "sigma": 0.16561,
+      "method": "Distâncias do centro à parede de extremidade e à parede lateral mais próximas.",
+      "photos": [
+        "p02",
+        "p05",
+        "p06",
+        "p07",
+        "p09",
+        "p10",
+        "p12",
+        "p13",
+        "p15",
+        "p16",
+        "p20",
+        "p23",
+        "p24",
+        "p28",
+        "p29",
+        "p40"
+      ]
+    },
+    "ssD": {
+      "value": 0.20219,
+      "sigma": 0.09224,
+      "method": "Distâncias do centro à parede de extremidade e à parede lateral mais próximas.",
+      "photos": [
+        "p02",
+        "p05",
+        "p06",
+        "p07",
+        "p09",
+        "p10",
+        "p12",
+        "p13",
+        "p15",
+        "p16",
+        "p20",
+        "p23",
+        "p24",
+        "p28",
+        "p29",
+        "p40"
+      ]
+    },
+    "speaker.D.center": {
+      "value": [
+        -0.20219,
+        2.56047,
+        -12.60008
+      ],
+      "sigma": [
+        0.08252,
+        0.26825,
+        1.26255
+      ],
+      "method": "Centro aparente da caixa, ajustado pelas vistas cruzadas.",
+      "photos": [
+        "p02",
+        "p05",
+        "p06",
+        "p07",
+        "p09",
+        "p10",
+        "p12",
+        "p13",
+        "p15",
+        "p16",
+        "p20",
+        "p23",
+        "p24",
+        "p28",
+        "p29",
+        "p40"
+      ]
+    },
+    "speakerDrop": {
+      "value": 0.16638,
+      "sigma": 0.0527,
+      "method": "Queda comum dos centros das caixas em relação ao teto local.",
+      "photos": [
+        "p01",
+        "p04",
+        "p12",
+        "p15",
+        "p16",
+        "p17",
+        "p20",
+        "p24",
+        "p25",
+        "p27"
+      ]
+    },
+    "speakerFrontSize": {
+      "value": [
+        0.32,
+        0.22
+      ],
+      "sigma": [
+        0.06363,
+        0.05924
+      ],
+      "method": "Ordem de grandeza da face visível pela profundidade dos centros. Orientação oblíqua.",
+      "photos": [
+        "p01",
+        "p16",
+        "p24"
+      ]
+    },
+    "Qx": {
+      "value": 4.5054,
+      "sigma": 0.45849,
+      "method": "Centro do projetor medido desde a parede branca e a entrada, e queda desde o teto alto.",
+      "photos": [
+        "p03",
+        "p04",
+        "p05",
+        "p08",
+        "p21",
+        "p22",
+        "p25",
+        "p26",
+        "p28",
+        "p30",
+        "p37",
+        "p38"
+      ]
+    },
+    "Qz": {
+      "value": 3.41999,
+      "sigma": 0.3524,
+      "method": "Centro do projetor medido desde a parede branca e a entrada, e queda desde o teto alto.",
+      "photos": [
+        "p03",
+        "p04",
+        "p05",
+        "p08",
+        "p21",
+        "p22",
+        "p25",
+        "p26",
+        "p28",
+        "p30",
+        "p37",
+        "p38"
+      ]
+    },
+    "Qdrop": {
+      "value": 0.61689,
+      "sigma": 0.10503,
+      "method": "Centro do projetor medido desde a parede branca e a entrada, e queda desde o teto alto.",
+      "photos": [
+        "p03",
+        "p04",
+        "p05",
+        "p08",
+        "p21",
+        "p22",
+        "p25",
+        "p26",
+        "p28",
+        "p30",
+        "p37",
+        "p38"
+      ]
+    },
+    "projector.Q.center": {
+      "value": [
+        -4.5054,
+        2.32589,
+        -3.41999
+      ],
+      "sigma": [
+        0.45759,
+        0.24596,
+        0.35123
+      ],
+      "method": "Centro da caixa suspensa ajustado com o eixo do suporte.",
+      "photos": [
+        "p03",
+        "p04",
+        "p05",
+        "p08",
+        "p21",
+        "p22",
+        "p25",
+        "p26",
+        "p28",
+        "p30",
+        "p37",
+        "p38"
+      ]
+    },
+    "projector.Q.size": {
+      "value": [
+        0.32,
+        0.16,
+        0.34
+      ],
+      "sigma": [
+        0.07245,
+        0.06694,
+        0.07336
+      ],
+      "method": "Estimativa das faces da gaiola pela diagonal aparente e altura. Largura e profundidade pouco separáveis.",
+      "photos": [
+        "p28",
+        "p37"
+      ]
+    },
+    "Rx": {
+      "value": 4.60857,
+      "sigma": 0.46863,
+      "method": "Centro do projetor medido desde a parede branca e a entrada, e queda desde o teto alto.",
+      "photos": [
+        "p03",
+        "p05",
+        "p06",
+        "p07",
+        "p08",
+        "p09",
+        "p10",
+        "p12",
+        "p14",
+        "p18",
+        "p21",
+        "p24",
+        "p28",
+        "p36",
+        "p39",
+        "p40"
+      ]
+    },
+    "Rz": {
+      "value": 10.47658,
+      "sigma": 1.0511,
+      "method": "Centro do projetor medido desde a parede branca e a entrada, e queda desde o teto alto.",
+      "photos": [
+        "p03",
+        "p05",
+        "p06",
+        "p07",
+        "p08",
+        "p09",
+        "p10",
+        "p12",
+        "p14",
+        "p18",
+        "p21",
+        "p24",
+        "p28",
+        "p36",
+        "p39",
+        "p40"
+      ]
+    },
+    "Rdrop": {
+      "value": 0.50017,
+      "sigma": 0.09862,
+      "method": "Centro do projetor medido desde a parede branca e a entrada, e queda desde o teto alto.",
+      "photos": [
+        "p03",
+        "p05",
+        "p06",
+        "p07",
+        "p08",
+        "p09",
+        "p10",
+        "p12",
+        "p14",
+        "p18",
+        "p21",
+        "p24",
+        "p28",
+        "p36",
+        "p39",
+        "p40"
+      ]
+    },
+    "projector.R.center": {
+      "value": [
+        -4.60857,
+        2.42902,
+        -10.47658
+      ],
+      "sigma": [
+        0.46775,
+        0.25574,
+        1.05071
+      ],
+      "method": "Centro da caixa suspensa ajustado com o eixo do suporte.",
+      "photos": [
+        "p03",
+        "p05",
+        "p06",
+        "p07",
+        "p08",
+        "p09",
+        "p10",
+        "p12",
+        "p14",
+        "p18",
+        "p21",
+        "p24",
+        "p28",
+        "p36",
+        "p39",
+        "p40"
+      ]
+    },
+    "projector.R.size": {
+      "value": [
+        0.32,
+        0.16,
+        0.34
+      ],
+      "sigma": [
+        0.07245,
+        0.06694,
+        0.07336
+      ],
+      "method": "Estimativa das faces da gaiola pela diagonal aparente e altura. Largura e profundidade pouco separáveis.",
+      "photos": [
+        "p24",
+        "p36"
+      ]
+    },
+    "tray0": {
+      "value": 0.55394,
+      "sigma": 0.07806,
+      "method": "Distância do eixo à entrada e queda no plano de referência. C8 e C9 usam o plano rebaixado.",
+      "photos": [
+        "p03",
+        "p04",
+        "p25",
+        "p26",
+        "p27",
+        "p30",
+        "p37",
+        "p38"
+      ]
+    },
+    "drop0": {
+      "value": 0.0714,
+      "sigma": 0.05546,
+      "method": "Distância do eixo à entrada e queda no plano de referência. C8 e C9 usam o plano rebaixado.",
+      "photos": [
+        "p03",
+        "p04",
+        "p25",
+        "p26",
+        "p27",
+        "p30",
+        "p37",
+        "p38"
+      ]
+    },
+    "C1.endpoints": {
+      "value": [
+        [
+          -0.0,
+          2.87195,
+          -0.55394
+        ],
+        [
+          -6.42846,
+          2.87907,
+          -0.55394
+        ]
+      ],
+      "sigma": [
+        [
+          0.065,
+          0.29446,
+          0.0854
+        ],
+        [
+          0.64612,
+          0.29515,
+          0.0854
+        ]
+      ],
+      "method": "Extremos do eixo transversal nas paredes branca e das janelas. Coordenadas XYZ.",
+      "photos": [
+        "p03",
+        "p04",
+        "p25",
+        "p26",
+        "p27",
+        "p30",
+        "p37",
+        "p38"
+      ]
+    },
+    "tray1": {
+      "value": 2.0925,
+      "sigma": 0.21636,
+      "method": "Distância do eixo à entrada e queda no plano de referência. C8 e C9 usam o plano rebaixado.",
+      "photos": [
+        "p03",
+        "p04",
+        "p05",
+        "p22",
+        "p23",
+        "p25",
+        "p26",
+        "p27",
+        "p30",
+        "p37",
+        "p38"
+      ]
+    },
+    "drop1": {
+      "value": 0.08029,
+      "sigma": 0.05558,
+      "method": "Distância do eixo à entrada e queda no plano de referência. C8 e C9 usam o plano rebaixado.",
+      "photos": [
+        "p03",
+        "p04",
+        "p05",
+        "p22",
+        "p23",
+        "p25",
+        "p26",
+        "p27",
+        "p30",
+        "p37",
+        "p38"
+      ]
+    },
+    "C2.endpoints": {
+      "value": [
+        [
+          -0.0,
+          2.86008,
+          -2.0925
+        ],
+        [
+          -6.42846,
+          2.86719,
+          -2.0925
+        ]
+      ],
+      "sigma": [
+        [
+          0.065,
+          0.2933,
+          0.21911
+        ],
+        [
+          0.64612,
+          0.29399,
+          0.21911
+        ]
+      ],
+      "method": "Extremos do eixo transversal nas paredes branca e das janelas. Coordenadas XYZ.",
+      "photos": [
+        "p03",
+        "p04",
+        "p05",
+        "p22",
+        "p23",
+        "p25",
+        "p26",
+        "p27",
+        "p30",
+        "p37",
+        "p38"
+      ]
+    },
+    "tray2": {
+      "value": 3.62617,
+      "sigma": 0.36676,
+      "method": "Distância do eixo à entrada e queda no plano de referência. C8 e C9 usam o plano rebaixado.",
+      "photos": [
+        "p03",
+        "p04",
+        "p05",
+        "p22",
+        "p23",
+        "p25",
+        "p26",
+        "p27",
+        "p28",
+        "p30",
+        "p31",
+        "p37",
+        "p38"
+      ]
+    },
+    "drop2": {
+      "value": 0.07536,
+      "sigma": 0.05551,
+      "method": "Distância do eixo à entrada e queda no plano de referência. C8 e C9 usam o plano rebaixado.",
+      "photos": [
+        "p03",
+        "p04",
+        "p05",
+        "p22",
+        "p23",
+        "p25",
+        "p26",
+        "p27",
+        "p28",
+        "p30",
+        "p31",
+        "p37",
+        "p38"
+      ]
+    },
+    "C3.endpoints": {
+      "value": [
+        [
+          -0.0,
+          2.86203,
+          -3.62617
+        ],
+        [
+          -6.42846,
+          2.86914,
+          -3.62617
+        ]
+      ],
+      "sigma": [
+        [
+          0.065,
+          0.29349,
+          0.3684
+        ],
+        [
+          0.64612,
+          0.29419,
+          0.3684
+        ]
+      ],
+      "method": "Extremos do eixo transversal nas paredes branca e das janelas. Coordenadas XYZ.",
+      "photos": [
+        "p03",
+        "p04",
+        "p05",
+        "p22",
+        "p23",
+        "p25",
+        "p26",
+        "p27",
+        "p28",
+        "p30",
+        "p31",
+        "p37",
+        "p38"
+      ]
+    },
+    "tray3": {
+      "value": 5.17797,
+      "sigma": 0.52071,
+      "method": "Distância do eixo à entrada e queda no plano de referência. C8 e C9 usam o plano rebaixado.",
+      "photos": [
+        "p05",
+        "p22",
+        "p23",
+        "p25",
+        "p26",
+        "p28",
+        "p30",
+        "p31",
+        "p38"
+      ]
+    },
+    "drop3": {
+      "value": 0.11228,
+      "sigma": 0.05613,
+      "method": "Distância do eixo à entrada e queda no plano de referência. C8 e C9 usam o plano rebaixado.",
+      "photos": [
+        "p05",
+        "p22",
+        "p23",
+        "p25",
+        "p26",
+        "p28",
+        "p30",
+        "p31",
+        "p38"
+      ]
+    },
+    "C4.endpoints": {
+      "value": [
+        [
+          -0.0,
+          2.8221,
+          -5.17797
+        ],
+        [
+          -6.42846,
+          2.82921,
+          -5.17797
+        ]
+      ],
+      "sigma": [
+        [
+          0.065,
+          0.2896,
+          0.52186
+        ],
+        [
+          0.64612,
+          0.29029,
+          0.52186
+        ]
+      ],
+      "method": "Extremos do eixo transversal nas paredes branca e das janelas. Coordenadas XYZ.",
+      "photos": [
+        "p05",
+        "p22",
+        "p23",
+        "p25",
+        "p26",
+        "p28",
+        "p30",
+        "p31",
+        "p38"
+      ]
+    },
+    "tray4": {
+      "value": 6.68912,
+      "sigma": 0.67117,
+      "method": "Distância do eixo à entrada e queda no plano de referência. C8 e C9 usam o plano rebaixado.",
+      "photos": [
+        "p05",
+        "p07",
+        "p11",
+        "p22",
+        "p23",
+        "p28",
+        "p30",
+        "p31",
+        "p40"
+      ]
+    },
+    "drop4": {
+      "value": 0.10011,
+      "sigma": 0.0559,
+      "method": "Distância do eixo à entrada e queda no plano de referência. C8 e C9 usam o plano rebaixado.",
+      "photos": [
+        "p05",
+        "p07",
+        "p11",
+        "p22",
+        "p23",
+        "p28",
+        "p30",
+        "p31",
+        "p40"
+      ]
+    },
+    "C5.endpoints": {
+      "value": [
+        [
+          -0.0,
+          2.83134,
+          -6.68912
+        ],
+        [
+          -6.42846,
+          2.83846,
+          -6.68912
+        ]
+      ],
+      "sigma": [
+        [
+          0.065,
+          0.2905,
+          0.67206
+        ],
+        [
+          0.64612,
+          0.29119,
+          0.67206
+        ]
+      ],
+      "method": "Extremos do eixo transversal nas paredes branca e das janelas. Coordenadas XYZ.",
+      "photos": [
+        "p05",
+        "p07",
+        "p11",
+        "p22",
+        "p23",
+        "p28",
+        "p30",
+        "p31",
+        "p40"
+      ]
+    },
+    "tray5": {
+      "value": 8.028,
+      "sigma": 0.80468,
+      "method": "Distância do eixo à entrada e queda no plano de referência. C8 e C9 usam o plano rebaixado.",
+      "photos": [
+        "p05",
+        "p07",
+        "p11",
+        "p12",
+        "p22",
+        "p23",
+        "p28",
+        "p40"
+      ]
+    },
+    "drop5": {
+      "value": 0.15617,
+      "sigma": 0.05717,
+      "method": "Distância do eixo à entrada e queda no plano de referência. C8 e C9 usam o plano rebaixado.",
+      "photos": [
+        "p05",
+        "p07",
+        "p11",
+        "p12",
+        "p22",
+        "p23",
+        "p28",
+        "p40"
+      ]
+    },
+    "C6.endpoints": {
+      "value": [
+        [
+          -0.0,
+          2.77268,
+          -8.028
+        ],
+        [
+          -6.42846,
+          2.77979,
+          -8.028
+        ]
+      ],
+      "sigma": [
+        [
+          0.065,
+          0.28478,
+          0.80543
+        ],
+        [
+          0.64612,
+          0.28548,
+          0.80543
+        ]
+      ],
+      "method": "Extremos do eixo transversal nas paredes branca e das janelas. Coordenadas XYZ.",
+      "photos": [
+        "p05",
+        "p07",
+        "p11",
+        "p12",
+        "p22",
+        "p23",
+        "p28",
+        "p40"
+      ]
+    },
+    "tray6": {
+      "value": 9.35066,
+      "sigma": 0.93668,
+      "method": "Distância do eixo à entrada e queda no plano de referência. C8 e C9 usam o plano rebaixado.",
+      "photos": [
+        "p05",
+        "p07",
+        "p11",
+        "p12",
+        "p18",
+        "p22",
+        "p23",
+        "p24",
+        "p28",
+        "p40"
+      ]
+    },
+    "drop6": {
+      "value": 0.13306,
+      "sigma": 0.05659,
+      "method": "Distância do eixo à entrada e queda no plano de referência. C8 e C9 usam o plano rebaixado.",
+      "photos": [
+        "p05",
+        "p07",
+        "p11",
+        "p12",
+        "p18",
+        "p22",
+        "p23",
+        "p24",
+        "p28",
+        "p40"
+      ]
+    },
+    "C7.endpoints": {
+      "value": [
+        [
+          -0.0,
+          2.79322,
+          -9.35066
+        ],
+        [
+          -6.42846,
+          2.80034,
+          -9.35066
+        ]
+      ],
+      "sigma": [
+        [
+          0.065,
+          0.28679,
+          0.93732
+        ],
+        [
+          0.64612,
+          0.28748,
+          0.93732
+        ]
+      ],
+      "method": "Extremos do eixo transversal nas paredes branca e das janelas. Coordenadas XYZ.",
+      "photos": [
+        "p05",
+        "p07",
+        "p11",
+        "p12",
+        "p18",
+        "p22",
+        "p23",
+        "p24",
+        "p28",
+        "p40"
+      ]
+    },
+    "tray7": {
+      "value": 10.54951,
+      "sigma": 1.05638,
+      "method": "Distância do eixo à entrada e queda no plano de referência. C8 e C9 usam o plano rebaixado.",
+      "photos": [
+        "p05",
+        "p07",
+        "p12",
+        "p13",
+        "p18",
+        "p21",
+        "p22",
+        "p23",
+        "p24",
+        "p28",
+        "p29",
+        "p36",
+        "p40"
+      ]
+    },
+    "drop7": {
+      "value": 0.06164,
+      "sigma": 0.05534,
+      "method": "Distância do eixo à entrada e queda no plano de referência. C8 e C9 usam o plano rebaixado.",
+      "photos": [
+        "p05",
+        "p07",
+        "p12",
+        "p13",
+        "p18",
+        "p21",
+        "p22",
+        "p23",
+        "p24",
+        "p28",
+        "p29",
+        "p36",
+        "p40"
+      ]
+    },
+    "C8.endpoints": {
+      "value": [
+        [
+          -0.0,
+          2.66896,
+          -10.54951
+        ],
+        [
+          -6.42846,
+          2.67608,
+          -10.54951
+        ]
+      ],
+      "sigma": [
+        [
+          0.065,
+          0.2747,
+          1.05695
+        ],
+        [
+          0.64612,
+          0.27539,
+          1.05695
+        ]
+      ],
+      "method": "Extremos do eixo transversal nas paredes branca e das janelas. Coordenadas XYZ.",
+      "photos": [
+        "p05",
+        "p07",
+        "p12",
+        "p13",
+        "p18",
+        "p21",
+        "p22",
+        "p23",
+        "p24",
+        "p28",
+        "p29",
+        "p36",
+        "p40"
+      ]
+    },
+    "tray8": {
+      "value": 12.83322,
+      "sigma": 1.2845,
+      "method": "Distância do eixo à entrada e queda no plano de referência. C8 e C9 usam o plano rebaixado.",
+      "photos": [
+        "p05",
+        "p07",
+        "p12",
+        "p13",
+        "p16",
+        "p18",
+        "p20",
+        "p24",
+        "p28",
+        "p40"
+      ]
+    },
+    "drop8": {
+      "value": 0.0786,
+      "sigma": 0.05556,
+      "method": "Distância do eixo à entrada e queda no plano de referência. C8 e C9 usam o plano rebaixado.",
+      "photos": [
+        "p05",
+        "p07",
+        "p12",
+        "p13",
+        "p16",
+        "p18",
+        "p20",
+        "p24",
+        "p28",
+        "p40"
+      ]
+    },
+    "C9.endpoints": {
+      "value": [
+        [
+          -0.0,
+          2.64756,
+          -12.83322
+        ],
+        [
+          -6.42846,
+          2.65468,
+          -12.83322
+        ]
+      ],
+      "sigma": [
+        [
+          0.065,
+          0.27262,
+          1.28497
+        ],
+        [
+          0.64612,
+          0.27331,
+          1.28497
+        ]
+      ],
+      "method": "Extremos do eixo transversal nas paredes branca e das janelas. Coordenadas XYZ.",
+      "photos": [
+        "p05",
+        "p07",
+        "p12",
+        "p13",
+        "p16",
+        "p18",
+        "p20",
+        "p24",
+        "p28",
+        "p40"
+      ]
+    },
+    "seam2": {
+      "value": 4.7138,
+      "sigma": 0.49173,
+      "method": "Interseção de juntas visíveis com o forro alto, identificação aproximada entre perfis.",
+      "photos": [
+        "p38"
+      ]
+    },
+    "seam3": {
+      "value": 5.64387,
+      "sigma": 0.58149,
+      "method": "Interseção de juntas visíveis com o forro alto, identificação aproximada entre perfis.",
+      "photos": [
+        "p23",
+        "p30"
+      ]
+    },
+    "seam4": {
+      "value": 7.43801,
+      "sigma": 0.75686,
+      "method": "Interseção de juntas visíveis com o forro alto, identificação aproximada entre perfis.",
+      "photos": [
+        "p23",
+        "p30",
+        "p40"
+      ]
+    },
+    "seam5": {
+      "value": 8.40173,
+      "sigma": 0.85176,
+      "method": "Interseção de juntas visíveis com o forro alto, identificação aproximada entre perfis.",
+      "photos": [
+        "p23"
+      ]
+    },
+    "frontSeams": {
+      "value": [
+        0.92,
+        1.84,
+        2.95
+      ],
+      "sigma": [
+        0.16752,
+        0.23121,
+        0.32653
+      ],
+      "method": "Prolongamento das juntas até a parede branca em p27. Sequência parcial.",
+      "photos": [
+        "p27"
+      ]
+    },
+    "paper": {
+      "value": 0.28897,
+      "sigma": 0.03129,
+      "method": "Largura média das bordas sobre a face do pilar, com hipótese A4 incorporada ao ajuste.",
+      "photos": [
+        "p16"
+      ]
+    },
+    "tube": {
+      "value": 1.08359,
+      "sigma": 0.12386,
+      "method": "Mediana do vão luminoso sobre o plano de cada calha. As ponteiras cobrem parte dos tubos.",
+      "photos": [
+        "p16",
+        "p25",
+        "p28",
+        "p30",
+        "p38",
+        "p40"
+      ]
+    },
+    "desk": {
+      "value": 0.65623,
+      "sigma": 0.08562,
+      "method": "Mediana de quatro cantos de tampos triangulados. Altura nominal aproximada.",
+      "photos": [
+        "p15",
+        "p16",
+        "p19"
+      ]
+    }
+  }
+}
