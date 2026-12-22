@@ -139,149 +139,220 @@ def glass(n):
     return warp(n,0,3.4*FIT,-3*FIT,4.2*FIT,21*FIT,5.6*FIT,100/FIT)
 
 
+# Plate coordinates below are at 100 px per fit unit; S is the working size, close to what p36 and p37 resolve.
+S=3
+RANGE={36:(1440,2100),39:(690,1475),26:(100,712),37:(180,432)}          # plate columns read from each photo
+ROWS={36:(126,428),39:(126,386),26:(102,372),37:(118,426)}              # rows with view, between head rail and desks
+
+
+def lin(s):
+    s=np.asarray(s,np.float32)/255
+    return np.where(s<=.04045,s/12.92,((s+.055)/1.055)**2.4).astype(np.float32)
+
+
+def srgb(l):
+    l=np.clip(l,0,1)
+    return (np.where(l<=.0031308,l*12.92,1.055*l**(1/2.4)-.055)*255).astype(np.float32)
+
+
+def seen(n):
+    """Photo on the backdrop plane, in linear light, with the weave of the shade smoothed."""
+    a,b=RANGE[n]
+    img=warp(n,0,3.4*FIT,(-3+a/100)*FIT,4.2*FIT,(b-a)/100*FIT,5.6*FIT,100*S/FIT)
+    return lin(cv.addWeighted(cv.fastNlMeansDenoisingColored(img,None,5,9,5,15),.65,cv.GaussianBlur(img,(0,0),1.1),.35,0))
+
+
+def unveil(img,n,columns,q=2.5,window=130,fixed=None,white=.86,dark=.035):
+    """Takes the cloth out. Per channel, seen = transmission * outside + veil: the deepest shade in the neighbourhood
+    (under wagons, trunks, awning) gives the veil, the brightest cloud or wall of the photo the transmission."""
+    a=RANGE[n][0];y0,y1=[v*S for v in ROWS[n]]
+    small=img[y0:y1:4,::4]
+    at=np.arange(columns[0]+20,columns[1],40)
+    clear=lambda l,r:small[:,max(0,int((l-a)*S/4)):int((r-a)*S/4)].reshape(-1,3)
+    low=np.array([np.percentile(clear(max(columns[0],x-window),min(columns[1],x+window)),q,0) for x in at])
+    low=np.stack([np.convolve(np.pad(low[:,c],2,'edge'),np.array([1,2,3,2,1])/9,'valid') for c in range(3)],1)
+    high=np.percentile(clear(*columns),98.7,0)
+    if fixed:low,high=np.repeat(lin(fixed[0][::-1])[None],len(at),0),lin(fixed[1][::-1])
+    u=np.arange(img.shape[1])/S+a
+    veil=np.stack([np.interp(u,at,low[:,c]) for c in range(3)],1)[None].astype(np.float32)
+    out=(img-veil)/(high-veil)*(white-dark)+dark
+    out=np.where(out>.75,.75+.25*(1-np.exp(-(out-.75)/.25)),out)     # shoulder for clouds and pavement
+    return np.where(out<.03,.03*np.exp((out-.03)/.03),out).astype(np.float32)
+
+
+def close(img,x0,x1,top,bottom,split=.5,reach=1.3,feather=(0,0)):
+    """Rows hidden by a bar: the picture above and below is drawn out to meet, softly, at `split`. top/bottom are (left, right) heights."""
+    x0,x1=[int(v*S) for v in (x0,x1)]
+    x0,x1=max(0,x0),min(img.shape[1],x1)
+    t=np.linspace(0,1,x1-x0,dtype=np.float32)[None]
+    a,b=[(p[0]*(1-t)+p[1]*t)*S for p in (top,bottom)]
+    h=b-a;d=.2*h
+    y=np.arange(img.shape[0],dtype=np.float32)[:,None]
+    mid,up,down=a+h*split,a-h*reach*min(1,split/(1-split)),b+h*reach*min(1,(1-split)/split)
+    xx=np.float32(np.broadcast_to(np.arange(x0,x1,dtype=np.float32)[None],(img.shape[0],x1-x0)))
+    over=np.where(y>up,up+(y-up)*(a-up)/(mid+d-up),y);under=np.where(y<down,down-(down-y)*(down-b)/(down-mid+d),y)
+    A,B=[cv.remap(img,xx,np.float32(m_),cv.INTER_LINEAR) for m_ in (over,under)]
+    w=np.clip((y-mid+d)/(2*d),0,1);w=(w*w*(3-2*w))[...,None]
+    fill=A*(1-w)+B*w
+    x=np.arange(x1-x0);f=np.ones(x1-x0,np.float32)
+    if feather[0]:f*=np.clip(x/(feather[0]*S),0,1)
+    if feather[1]:f*=np.clip((x1-x0-1-x)/(feather[1]*S),0,1)
+    f=f[None,:,None]
+    img[:,x0:x1]=img[:,x0:x1]*(1-f)+fill*f
+
+
+def slit(img,x_top,x_bottom,y0,y1,width):
+    """Columns hidden by a cord or a gap between shades: both sides are folded in and cross-faded."""
+    y=np.arange(int(y0*S),int(y1*S))
+    c=(x_top+(x_bottom-x_top)*(y/S-y0)/(y1-y0))*S
+    n=int(np.ceil(width*S/2));old=img[y].copy();rows=np.arange(len(y));last=img.shape[1]-1
+    for k in range(-n,n+1):
+        t=(k+n)/(2*n);t=t*t*(3-2*t)
+        at=lambda v:np.clip(np.floor(c+v+.5).astype(int),0,last)
+        img[y,at(k)]=old[rows,at(-2*n-1-k)]*(1-t)+old[rows,at(2*n+1-k)]*t
+
+
+def erase(img,boxes,o):
+    """Small fittings of the window (glass clamps, specks), painted over from their surroundings."""
+    for x,y,w,h in boxes:
+        a,b,c,d=[int(v*S) for v in (max(0,x-o-9),x-o+w+9,y-9,y+h+9)]
+        tile=np.uint8(srgb(img[c:d,a:b]));mask=np.zeros(tile.shape[:2],np.uint8);mask[9*S:(9+h)*S,int((x-o)*S)-a:int((x-o+w)*S)-a]=255
+        img[c:d,a:b]=np.where(mask[...,None]>0,lin(cv.inpaint(tile,mask,4*S,cv.INPAINT_TELEA)),img[c:d,a:b])
+
+
+def lay(pano,img,x0,fade,y0=0,y1=560,edge=(0,0)):
+    """Places a picture at plate column x0, fading in on the left and right over `fade` columns."""
+    X=int(x0*S);h,w=img.shape[:2]
+    x=np.arange(w,dtype=np.float32);y=np.arange(h,dtype=np.float32)[:,None]
+    a=np.ones((h,w),np.float32)
+    if fade[0]:a*=np.clip(x/(fade[0]*S),0,1)
+    if fade[1]:a*=np.clip((w-1-x)/(fade[1]*S),0,1)
+    if y0:a*=np.clip((y-y0*S)/(edge[0]*S),0,1)
+    if y1<560:a*=np.clip((y1*S-y)/(edge[1]*S),0,1)
+    a=(a*a*(3-2*a))[...,None]
+    lo,hi=max(0,X),min(pano.shape[1],X+w)
+    pano[:,lo:hi]=pano[:,lo:hi]*(1-a[:,lo-X:hi-X])+img[:,lo-X:hi-X]*a[:,lo-X:hi-X]
+
+
+def fold(img,x0,x1,pivot,span,y0=0,y1=560):
+    """Columns with no view take their neighbours, folded at `pivot` (going back and forth within `span` columns)."""
+    a,b=[int(v*S) for v in (x0,x1)];X=np.arange(a,b);d=np.abs(X-pivot*S);n=abs(span)*S
+    d=n-np.abs(d%(2*n)-n)
+    src=np.clip(np.round(pivot*S+np.sign(span)*d).astype(int),0,img.shape[1]-1)
+    c,d=int(y0*S),int(y1*S);f=np.ones((d-c,1,1),np.float32)
+    if y0:f[:5*S,0,0]=np.linspace(0,1,5*S)
+    img[c:d,a:b]=img[c:d,a:b]*(1-f)+img[c:d][:,src]*f
+
+
 def windows():
-    pano=np.zeros((560,2100,3),np.float32)
-    # J1. Arches, steps, lawn and retaining wall come from p37. The light
-    # strip, the frame, shade cords and the blue vinyl are excluded.
-    hill=remove(glass(37),[],[(188,191,445,191,23),(209,118,204,315,2),(352,118,348,315,2)])
-    hill=contrast(hill,115,1.96)
-    patch(pano,hill,(190,119,429,309),(0,50,425,291))
-    patch(pano,hill,(190,220,335,304),(0,215,418,292),(0,50,45,0))
-    front=remove(glass(26),[],[(276,161,696,166,26),(423,94,422,383,3),(561,95,561,378,2)])
-    front=contrast(front,162,2.75)
-    patch(pano,front,(300,100,682,282),(300,50,700,285),(97,0,0,0))
-    patch(pano,front,(35,329,248,374),(0,270,424,342),(0,15,0,0))
-    # p01 shows cars via reflection. Use the clearer unoccluded part
-    # mirrored, blending at the hedge, with p04 parking and p26 behind it.
-    reflection=cv.flip(low(1),1)
-    reflection=remove(reflection,[],[(764,588,763,666,2),(875,590,875,664,2)])
-    cars=contrast(reflection,133,2.1)
-    patch(pano,cars,(778,604,896,663),(0,191,428,330),(0,38,22,3))
-    patch(pano,cars,(803,657,892,675),(88,313,411,358),(11,9,24,8))
-    # Complete the partly hidden wheel from the same vehicle.
-    patch(pano,cars,(801,660,824,676),(0,318,76,360),(0,7,8,5))
-    patch(pano,front,(355,337,668,375),(395,316,730,371),(32,0,0,0))
-    # Restore parking pavement and markings below the front row.
-    road=remove(low(37),[],[(830,1061,837,1210,3)])
-    road=contrast(road,126,2.15)
-    patch(pano,road,(650,1083,957,1180),(0,338,816,449),(0,28,0,0))
-    trees=remove(glass(4),[],[(304,168,562,160,25),(302,313,571,311,36),
-                                (432,92,440,361,3),(503,91,506,361,3)])
-    trees=contrast(trees,146,2.5)
-    patch(pano,trees,(307,104,565,367),(367,50,813,375),(69,0,0,29))
-    leafy=contrast(glass(3),152,2.55)
-    patch(pano,leafy,(312,111,555,166),(356,55,759,126),(52,19,42,14))
-    posts=remove(glass(8),[],[(571,301,790,300,30),(656,150,656,364,3)])
-    posts=contrast(posts,150,2.48)
-    patch(pano,posts,(576,170,779,360),(500,133,761,370),(51,27,45,15))
-    # J2. Preserve diagonal steel struts and darker floor, interpolate
-    # through the two slits and two blue horizontal bands.
-    mid=remove(glass(39),[],[(1050,105,1053,392,22),(1238,110,1234,395,13),
-                (686,192,1399,186,24),(718,342,1395,327,39),
-                (740,141,741,360,3),(816,120,814,369,2),(923,119,922,355,2),
-                (1116,120,1115,338,3),(1181,115,1184,343,2),
-                (838,149,847,149,10),(1109,146,1121,146,10),(1243,146,1255,146,12)])
-    mid=contrast(mid,82,1.64)
-    patch(pano,mid,(740,127,1392,392),(719,50,1423,403),(76,0,0,0))
-    second=remove(glass(11),[],[(1060,74,1060,354,16),(1248,83,1237,349,12),
-                        (740,158,1410,147,24),(765,305,1396,292,33)])
-    second=contrast(second,119,2.05)
-    patch(pano,second,(1067,179,1370,348),(1052,174,1420,404),(82,45,35,31))
-    # J3. Substitute the red/white face and the lower rail from a different
-    # viewing angle. The foreground aisle is under the awning in both images.
-    rear=remove(glass(36),[],[(1782,110,1782,449,16),(1604,114,1601,418,2),
-             (1924,122,1933,457,5),(1450,182,2056,198,23),
-             (1754,147,1767,147,19),(1917,150,1931,150,19),(1596,137,1610,137,11),
-             (1460,350,2054,377,36)])
-    rear=contrast(rear,85,1.67)
-    patch(pano,rear,(1456,133,2044,316),(1384,50,2100,327),(35,0,0,0))
-    patch(pano,rear,(1456,370,1560,408),(1384,326,1511,406),(34,0,0,0))
-    patch(pano,rear,(1456,297,2044,316),(1384,308,2100,372),(34,10,0,0))
-    patch(pano,rear,(1456,399,2044,425),(1384,358,2100,440),(34,13,0,0))
-    patch(pano,rear,(1818,313,2044,441),(1825,294,2100,436),(15,15,0,0))
-    patch(pano,rear,(1840,387,1966,442),(1825,387,2005,457),(15,11,23,0))
-    other=remove(glass(39),[],[(1455,331,1658,323,42)])
-    other=contrast(other,84,1.65)
-    patch(pano,other,(1479,245,1628,385),(1411,212,1606,396),(30,34,9,9))
-    # Repeat the visible end of the inclined brace through its occlusion.
-    for offset in (0,10):
-        cv.line(pano,(901+offset,235),(815+offset,383),(111,123,133),2,cv.LINE_AA)
-    # Fill margin with local ground and sky tones. Do not reflect any cars,
-    # buildings or foreground objects in the overscan.
-    # Reconstruct the ground from a clear strip under the awning. Match
-    # the color of the shadow and let it continue below the photographic patch.
-    y,x=np.mgrid[:560,:2100]
+    pano=np.zeros((560*S,2100*S,3),np.float32)
+    # J2, from p39: gaps between shades and cords bridged, window transom and vinyl bands closed.
+    img=seen(39);o=690
+    for x,x2,y,y2,w in ((1050.5,1050.5,90,404,22),(1240,1238,90,396,15),(927,925,196,392,5),(975,975,150,286,5),(1116,1116,116,180,5),(1185,1185,200,306,5),(1251,1251,116,180,5)):slit(img,x-o,x2-o,y,y2,w)
+    erase(img,((830,141,24,14),(966,138,22,16),(1104,137,24,15),(1238,135,26,16)),o)
+    close(img,0,1390-o,(181,172),(202,198));close(img,0,1390-o,(326,315),(352,347),.45)
+    # the lower left corner is outside the photo
+    y=np.arange(img.shape[0]);X=np.arange(img.shape[1])
+    edge=(np.interp(y/S,[0,215,240,415],[706,706,708,776])-o)*S
+    near=np.stack([img[k,int(e):int(e)+80*S].mean(0) for k,e in zip(y,edge)])
+    calm=np.stack([np.convolve(np.pad(near[:,c],18,'edge'),np.ones(37)/37,'valid') for c in range(3)],1)[:,None]
+    f=np.clip((X[None]-edge[:,None])/(8*S),0,1)[...,None];img=img*f+calm*(1-f)
+    img=np.float32(unveil(img,39,(712,1370),12,110))
+    # p36 stands closer and shows the wagons 20 rows lower: p39 is sheared to meet it
+    drop=np.interp(X/S+o,[1180,1372],[0,20])[None]*S
+    mid=cv.remap(img,np.float32(np.broadcast_to(X[None],img.shape[:2])),np.float32(y[:,None]-drop),cv.INTER_LINEAR,borderMode=cv.BORDER_REPLICATE)
+    # J3, from p36
+    img=seen(36);o=1440
+    for x,x2,y,y2,w in ((1785,1782,90,460,15),(1462,1462,104,176,5),(1465,1466,188,345,5),(1608.5,1608.5,108,178,5),(1612.5,1617,192,440,5),(1763,1763,112,182,5),
+                        (1768,1771,196,440,5),(1925.5,1926,124,186,5),(1929.5,1935,202,470,5)):slit(img,x-o,x2-o,y,y2,w)
+    erase(img,((1450,127,24,15),(1588,130,33,17),(1590,103,20,15),(1749,132,29,17),(1911,123,29,29),(1884,140,8,10),(1507,122,6,8)),o)
+    close(img,0,2100-o,(172,190),(193,208))
+    close(img,0,2100-o,(337,364),(364,393),.5)
+    # vinyl logo: the red wagon runs on to its corner at 1631, the dark one beyond it down to its frame
+    close(img,1631-o,1822-o,(318,320),(379,384),.72,.7,(0,8))
+    fold(img,1566-o,1631-o,1566-o,-38,316,380)
+    fold(img,2018-o,2100-o,2018-o,-90)
+    k=int((2018-o)*S);soft=cv.GaussianBlur(img[:,k:],(0,0),sigmaX=5*S,sigmaY=2*S);f=np.clip(np.arange(soft.shape[1])/(14*S),0,1)[None,:,None];img[:,k:]=img[:,k:]*(1-f)+soft*f
+    # window frame and pier between the two photos: the dark wagon runs on behind them
+    img=unveil(img,36,(1464,2016),9,100)
+    left=np.zeros((img.shape[0],100*S,3),np.float32);pivot=1470-o
+    img=np.hstack([left,img]);X=np.arange((100+pivot)*S);src=(100+pivot)*S+((100+pivot)*S-X)*.5
+    plain=np.round((100+pivot)*S-((100+pivot)*S-X)*.07).astype(int)     # plain end of the wagon; the trees above it are folded
+    f=np.clip((np.arange(img.shape[0])/S-243)/5,0,1)[:,None,None]
+    img[:,X]=img[:,np.round(src).astype(int)]*(1-f)+img[:,plain]*f;right=img
+    # J1: p26 for the right part
+    img=seen(26);o=100
+    for x,x2,y,y2,w in ((269.5,271,86,410,25),(287.5,286,86,284,5),(287,286,332,400,5),(424.5,423,90,284,6),(423,422,326,378,6),(561,560,90,378,5),(638,638,90,150,4)):slit(img,x-o,x2-o,y,y2,w)
+    close(img,0,712-o,(150,154),(174,178));close(img,0,712-o,(297,299),(322,323),.5)
+    close(img,248-o,492-o,(277,277),(330,334),.72,.7,(6,24))           # logo; the dark car's roof is assumed level with its visible flank
+    town=unveil(img,26,(108,694),4,300)
+    # and p37 for the slope, the arches and the steps, set on p26's geometry (arches, kerb and lawn edge matched)
+    img=seen(37);o=180
+    for x,x2,y,y2,w in ((209,202,112,470,5),(352,346,112,470,5)):slit(img,x-o,x2-o,y,y2,w)
+    close(img,196-o,212-o,(374,374),(386,386));close(img,340-o,354-o,(369,369),(378,378))
+    close(img,0,432-o,(181,180),(201,200));close(img,390-o,432-o,(338,338),(364,364));close(img,0,398-o,(314,314),(373,373),.3,.7,(0,4))
+    fold(img,424-o,432-o,424-o,-20,300,460)
+    img=unveil(img,37,(190,422),fixed=((138,138,130),(232,224,214)))   # asphalt taken as neutral: this view has no black nor white
+    s,sy=.85,1.05
+    at=lambda x:200+s*(x-420)
+    h,w=560*S,int((at(404)-at(190))*S);x,y=np.meshgrid(np.arange(w,dtype=np.float32),np.arange(h,dtype=np.float32))
+    slope=cv.remap(img,(x/s+(190-o)*S),((y/S-152)/sy+165)*S,cv.INTER_LINEAR,borderMode=cv.BORDER_REPLICATE)
+    lay(pano,town,100,(0,0));lay(pano,slope,at(190),(0,30))
+    fold(pano,0,at(190)+2,at(190)+2,40)
+    fold(pano,692,712,692,-20)
+    lay(pano,mid,700-10,(24,0));lay(pano,right[:,24*S:],1364,(20,0))
+    return finish(pano)
+
+
+# Last clear row above the desks, and first below the shade's head rail, along the plate.
+FLOOR=[(0,424),(146,424),(160,372),(470,372),(500,372),(600,374),(700,396),(860,396),(900,392),(1010,392),(1230,388),(1270,392),(1370,400),(1440,408),(1500,412),(1600,424),(1830,436),(1990,440),(2100,430)]
+HEAD=[(0,116),(180,116),(200,104),(700,104),(715,128),(1370,128),(1440,122),(1870,122),(1880,130),(1975,130),(1985,122),(2100,122)]
+
+
+def finish(pano):
+    h,w=pano.shape[:2]
+    x=np.arange(w)/S;y=np.arange(h,dtype=np.float32)[:,None]/S
+    floor=np.interp(x,*zip(*FLOOR))[None];head=np.interp(x,*zip(*HEAD))[None]
+    cols=np.arange(w)
+    def band(row,size):
+        rows=[(np.clip((row[0]+d)*S,0,h-1)).astype(int) for d in np.linspace(*size,8)]
+        return np.mean([pano[r,cols] for r in rows],0)[None]
     rng=np.random.default_rng(301)
-    texture=road[1100:1143,658:802]
-    tex=cv.resize(texture,(2100,560))
-    noise=cv.resize(rng.normal(0,1,(230,810)).astype(np.float32),(2100,560))
-    base=np.array([80,87,93])+(tex-tex.mean(axis=(0,1)))*.32
-    base+=noise[:,:,None]*3
-    sun=np.clip((866-x-.5*(y-400))/28,0,1)
-    sun+=np.clip((y-433-.18*(x-1710))/18,0,1)*np.clip((x-1450)/120,0,1)
-    base+=np.clip(sun,0,1)[:,:,None]*np.array([65,91,105])
-    boundary=np.interp(x,[0,703,755,815,1390,1430,1795,1820,1925,1945,1990,2010,2100],
-                        [455,443,389,401,400,404,409,434,456,432,432,432,432])
-    fade=np.clip((y-boundary+37)/36,0,1)[:,:,None]
-    pano[:]=pano*(1-fade)+base*fade
-    # Smoothly continue clear margin above the visible aperture.
-    ceiling=cv.GaussianBlur(pano[50:95],(0,0),sigmaX=42,sigmaY=17).mean(axis=0)
-    a=np.clip((y-5)/76,0,1)[:,:,None]**2
-    pano[:50]=pano[50]
-    pano[:]=pano*a+ceiling*(1-a)
-    # The parked car continues off the front end of the reconstructed wall.
-    # Its whole visible silhouette stays inside the margin when seen head-on.
-    extend(pano)
-    return pano
-
-
-def extend(pano):
-    for i in range(pano.shape[1]):
-        col=pano[:,i]
-        good=np.where(col.max(axis=1)>1)[0]
-        col[:good[0]]=col[good[0]]
-        col[good[-1]+1:]=col[good[-1]]
-    for j in range(2):
-        top=pano[:100] if not j else pano[485:][::-1]
-        factor=np.linspace(1,0,len(top))[:,None,None]
-        top[:]=top*(1-factor)+cv.GaussianBlur(top,(0,0),sigmaX=32,sigmaY=12)*factor
-    cv.imwrite(str(work/"unified.png"),np.uint8(np.clip(pano,0,255)))
+    # ground: the colour of the last visible rows, evened out, with a fine grain. Nothing is drawn on it.
+    low=band(floor,(-14,-2));near=cv.GaussianBlur(low,(0,0),sigmaX=26*S);wide=cv.GaussianBlur(low,(0,0),sigmaX=130*S)
+    t=np.clip((y-floor)/90,0,1)[...,None];ground=near*(1-t)+wide*t
+    grain=cv.GaussianBlur(rng.normal(0,1,(h,w)).astype(np.float32),(0,0),1.1)*.07+cv.resize(rng.normal(0,1,(h//24,w//24)).astype(np.float32),(w,h),interpolation=cv.INTER_CUBIC)*.02
+    ground=ground*np.exp(grain)[...,None]
+    f=np.clip((y-floor+10)/14,0,1)[...,None];f=f*f*(3-2*f)
+    pano=pano*(1-f)+ground*f
+    # above the head rail: sky, canopy or awning go on in the tone of the first visible rows
+    high=band(head,(3,14));near=cv.GaussianBlur(high,(0,0),sigmaX=16*S);wide=cv.GaussianBlur(high,(0,0),sigmaX=45*S)
+    t=np.clip((head-y)/60,0,1)[...,None];top=near*(1-t)+wide*t
+    f=np.clip((head+8-y)/12,0,1)[...,None];f=f*f*(3-2*f)
+    return srgb(pano*(1-f)+top*f)
 
 
 def main():
-    pano=windows()
-    pano=cv.GaussianBlur(np.uint8(np.clip(pano,0,255)),(0,0),1.35)
-    result=dict(units="m",coordinates="AGENTS.md",up=[0,1,0],colorSpace="sRGB",
-        source=["data/measurements.json","data/cameras.json"],
-        relativeLuminance=dict(sky=1.,sunlitFloor=.62,shadedFloor=.12,
-            note="Sugestão em luz linear antes da tela. Céu claro normalizado a 1, sem calibração fotométrica."),
-        method=f"Plano comum de compromisso a {3.4*FIT:.2f} m da vidraça para manter continuidade entre vãos. Aproxima a cobertura próxima e limita a extrapolação. Carros e arcadas distantes não têm paralaxe própria. Coordenadas horizontais crescem rumo ao tijolo. Recortar por vão ou limitar os planos à área central, sem desenhar duas faces coplanares.",
-        assumptions="Contraste e ganho locais estimados. Margens altas, chão sob as cadeiras, juntas e trechos atrás do vinil reconstruídos. Encaixes locais para compensar profundidades diferentes. Piso, tela e adesivos internos não fazem parte do fundo.",
-        planes={})
-    for key,l,r,sources,primary,proof_span in [
-        ("J1",0,I,[37,26,1,3,4,8,39],26,(20,692)),
-        ("J2",I,J,[39,11,4,36],39,(705,1390)),
-        ("J3",J,L,[36,39,11],36,(1450,2045))]:
+    """Rewrites J1..J3 only; the corridor entry of the index is left as it is (see corridor.py)."""
+    pano=np.uint8(np.clip(windows(),0,255))
+    index=out/"index.json";result=json.loads(index.read_text("utf8"))
+    result["assumptions"]=("Uma foto por região: p37 e p26 (J1), p39 (J2), p36 (J3), sem média entre fotos. Tela removida por canal em luz linear: "
+        "o véu vem do ponto mais escuro da vizinhança e o ganho da nuvem ou parede mais clara; o nível absoluto é estimado. "
+        "Suposição, por não aparecer em foto: tudo acima do trilho da persiana e abaixo da linha das carteiras (cor contínua, sem objeto), "
+        "faixas atrás da travessa e do vinil (continuação do que se vê acima e abaixo), teto do carro escuro atrás do logotipo em J1, "
+        "canto inferior esquerdo de J2, trecho atrás do pilar entre J2 e J3 e o fim direito de J3 (repetição do vizinho). "
+        "Piso, tela e adesivos internos não fazem parte do fundo.")
+    for key,l,r,sources in [("J1",0,I,[37,26,39]),("J2",I,J,[26,39,36]),("J3",J,L,[39,36])]:
         start,end=round(l/FIT*100),round(r/FIT*100)+600      # plate pixels, 100 per fit unit
-        tile=pano[:,start:end]
-        cv.imwrite(str(out/(key+".png")),cv.resize(tile,None,fx=2,fy=2,interpolation=cv.INTER_CUBIC))
-        result["planes"][key]=dict(file=key+".png",plane="x",normal=[1,0,0],right=[0,0,-1],
+        tile=pano[:,start*S:end*S]
+        if tile.shape[1]<(end-start)*S:tile=cv.copyMakeBorder(tile,0,0,0,(end-start)*S-tile.shape[1],cv.BORDER_REFLECT)
+        temporary=out/(key+".tmp.png");cv.imwrite(str(temporary),tile);os.replace(temporary,out/(key+".png"))
+        result["planes"][key].update(file=key+".png",plane="x",normal=[1,0,0],right=[0,0,-1],
             centerM=[round(-W-3.4*FIT,5),round(1.4*FIT,5),round((3-(start+end)/200)*FIT,5)],
             sizeM=[round((end-start)/100*FIT,4),round(5.6*FIT,4)],
             glassZRangeM=[-l,-r],estimated=True,photos=[f"p{i:02}" for i in sources],
-            confidence="baixa",marginM=round(3*FIT,4))
-        # Compare both on the same rectified vertical plane. Approximate the
-        # shade with a diffuse veil plus a fine weave, never baked into output.
-        x1,x2=proof_span
-        a=glass(primary)[85:455,x1:x2]
-        clear=pano[85:455,x1:x2]
-        t=np.indices(clear.shape[:2])
-        weave=((t[0]%3==0)*1.5+(t[1]%3==0)*2.5-1.5)[:,:,None]
-        gain,veil={"J1":(.36,155),"J2":(.54,95),"J3":(.52,93)}[key]
-        screen=np.uint8(np.clip(cv.GaussianBlur(clear,(0,0),1.7)*gain+veil+weave,0,255))
-        cv.imwrite(str(work/(key+".png")),np.vstack([a,clear,screen]))
-    result["planes"]["corridor"]=corridor.build()
-    (out/"index.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n","utf8")
+            confidence="média" if key=="J3" else "baixa",marginM=round(3*FIT,4))
+    temporary=out/"index.tmp.json";temporary.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n","utf8");os.replace(temporary,index)
 
 
 if __name__=="__main__":

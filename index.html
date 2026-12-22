@@ -6,15 +6,29 @@
     <link rel="icon" href="data:," />
     <title>Uni por um dia</title>
     <style>
-      html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #181818 }
+      html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #121211 }
       body { display: grid; place-items: center; color: white; font: 16px system-ui }
-      canvas { display: block; width: 100%; height: 100%; touch-action: none; user-select: none;
-        opacity: 0; transition: opacity 440ms ease; cursor: grab }
+      canvas { display: block; width: 100%; height: 100%; touch-action: none; user-select: none; cursor: grab }
       canvas:active { cursor: grabbing }
-      canvas.visible { opacity: 1 }
-      @media (prefers-reduced-motion: reduce) { canvas { transition: none } }
+      #loading { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 28px;
+        background: #121211; transition: opacity 520ms ease; --done: 0 }
+      #loading.gone { opacity: 0; pointer-events: none }
+      #loading svg { width: 56px; height: 56px; fill: none; stroke: #ece7dc; stroke-width: 1.5; stroke-linejoin: round }
+      #loading .floor { fill: #ea7a43; stroke: none; opacity: calc(0.15 + 0.85 * var(--done)) }
+      #loading i { display: block; width: min(220px, 56vw); height: 2px; border-radius: 2px; background: #ffffff1f; overflow: hidden }
+      #loading b { display: block; height: 100%; background: #ece7dc; transform: scaleX(var(--done)); transform-origin: left;
+        transition: transform 160ms linear }
+      @media (prefers-reduced-motion: reduce) { #loading, #loading b { transition: none } }
     </style>
     <script type="module" src="/src/main.ts"></script>
   </head>
-  <body></body>
+  <body>
+    <div id="loading" role="progressbar" aria-label="Carregando a sala" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path class="floor" d="M4 42 17 29H31L44 42Z" />
+        <path d="M4 6H44V42H4ZM17 16H31V29H17ZM4 6 17 16M44 6 31 16M4 42 17 29M44 42 31 29" />
+      </svg>
+      <i><b></b></i>
+    </div>
+  </body>
 </html>

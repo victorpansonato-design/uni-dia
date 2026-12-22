@@ -1,0 +1,22 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<body class="screen"><canvas width="1280" height="720"></canvas>
+<script src="lib.js"></script>
+<script>
+  // assets/event/s03/micro.png on the stage of the microscope: the slide travels, the focus is found again, and it returns to the start.
+  const g = document.querySelector('canvas').getContext('2d'), art = new Image(), S = 8
+  art.src = '../../../assets/event/s03/micro.png'
+  function frame(t) {
+    const s = (t >= 1 ? 0 : t) * S, W = art.width, H = art.height, top = H * 118 / 576, w = W, h = H - top
+    // Zoom to the cell in the middle, then slide to the one on the right; every stop has its own focus.
+    const near = ease.soft(span(s, .5, 2)) * (1 - ease.soft(span(s, 5.9, 7.5))), across = ease.soft(span(s, 3, 4.6))
+    const k = 1 + .9 * near, cx = mix(.5, mix(.494, .80, across), near), cy = mix(.5, mix(.61, .28, across), near)
+    const sw = w / k, sh = h / k, sx = clamp(cx * w - sw / 2, 0, w - sw), sy = clamp(cy * h - sh / 2, 0, h - sh)
+    const blur = [[1.3, .5], [3.8, .5], [6.7, .5]].reduce((v, [at, d]) => v + 5 * Math.exp(-(((s - at) / d) ** 2)), 0) * smooth(span(s, .3, .9)) * (1 - smooth(span(s, 7.2, 7.8)))
+    const y0 = 720 * 118 / 576
+    if (blur > .05) g.drawImage(art, sx, top + sy, sw, sh, 0, y0, 1280, 720 - y0)      // sharp copy below: the blur fades out at the borders
+    g.filter = blur > .05 ? `blur(${blur}px)` : 'none'
+    g.drawImage(art, sx, top + sy, sw, sh, 0, y0, 1280, 720 - y0); g.filter = 'none'
+    g.drawImage(art, 0, 0, W, top, 0, 0, 1280, y0)
+  }
+  serve(frame, art.decode())
+</script></body></html>

@@ -5,20 +5,23 @@ Vale para qualquer agente (Codex, Claude) que trabalhe neste repositório.
 
 ## O que estamos fazendo
 
-- **Etapa 1 (atual):** a sala real, **vazia (sem nenhuma cadeira ou carteira)**, navegável em primeira
-  pessoa no estilo Street View: clica no chão e avança, arrasta e olha em volta.
-- **Etapa 2 (não começar):** estandes imersivos das áreas do evento "Uni por um dia", para alunos do
-  ensino médio. O escopo virá do usuário depois que a etapa 1 for aprovada.
+- **Sala do evento (padrão da aplicação):** a mesma sala, reformada, com 12 estandes imersivos e telão, para o evento
+  "Uni por um dia". Briefing, linguagem visual e planta em `docs/evento.md` e `data/event.plan.json`.
+- **Sala atual (`?sala=atual`):** a sala real, **vazia (sem nenhuma cadeira ou carteira)**, fiel às fotos.
+- Nas duas, navegação em primeira pessoa no estilo Street View: clica no chão e avança, arrasta e olha em volta.
 
 ## Regras que não se negociam
 
-1. **Só a sala.** Nada de header, rodapé, menu, logotipo flutuante, tutorial ou botão na tela.
+1. **Só a sala.** Nada de header, rodapé, menu, logotipo flutuante, tutorial ou botão na tela. A única exceção é a tela de
+   carregamento (ícone e barra): só entra em 100%, com tudo pronto, e some por completo.
 2. **Espelho da realidade.** As fotos em `reference/` são a verdade. Não invente objeto, cor nem medida.
-   O que não aparece em nenhuma foto é registrado como suposição, não como fato.
+   O que não aparece em nenhuma foto é registrado como suposição, não como fato. Nos estandes, que são projeto novo, não
+   invente fato, número, data ou depoimento da instituição.
 3. **Medida real, em metros.** Toda dimensão vem de `data/room.spec.json`. Nenhum número mágico no código.
 4. **Prova antes de "pronto".** Fidelidade se demonstra com render comparado à foto, na mesma câmera.
    Funcionamento se demonstra abrindo a página e exercitando a interação.
-5. **`reference/` nunca vai para o git.** O repositório remoto é público e as mídias são internas.
+5. **Fluidez.** A experiência precisa rodar lisa em notebook com vídeo integrado. Toda peça nova tem custo medido.
+6. **`reference/` nunca vai para o git.** O repositório remoto é público e as mídias são internas.
 
 ## Sistema de coordenadas (metros, Y para cima, destro, igual ao three.js)
 

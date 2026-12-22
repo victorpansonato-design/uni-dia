@@ -4,6 +4,7 @@ import {
 } from 'three'
 import { nav, room, near, far } from './spec'
 import { lightmap, prepare } from './materials'
+import { environment } from './surface'
 import type { Planar } from './planar'
 
 // Placeholder only. Soft edge shading is synthetic, colors sampled in inventory.json.
@@ -60,14 +61,14 @@ export function provisional(renderer: WebGLRenderer, scene: Scene, planar: Plana
   const probe = { center: [-w / 2, h / 2, -l / 2], boxMin: [-w, 0, -l], boxMax: [0, h, 0] }
   scene.add(root)
   scene.background = new Color(0xb8b89c)
-  const targets = prepare(root, new Map([['draft', shading()]]), probe, planar)
+  const { targets } = prepare(root, new Map([['draft', shading()]]), probe, planar)
   const cube = new CubeCamera(near, far, new WebGLCubeRenderTarget(128))
   cube.position.fromArray(probe.center)
   function restore() {
-    scene.environment = null
+    environment.roomCube.value = null
     cube.update(renderer, scene)
-    scene.environment = cube.renderTarget.texture
+    environment.roomCube.value = cube.renderTarget.texture
   }
   restore()
-  return { targets, restore }
+  return { targets, root, exposure: 1, restore, screens: undefined }
 }

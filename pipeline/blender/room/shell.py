@@ -21,7 +21,7 @@ def build(ctx):
     dark, olive = ctx.finish_of("skirting"), ctx.finish_of("olive")
     h, t = d["skirting.height"], d["skirting.depth"]
     r = t * .7
-    b = ctx.shared("Trim", "shell", "wall", "shell")
+    b = ctx.shared("Trim", "shell", "wall", "joinery")   # thin strips: starved in the atlas of the planes
     # Rounded top edge, as in p35. Profile x points into the wall, so the run goes from the door to the brick.
     b.sweep([(-t, 0, 0), (-t, 0, -L)], profile=[(0, 0), (t, 0), (t, h), (r, h), (r * .3, h - r * .3), (0, h - r)],
             material=dark, up=(0, 1, 0))
@@ -30,11 +30,13 @@ def build(ctx):
     pier0, pier1 = -v["post"] - v["postWidth"] / 2, -v["post"] + v["postWidth"] / 2
     face = -L + v["postDepth"]
     top = ctx.ceiling(-v["post"], -L)
-    b.span((pier0, 0, -L), (pier1, top, face), olive, bevel, skip="-z+y-y")
+    b.span((pier0, 0, -L), (pier1, top + bevel, face), olive, bevel, skip="-z+y-y")
     band, proud = m["brickBeamHeight"], v["postDepth"] * .4
     for x0, x1 in ((-W, pier0), (pier1, 0)):
+        # The slab tilts along the band: the top goes up into it, so no light shows between them.
         y = ctx.ceiling((x0 + x1) / 2, -L)
-        b.span((x0, y - band, -L), (x1, y, -L + proud), olive, bevel, skip="-z+y-x+x")
+        top = max(ctx.ceiling(x0, -L), ctx.ceiling(x1, -L)) + bevel
+        b.span((x0, y - band, -L), (x1, top, -L + proud), olive, bevel, skip="-z+y-x+x")
 
     b = ctx.batch("BrickWall")
     pts = [(-W, 0, -L), (0, 0, -L), (0, ctx.ceiling(0, -L) - band, -L), (-W, ctx.ceiling(-W, -L) - band, -L)]

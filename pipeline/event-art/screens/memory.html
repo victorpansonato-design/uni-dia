@@ -1,0 +1,41 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>body{background:#120a2c}.side{position:absolute;left:64px;top:70px;width:400px}h1{position:static;font-size:76px;letter-spacing:-.045em;line-height:.98}
+p{font-size:30px;line-height:1.35;color:#cabdf5;margin-top:28px}.bar{height:16px;border-radius:8px;background:#2c1c60;margin-top:44px;overflow:hidden}.bar i{display:block;height:100%;width:62%;background:#8b5cf6}
+.b{font-family:Sora;position:absolute;left:64px;bottom:70px;font-size:34px;font-weight:600;background:#8b5cf6;border-radius:18px;padding:22px 44px}
+.g{position:absolute;right:56px;top:50px;display:grid;grid-template-columns:repeat(4,160px);gap:16px;grid-auto-rows:143px}
+.c{border-radius:20px;background:#2c1c60;display:grid;place-items:center}.c svg{width:86px;grid-area:1/1}</style>
+<body class="screen"><div class="side"><h1>Desafio da memória</h1><p>Encontre os pares. Guarde a posição, não só o símbolo.</p><div class="bar"><i></i></div></div><div class="b">Sua vez</div><div class="g"></div>
+<script src="lib.js"></script>
+<script>
+  // assets/event/s01/memory.png in play: the open star finds its pair, the board closes, shows itself for an instant and starts over.
+  const I = { a: '<circle cx="50" cy="50" r="38"/>', b: '<path d="M50 10 92 86H8z"/>', c: '<rect x="14" y="14" width="72" height="72" rx="8"/>', d: '<path d="M50 6 61 38 95 38 67 58 78 92 50 71 22 92 33 58 5 38 39 38z"/>', e: '<path d="M50 90C-10 50 14 8 50 32 86 8 110 50 50 90z"/>', f: '<path d="M36 8h28v28h28v28H64v28H36V64H8V36h28z"/>' }
+  const deck = 'a b c d f a b f e c d b f b e c'.split(' '), found = [0, 5, 8, 14], S = 8, FLIP = .42
+  // [card, opens, closes, matched at]: the round played on top of the picture of the art.
+  const play = [[3, -9, 4.9, 1.75], [10, 1.05, 4.9, 1.75], [1, 2.45, 3.75], [9, 2.9, 3.75], ...found.map(i => [i, -9, 4.9, -9])]
+  const cards = deck.map(k => {
+    const c = document.createElement('div'); c.className = 'c'
+    c.innerHTML = `<svg viewBox="0 0 100 100">${I[k]}</svg><svg viewBox="0 0 100 100" fill="none" stroke="#5a43a8" stroke-width="5"><circle cx="50" cy="50" r="16"/></svg>`
+    document.querySelector('.g').append(c); return c
+  })
+  function frame(t) {
+    const s = (t >= 1 ? 0 : t) * S
+    cards.forEach((c, i) => {
+      const wave = (i % 4 + Math.floor(i / 4)) * .07, rest = play.find(p => p[0] === i), open0 = [3, ...found].includes(i)
+      let open = 0, match = 0
+      if (rest) { open = span(s, rest[1], rest[1] + FLIP) * (1 - span(s, rest[2] + wave, rest[2] + wave + FLIP)); match = rest[3] ? ease.out(span(s, rest[3], rest[3] + .5)) : 0 }
+      // Every pair in view for a moment, then only what the art shows.
+      if (s > 5.6) { open = span(s, 5.75 + wave, 5.75 + wave + FLIP) * (open0 ? 1 : 1 - span(s, 7.0 + wave * .8, 7.0 + wave * .8 + FLIP)); match = found.includes(i) ? 1 : 0 }
+      const a = ease.soft(open), face = a > .5, white = face && !match
+      const near = match > 0 && match < 1 ? Math.sin(Math.PI * match) : 0
+      c.style.transform = `scaleX(${Math.max(.02, Math.abs(Math.cos(Math.PI * a)))}) scale(${1 + .08 * near})`
+      c.style.background = face ? blend('#ffffff', '#8b5cf6', match) : '#2c1c60'
+      c.style.boxShadow = near ? `0 0 ${50 * near}px #8b5cf6` : 'none'
+      c.children[0].style.display = face ? '' : 'none'; c.children[1].style.display = face ? 'none' : ''
+      c.children[0].setAttribute('fill', blend('#6d3fe0', '#ffffff', match))
+    })
+    const fill = s < 5.6 ? mix(.62, 1, ease.soft(span(s, 1.75, 2.5))) * (1 - ease.soft(span(s, 4.9, 5.5))) : .62 * ease.soft(span(s, 6.9, 7.7))
+    document.querySelector('.bar i').style.width = fill * 100 + '%'
+    const press = Math.sin(Math.PI * span(s, .7, 1.0)); document.querySelector('.b').style.transform = `scale(${1 - .05 * press})`
+  }
+  serve(frame)
+</script></body></html>

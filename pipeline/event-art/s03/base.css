@@ -1,0 +1,8 @@
+@font-face{font-family:Sora;src:url("../../../.work/fonts/Sora.ttf");font-weight:100 800}
+@font-face{font-family:Inter;src:url("../../../.work/fonts/Inter.ttf");font-weight:100 900}
+*{margin:0;box-sizing:border-box}
+body{background:#07070d;color:#fff;font-family:Sora;overflow:hidden;position:relative}
+.wall{width:1660px;height:2048px}
+h1{position:absolute;font-weight:700;letter-spacing:-.045em;line-height:.98}
+.screen{width:1280px;height:720px;zoom:.8;}
+p{font-family:Inter}

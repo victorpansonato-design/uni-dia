@@ -400,6 +400,7 @@ class Context:
         self.outside = read("assets/exterior/index.json", {})
         self.width, self.length = self.v["W"], self.v["L"]
         self.cache, self.collections, self.objects, self.shares = {}, {}, [], {}
+        self.after = []
         scene = bpy.context.scene
         for name in COLLECTIONS:
             col = bpy.data.collections.new(name)
@@ -442,13 +443,15 @@ class Context:
     # Materials -----------------------------------------------------------------------------------------------------
 
     def material(self, name, color=None, roughness=None, metallic=0., specular=.5, emission=None, strength=1.,
-                 alpha=1., two_sided=False, transmission=1.):
-        """Shared material by name. Textures win over `color`, which wins over the inventory sample."""
+                 alpha=1., two_sided=False, transmission=1., surface=None, tint=None):
+        """Shared material by name. Textures win over `color`, which wins over the inventory sample. `surface` names the
+        folder of the textures when several materials share them."""
         if name in self.cache:
             return self.cache[name]
-        folder = ROOT / "assets/surfaces" / name
         mat = bpy.data.materials.new(name)
         self.cache[name] = mat
+        name = surface or name
+        folder = ROOT / "assets/surfaces" / name
         mat.use_backface_culling = not two_sided
         shader = mat.node_tree.nodes["Principled BSDF"]
         inp = shader.inputs
@@ -477,6 +480,13 @@ class Context:
         base = None
         if (folder / "basecolor.png").exists():
             base = load("basecolor.png")
+            if tint is not None:                   # glTF: factor times map
+                gain = mat.node_tree.nodes.new("ShaderNodeMix")
+                gain.data_type, gain.blend_type = "RGBA", "MULTIPLY"
+                gain.inputs[0].default_value = 1
+                gain.inputs[7].default_value = (tint, tint, tint, 1)
+                links.new(base, gain.inputs[6])
+                base = gain.outputs[2]
             links.new(base, inp["Base Color"])
         for file, channel, target in (("roughness.png", "Green", "Roughness"), ("clearcoat.png", "Red", "Coat Weight"),
                                       ("opacity.png", None, "Alpha"), ("mask.png", None, "Alpha")):
@@ -544,7 +554,14 @@ class Context:
         node = self.image(mat, ROOT / "assets/graphics" / entry["png"])
         links = mat.node_tree.links
         links.new(node.outputs["Color"], shader.inputs["Base Color"])
-        links.new(node.outputs["Alpha"], shader.inputs["Alpha"])
+        if two_sided:
+            # Film on the glass is cut, not blended: the browser then draws it before the cloth that hangs in front of it.
+            cut = mat.node_tree.nodes.new("ShaderNodeMath")
+            cut.operation = "ROUND"
+            links.new(node.outputs["Alpha"], cut.inputs[0])
+            links.new(cut.outputs[0], shader.inputs["Alpha"])
+        else:
+            links.new(node.outputs["Alpha"], shader.inputs["Alpha"])
         if backlight:
             links.new(node.outputs["Color"], shader.inputs["Emission Color"])
             shader.inputs["Emission Strength"].default_value = backlight
@@ -574,6 +591,8 @@ class Context:
             if batch.faces:
                 self.add(batch.object(), *where)
         self.shares = {}
+        for task in self.after:                    # what needs the finished objects, such as light linking
+            task()
 
     def box(self, name, center, size, material, bevel=.003, rotation=None, skip=""):
         return Batch(self, name).box(center, size, material, bevel, rotation, skip).object()

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<!-- Painel de chegada, 1,30 x 2,42 m: título e os doze estandes, lidos de data/event.plan.json por shoot.mjs (?plan=). -->
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: Sora; src: url("../../../.work/fonts/Sora.ttf"); font-weight: 100 800; }
+  * { margin: 0; box-sizing: border-box; }
+  body { width: 1100px; height: 2048px; background: linear-gradient(168deg, #231a66 0%, #0e0b2c 34%, #07070f 70%); color: #fff; font-family: Sora; padding: 84px; }
+  h1 { font-weight: 700; font-size: 212px; line-height: .93; letter-spacing: -.06em; }
+  ol { list-style: none; padding: 0; margin-top: 64px; }
+  li { display: grid; grid-template-columns: 92px 1fr; align-items: center; height: 82px; border-top: 2px solid rgba(255,255,255,.13);
+       font-weight: 500; font-size: 43px; letter-spacing: -.025em; white-space: nowrap; }
+  li b { font-weight: 400; color: var(--c); }
+  img { position: absolute; left: 84px; bottom: 84px; width: 400px; }
+</style>
+<h1>Uni<br>por um<br>dia</h1><ol></ol>
+<img src="../../../assets/graphics/entrance-logo.png">
+<script>
+  for (const [n, name, accent] of JSON.parse(new URLSearchParams(location.search).get("plan"))) {
+    const li = document.createElement("li"), b = document.createElement("b");
+    li.style.setProperty("--c", accent); b.textContent = String(n).padStart(2, "0"); li.append(b, name);
+    document.querySelector("ol").append(li);
+  }
+  Promise.all([document.fonts.load("700 100px Sora"), document.querySelector("img").decode()]).then(() => document.body.dataset.ready = "1");
+</script>
+</html>

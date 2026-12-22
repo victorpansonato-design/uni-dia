@@ -1,0 +1,58 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  img { position: absolute; left: 0; top: 0; width: 1280px; }
+  .cover { position: absolute; left: 65px; top: 123px; width: 747px; height: 557px; background: #181921; }
+  .line { position: absolute; left: 109px; font: 400 42px/60px Inter; font-feature-settings: "calt" 0; white-space: pre; }
+  .pre { position: absolute; left: 812px; top: 130px; width: 468px; height: 550px; background: #26293d; }
+  .card { position: absolute; left: 58px; top: 21px; width: 351px; height: 467px; border-radius: 36px; background: #f2f4ff; }
+  .card > * { position: absolute; left: 50%; white-space: nowrap; font-family: Sora; }
+  .caret { position: absolute; width: 4px; height: 48px; background: #afc9ff; }
+</style>
+<body class="screen"><img src="../../../assets/event/s08/editor.png"><div class="cover"></div><div id="code"></div><div class="caret"></div>
+<div class="pre"><div class="card"><div id="icon" style="top:142px;font-size:75px;font-weight:550;color:#6366f1">&lt;/&gt;</div>
+<div id="name" style="top:231px;font-size:31px;font-weight:670;color:#171a33">Meu primeiro app</div>
+<div id="press" style="top:334px;width:243px;height:75px;border-radius:34px;background:#5452dd;overflow:hidden"><span id="wave" style="position:absolute;border-radius:50%;background:#fff"></span>
+<span id="word" style="position:absolute;left:50%;top:34px;transform:translate(-50%,-50%);font-size:33px;font-weight:550;color:#f5f6fb"></span></div></div></div>
+<svg id="hand" class="full" width="44" height="54" viewBox="0 0 22 27"><path d="M2 1v20l5.2-4.8 3.6 8.4 4-1.8-3.6-8H18.500z" fill="#fff" stroke="#12131f" stroke-width="1.6" stroke-linejoin="round"/></svg>
+<script src="lib.js"></script>
+<script>
+  // assets/event/s08/editor.png at work: the app is tried, then written again from the first line while it takes shape beside the code.
+  const S = 8, $ = q => document.querySelector(q)
+  const lines = [['// Meu primeiro app', '#87bf94'], ['const botao = document', '#84caff'], ['    .querySelector("button");', '#ffb894'], ['', '#fff'],
+    ['botao.onclick = () => {', '#c6a2ff'], ['    botao.textContent = "Olá!";', '#ffc991'], ['};', '#c6a2ff']]
+  const rows = lines.map(([text, color], i) => {
+    const row = document.createElement('div'); row.className = 'line'; row.style.top = 158 + i * 68 + 'px'; row.style.color = color
+    $('#code').append(row); return row
+  })
+  const total = lines.reduce((n, l) => n + l[0].trim().length, 0), START = 3.35, END = 7.2
+  const pop = (node, q, y = 0) => { node.style.opacity = clamp(q * 2); node.style.transform = `translate(-50%, calc(-50% + ${y}px)) scale(${mix(.7, 1, ease.out(q))})` }
+  function frame(t) {
+    const s = (t >= 1 ? 0 : t) * S
+    const wiped = span(s, 2.75, 3.15), typing = s >= START
+    // Human rhythm: the pace swells and rests, and still ends on time.
+    const q = span(s, START, END), pace = q + .018 * Math.sin(q * TAU * 5) * (q < 1 ? 1 : 0)
+    let left = typing ? Math.round(clamp(pace) * total) : total, caret = [0, 0]
+    rows.forEach((row, i) => {
+      const [text] = lines[i], pad = text.length - text.trimStart().length, n = Math.min(left, text.length - pad)
+      left -= n
+      row.textContent = n || !typing ? text.slice(0, pad + n) : ''
+      row.style.opacity = !typing ? 1 - span(wiped * 7, 6 - i, 7 - i) : 1
+      if (n > 0 || i === 0) caret = [i, row.getBoundingClientRect().width]
+    })
+    const mark = $('.caret'); mark.style.left = 112 + caret[1] + 'px'; mark.style.top = 164 + caret[0] * 68 + 'px'
+    mark.style.opacity = typing && s < END + .1 ? 1 : typing ? 1 - span(s, END + .1, END + .3) : wiped
+    const at = k => START + (END - START) * lines.slice(0, k).reduce((n, l) => n + l[0].trim().length, 0) / total
+    const away = 1 - ease.in(span(s, 2.75, 3.15)), show = k => typing ? span(s, at(k), at(k) + .55) : 1
+    const card = $('.card'), c = typing ? ease.out(show(1)) : away
+    card.style.opacity = clamp(c * 1.5); card.style.transform = `translateY(${(1 - c) * 46}px) scale(${mix(.92, 1, c)})`
+    pop($('#icon'), show(2)); pop($('#name'), show(3)); pop($('#press'), show(5))
+    // The hand arrives, clicks, and leaves.
+    const come = ease.soft(span(s, .35, 1.15)), go = ease.soft(span(s, 2.2, 2.9)), hit = Math.sin(Math.PI * span(s, 1.25, 1.5))
+    $('#hand').style.transform = `translate(${mix(mix(1290, 1088, come), 1290, go)}px, ${mix(mix(640, 492, come), 700, go)}px) scale(${1 - .14 * hit})`
+    if (s < 3) $('#press').style.transform += ` scale(${1 - .07 * hit})`
+    const w = ease.out(span(s, 1.35, 2)), wave = $('#wave').style
+    wave.left = 121 - 170 * w + 'px'; wave.top = 38 - 170 * w + 'px'; wave.width = wave.height = 340 * w + 'px'; wave.opacity = .45 * (1 - span(s, 1.35, 2.1))
+    $('#word').textContent = s > 1.4 && s < 3.2 ? 'Olá!' : 'Clique aqui'
+  }
+  serve(frame)
+</script></body></html>

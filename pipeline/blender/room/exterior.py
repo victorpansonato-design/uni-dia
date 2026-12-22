@@ -2,11 +2,11 @@
 import bpy
 
 from .context import ROOT
-from .lights import SKY
+from .lights import LIGHT
 
 
 def backdrop(ctx, name, file, strength):
-    """Emissive picture: carries the outdoor light into the bake and needs none itself."""
+    """Emissive picture at the brightness the eye sees. The light of day comes from the lamps of lights.py."""
     mat = bpy.data.materials.new(name)
     mat.use_backface_culling = True
     shader = mat.node_tree.nodes["Principled BSDF"]
@@ -30,6 +30,7 @@ def build(ctx):
     # Cut at the piers, so neighbours continue each other without two faces on the same plane.
     limits = {"J1": (None, -v["I"]), "J2": (-v["I"], -v["J"]), "J3": (-v["J"], None)}
     b = ctx.batch("Outside")
+    reach = ctx.d["window.skyReach"]
     for name, (z0, z1) in limits.items():
         p = planes[name]
         c, (w, h) = [k * kz for k in p["centerM"]], [k * kz for k in p["sizeM"]]
@@ -37,6 +38,17 @@ def build(ctx):
         z0, z1 = left if z0 is None else z0, right if z1 is None else z1
         u0, u1 = (left - z0) / w, (left - z1) / w
         y0, y1 = c[1] - h / 2, c[1] + h / 2
-        b.quad((x, y0, z0), (x, y0, z1), (x, y1, z1), (x, y1, z0), backdrop(ctx, f"outside-{name}", p["file"], SKY),
-               [(u0, 0), (u1, 0), (u1, 1), (u0, 1)])
+        picture = backdrop(ctx, f"outside-{name}", p["file"], LIGHT["backdrop"])
+        # Beyond its borders the picture continues mirrored, so oblique views through the first and last panes stay filled.
+        across = [(u0, u1)]
+        if name == "J1":
+            across.insert(0, (u0 - reach / w, u0))
+        if name == "J3":
+            across.append((u1, u1 + reach / w))
+        fold = lambda t: -t if t < 0 else 2 - t if t > 1 else t
+        for a, c in across:
+            for low, high in ((0, 1), (1, 1 + reach / h)):
+                b.quad((x, y0 + low * h, left - a * w), (x, y0 + low * h, left - c * w), (x, y0 + high * h, left - c * w),
+                       (x, y0 + high * h, left - a * w), picture,
+                       [(fold(a), fold(low)), (fold(c), fold(low)), (fold(c), fold(high)), (fold(a), fold(high))])
     ctx.add(b.object(), "exterior", "prop")

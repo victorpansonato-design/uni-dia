@@ -1,0 +1,4 @@
+[
+  {"nome": "Cérebro (lobos, giros, cerebelo e tronco)", "arquivo": "brain.npz", "origem": "BodyParts3D, https://dbarchive.biosciencedbc.jp/en/bodyparts3d/", "licenca": "CC BY 4.0", "credito": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International", "alteracoes": "peças unidas, malha refeita e reduzida, cores próprias"},
+  {"nome": "Sora e Inter", "origem": ".work/fonts", "licenca": "SIL OFL 1.1"}
+]

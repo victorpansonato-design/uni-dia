@@ -1,0 +1,33 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<body class="screen" style="background:linear-gradient(150deg,#3b1807,#0f0a0a 70%)">
+<h1 class="abs" style="left:64px;top:50px;font-size:80px">Tempo de reação</h1>
+<b class="abs" id="go" style="left:64px;top:250px;font-size:176px;color:#fdba74;transform-origin:0 60%">Toque!</b>
+<div class="abs" style="left:68px;top:470px;font-size:74px;font-weight:600">na luz laranja</div>
+<svg class="full" width="1280" height="720" viewBox="0 0 1280 720" fill="none"></svg>
+<script src="lib.js"></script>
+<script>
+  // assets/event/s05/screen.png in a round: ten pairs of lights, each answered by a touch, and a row of marks that fills up.
+  const P = [[0, 0], [1, -.35], [2, 0], [-.25, 1], [1, .75], [2.25, 1], [0, 2], [1, 1.85], [2, 2]].map(([x, y]) => [880 + x * 128, 250 + y * 150])
+  const rounds = [[2, 7], [4, 3], [0, 5], [7, 1], [8, 3], [2, 6], [4, 5], [1, 8], [0, 7], [5, 3]], N = rounds.length, S = 8
+  function frame(t) {
+    const s = (t >= 1 ? 0 : t) * S, beat = S / N, k = Math.floor(s / beat + 1e-6), q = clamp(s / beat - k)
+    // Each light is hit in turn (first at .45 of the beat, second at .72) and the next pair is already rising.
+    const glow = P.map(() => 0), ring = P.map(() => 0)
+    const hits = [.42, .66]
+    rounds[k].forEach((i, n) => { glow[i] = 1 - ease.out(span(q, hits[n], hits[n] + .16)); ring[i] = span(q, hits[n], hits[n] + .34) })
+    rounds[(k + 1) % N].forEach(i => { glow[i] = Math.max(glow[i], ease.out(span(q, .84, 1))) })
+    document.querySelector('svg').innerHTML = P.map(([x, y], i) => {
+      const g = glow[i], r = ring[i], shown = r > 0 && r < 1
+      return `<circle cx="${x}" cy="${y}" r="${50 - 4 * Math.sin(Math.PI * clamp(r * 2))}" fill="${blend('#2a1710', '#f97316', g)}" stroke="${blend('#7a4322', '#ffd7b0', g)}" stroke-width="6"/>
+        <circle cx="${x}" cy="${y}" r="66" stroke="#f97316" stroke-width="4" opacity="${.6 * g}"/>
+        ${shown ? `<circle cx="${x}" cy="${y}" r="${56 + 44 * ease.out(r)}" stroke="#ffd7b0" stroke-width="${7 * (1 - r)}" opacity="${1 - r}"/>` : ''}`
+    }).join('') + Array.from({ length: N }, (_, i) => {
+      const lit = ease.out(span(s, (i + .66) * beat, (i + .95) * beat)) * (1 - span(s, 7.86, 8)), here = smooth(span(s, 0, .5)) * (1 - span(s, 7.7, 8))
+      return `<rect x="${68 + i * 46}" y="622" width="34" height="12" rx="6" fill="${blend('#4a2412', '#f97316', lit)}" opacity="${here}"/>`
+    }).join('')
+    const kick = Math.exp(-q * 7) * (1 - Math.exp(-q * 40))
+    document.querySelector('#go').style.transform = `scale(${1 + .09 * kick})`
+    document.querySelector('#go').style.textShadow = `0 0 ${60 * kick}px rgba(249,115,22,${kick})`
+  }
+  serve(frame)
+</script></body></html>

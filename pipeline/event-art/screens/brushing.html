@@ -1,0 +1,41 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>.q{position:absolute;width:236px;height:118px;border-radius:22px;border:3px solid #1f6f6a;background:#0b2b2e;display:flex;flex-direction:column;justify-content:center;padding:0 26px;font-size:27px;font-weight:600}
+.q i{display:block;height:9px;border-radius:9px;background:#164a4a;margin-top:16px;overflow:hidden}.q i:after{content:"";display:block;height:100%;width:var(--v);background:#2dd4bf;border-radius:9px}</style>
+<body class="screen" style="background:linear-gradient(150deg,#0b3a3c,#071318 70%)">
+<h1 class="abs" style="left:64px;top:36px;font-size:88px">Desafio da escovação</h1>
+<svg class="full" width="1280" height="720" viewBox="0 0 1280 720" fill="none"><circle cx="1010" cy="370" r="196" stroke="#134e4a" stroke-width="30"/><circle id="ring" cx="1010" cy="370" r="196" stroke="#2dd4bf" stroke-width="30" stroke-linecap="round" stroke-dasharray="1231" transform="rotate(-90 1010 370)"/>
+<g stroke="#0b2b2e" stroke-width="4" id="t"></g></svg>
+<b class="abs" id="clock" style="left:814px;top:296px;width:392px;text-align:center;font-size:128px"></b>
+<div class="abs" style="left:764px;top:604px;width:492px;text-align:center;font-size:46px;font-weight:600;color:#9ff5e8">Continue escovando</div>
+<div class="q" id="right" style="left:64px;top:470px">Inferior direito<i></i></div><div class="q" id="left" style="left:322px;top:470px">Inferior esquerdo<i></i></div>
+<div class="q" style="left:64px;top:168px;--v:100%">Superior direito<i></i></div><div class="q" style="left:322px;top:168px;--v:100%">Superior esquerdo<i></i></div>
+<div class="abs" style="left:64px;top:618px;font-size:42px;font-weight:600;color:#ff9ccf">Rosa: placa que ficou</div>
+<script src="lib.js"></script>
+<script>
+  // assets/event/s04/screen.png in time lapse: from 1:19 to 2:00 the last quarter is brushed tooth by tooth, then the clock winds back.
+  const S = 8, NOW = 79, TURN = 90, END = 120, el = id => document.getElementById(id)
+  const teeth = [[372, 1], [384, -1]].flatMap(([y, f]) => Array.from({ length: 14 }, (_, n) => {
+    const w = [23, 20, 22, 24, 24, 32, 30], i = n - 7, k = i < 0 ? -i - 1 : i
+    let x = 311; for (let j = 0; j < k; j++) x += (i < 0 ? -1 : 1) * w[j]
+    if (i < 0) x -= w[k]
+    return { x: x + 1, y: f > 0 ? y - 34 - k * 2 : y + k * 2, w: w[k] - 2, upper: f > 0, left: i < 0, k }
+  }))
+  function frame(t) {
+    const s = (t >= 1 ? 0 : t) * S, v = mix(NOW, END, span(s, .4, 5.2) - ease.soft(span(s, 6.1, 7.7)))
+    el('ring').setAttribute('stroke-dashoffset', 1231 * (1 - v / 120))
+    el('clock').textContent = Math.floor(v / 60 + 1e-9) + ':' + String(Math.floor(v % 60 + 1e-6)).padStart(2, '0')
+    el('right').style.setProperty('--v', mix(72, 100, span(v, NOW, TURN)) + '%'); el('left').style.setProperty('--v', 100 * span(v, TURN, END) + '%')
+    const turn = smooth(span(v, TURN - 1, TURN + 1))
+    for (const [id, a] of [['right', 1 - turn], ['left', turn]]) {
+      const q = el(id).style; q.borderColor = blend('#1f6f6a', '#5eead4', a); q.background = blend('#0b2b2e', '#0f4a49', a); q.boxShadow = `0 0 34px rgba(45,212,191,${.4 * a})`
+    }
+    const shine = s > 5.2 && s < 6.2 ? span(s, 5.2, 6.1) : -1
+    el('t').innerHTML = teeth.map(o => {
+      const at = TURN + (o.k + .5) / 7 * (END - TURN), clean = o.upper || o.left ? 1 : smooth(span(v, at - 1.2, at + 1.2))
+      const glint = shine < 0 ? 0 : Math.exp(-(((o.x - mix(80, 540, shine)) / 45) ** 2)), base = o.upper ? '#f6fffd' : blend('#e25aa8', '#2dd4bf', clean)
+      const lift = o.upper || o.left ? 0 : 4 * Math.exp(-(((v - at) / 2) ** 2))
+      return `<rect x="${o.x}" y="${o.y + lift}" width="${o.w}" height="34" rx="7" fill="${base}"/>` + (glint > .02 && !o.upper ? `<rect x="${o.x}" y="${o.y}" width="${o.w}" height="34" rx="7" fill="#fff" opacity="${glint * .8}"/>` : '')
+    }).join('')
+  }
+  serve(frame)
+</script></body></html>

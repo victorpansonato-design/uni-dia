@@ -1,0 +1,9 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>body{background:radial-gradient(820px 900px at 830px 1000px,#0b6f86 0,#083a4c 48%,#050d14 100%)}
+h1{left:0;right:0;top:284px;text-align:center;font-size:122px}h1 span{color:#67e3f7}svg{position:absolute;inset:0}</style>
+<body class="wall"><svg width="1660" height="2048" id="s"></svg><h1>Escute. Observe. <span>Cuide.</span></h1>
+<script>const y=1010;let p=`M0 ${y}`;const beat=x=>` L${x} ${y} q18 -30 36 0 l22 0 l14 26 l26 -330 l30 420 l20 -116 l26 0 q30 -62 62 0`;
+for(const x of[20,300,1180,1440])p+=beat(x);p+=` L1660 ${y}`;
+let g="";for(let i=0;i<=20;i++)g+=`<path d="M${i*83} 560V1420M0 ${560+i*43}H1660" stroke="#5fd9ee" stroke-opacity=".07" stroke-width="2"/>`;
+document.getElementById("s").innerHTML=g+`<circle cx="830" cy="985" r="350" fill="none" stroke="#67e3f7" stroke-opacity=".30" stroke-width="3"/><circle cx="830" cy="985" r="410" fill="none" stroke="#67e3f7" stroke-opacity=".16" stroke-width="3"/><path d="${p}" fill="none" stroke="#22d3ee" stroke-opacity=".22" stroke-width="26" stroke-linejoin="round"/><path d="${p}" fill="none" stroke="#a5f3fc" stroke-width="7" stroke-linejoin="round"/>`;
+document.fonts.ready.then(()=>document.body.dataset.ready="1")</script></body></html>

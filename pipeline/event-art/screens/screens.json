@@ -1,0 +1,17 @@
+{
+  "telao": {"html": "telao.html", "page": [2048, 880], "size": [1408, 608], "seconds": 16, "maxKB": 2500, "twoPass": true},
+  "s11-ceo": {"html": "ceo.html", "page": [1280, 720], "size": [960, 540], "seconds": 8, "maxKB": 600, "crf": 21},
+  "s08-editor": {"html": "editor.html", "page": [1280, 720], "size": [960, 540], "seconds": 8, "maxKB": 600, "crf": 21},
+  "s02-ultrasound": {"html": "ultrasound.html", "page": [1280, 720], "size": [960, 540], "seconds": 8, "maxKB": 600, "crf": 21},
+  "s01-memory": {"html": "memory.html", "page": [1280, 720], "size": [960, 540], "seconds": 8, "maxKB": 600, "crf": 21},
+  "s05-main": {"html": "reaction.html", "page": [1280, 720], "size": [960, 540], "seconds": 8, "maxKB": 600, "crf": 21},
+  "s06-vu": {"html": "shout.html", "page": [200, 1280], "size": [150, 960], "seconds": 8, "maxKB": 600, "crf": 21, "cols": 6},
+  "s10-live": {"html": "live.html", "page": [1280, 320], "size": [960, 240], "seconds": 8, "maxKB": 600, "crf": 21},
+  "s01-video": {"html": "opening.html", "page": [1280, 720], "size": [960, 540], "seconds": 8, "maxKB": 600, "crf": 21, "query": {"title": "Centro de|Psicologia Aplicada", "mid": "#6d3fe0", "dark": "#24125c", "soft": "#c9b8ff", "illusion": "1", "type": "104", "left": "200"}},
+  "s02-video": {"html": "opening.html", "page": [1280, 720], "size": [960, 540], "seconds": 8, "maxKB": 600, "crf": 21, "query": {"title": "Hospital|Veterinário 24h", "mid": "#169a4c", "dark": "#073a22", "soft": "#a7f3c4", "type": "118", "reach": "900"}},
+  "s03-video": {"html": "opening.html", "page": [1280, 720], "size": [960, 540], "seconds": 8, "maxKB": 600, "crf": 21, "query": {"title": "Clínica|da Saúde", "mid": "#0891b2", "dark": "#083344", "soft": "#a5f0fc", "type": "132"}},
+  "s09-legal": {"html": "legal.html", "page": [1280, 720], "size": [960, 540], "seconds": 8, "maxKB": 600, "crf": 21},
+  "s06-main": {"html": "bridge.html", "page": [1280, 720], "size": [960, 540], "seconds": 8, "maxKB": 600, "crf": 21},
+  "s03-micro": {"html": "micro.html", "page": [1280, 720], "size": [960, 540], "seconds": 8, "maxKB": 600, "crf": 21},
+  "s04-main": {"html": "brushing.html", "page": [1280, 720], "size": [960, 540], "seconds": 8, "maxKB": 600, "crf": 21}
+}

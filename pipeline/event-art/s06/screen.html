@@ -1,0 +1,10 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<body class="screen" style="background:linear-gradient(150deg,#12304d,#080d15 70%)">
+<h1 class="abs" style="left:64px;top:40px;font-size:96px">Ponte de macarrão</h1>
+<svg viewBox="0 0 1280 720" fill="none"><g id="g" stroke-linecap="round"></g></svg>
+<div class="abs" style="left:64px;top:614px;font-size:44px;font-weight:600">Tração <span style="color:#38bdf8">━━</span></div><div class="abs" style="left:360px;top:614px;font-size:44px;font-weight:600">Compressão <span style="color:#fb7185">━━</span></div>
+<div class="abs" style="left:830px;top:606px;font-size:52px;font-weight:700;font-family:Sora;color:#facc15">Adicione carga</div>
+<script>let h="";const n=8,X=i=>140+i*125,B=470,T=i=>B-60-190*Math.sin(Math.PI*i/n);const l=(a,b,c,d,s,w)=>h+=`<path d="M${a} ${b}L${c} ${d}" stroke="${s}" stroke-width="${w}"/>`;
+const R="#fb7185",A="#38bdf8";for(let i=0;i<n;i++){l(X(i),B,X(i+1),B,A,11);if(i>0&&i<n-1)l(X(i),T(i),X(i+1),T(i+1),R,13);if(i>0&&i<n)l(X(i),B,X(i),T(i),A,6);if(i>0&&i<n/2)l(X(i),T(i),X(i+1),B,A,6);if(i>=n/2&&i<n-1)l(X(i),B,X(i+1),T(i+1),A,6)}
+l(X(0),B,X(1),T(1),R,13);l(X(n-1),T(n-1),X(n),B,R,13);for(let i=0;i<=n;i++)h+=`<circle cx="${X(i)}" cy="${B}" r="11" fill="#fff"/>`;h+=`<path d="M${X(4)} ${B+14}v74m-22-26l22 28 22-28" stroke="#facc15" stroke-width="10"/>`;h+=`<path d="M110 ${B+50}h60l-30-36zM${X(n)-30} ${B+50}h60l-30-36z" fill="#9fb6cc"/>`;document.querySelector("#g").innerHTML=h</script>
+</body></html>

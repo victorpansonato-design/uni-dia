@@ -1,0 +1,19 @@
+{
+  "note": "Planta da sala do evento. Metros, mesmo sistema de coordenadas da sala. O orquestrador é o único que edita.",
+  "stand": {"width": 2.05, "depth": 1.35, "height": 2.5, "headerLow": 2.15, "gap": 0.0},
+  "hall": {"ceilingGrid": 2.84, "aisle": [-5.45, -1.47], "screen": {"center": [-3.46, 1.62, -14.86], "size": [4.8, 2.06]}},
+  "stands": [
+    {"id": "s01", "number": 1, "name": "Psicologia", "side": "left", "start": -1.5, "accent": "#8b5cf6"},
+    {"id": "s02", "number": 2, "name": "Medicina Veterinária", "side": "left", "start": -3.55, "accent": "#22c55e"},
+    {"id": "s03", "number": 3, "name": "Saúde e Cuidado", "side": "left", "start": -5.6, "accent": "#06b6d4"},
+    {"id": "s04", "number": 4, "name": "Odontologia e Nutrição", "side": "left", "start": -7.65, "accent": "#2dd4bf"},
+    {"id": "s05", "number": 5, "name": "Movimento e Reabilitação", "side": "left", "start": -9.7, "accent": "#f97316"},
+    {"id": "s06", "number": 6, "name": "Engenharia e Arquitetura", "side": "left", "start": -11.75, "accent": "#facc15"},
+    {"id": "s07", "number": 7, "name": "Engenharia Elétrica e Automação", "side": "right", "start": -11.75, "accent": "#3b82f6"},
+    {"id": "s08", "number": 8, "name": "Tecnologia", "side": "right", "start": -9.7, "accent": "#6366f1"},
+    {"id": "s09", "number": 9, "name": "Direito e Sociedade", "side": "right", "start": -7.65, "accent": "#d4a017"},
+    {"id": "s10", "number": 10, "name": "Comunicação e Criatividade", "side": "right", "start": -5.6, "accent": "#ec4899"},
+    {"id": "s11", "number": 11, "name": "Negócios e Gestão", "side": "right", "start": -3.55, "accent": "#10b981"},
+    {"id": "s12", "number": 12, "name": "Educação", "side": "right", "start": -1.5, "accent": "#ef4444"}
+  ]
+}

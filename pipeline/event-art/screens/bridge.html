@@ -1,0 +1,37 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<body class="screen" style="background:linear-gradient(150deg,#12304d,#080d15 70%)">
+<h1 class="abs" style="left:64px;top:40px;font-size:96px">Ponte de macarrão</h1>
+<svg class="full" width="1280" height="720" viewBox="0 0 1280 720" fill="none"><g stroke-linecap="round"></g></svg>
+<div class="abs" style="left:64px;top:614px;font-size:44px;font-weight:600">Tração <span style="color:#38bdf8">━━</span></div><div class="abs" style="left:360px;top:614px;font-size:44px;font-weight:600">Compressão <span style="color:#fb7185">━━</span></div>
+<div class="abs" id="call" style="left:830px;top:606px;font-size:52px;font-weight:700;font-family:Sora;color:#facc15;transform-origin:50% 60%">Adicione carga</div>
+<script src="lib.js"></script>
+<script>
+  // assets/event/s06/screen.png under load: three pushes bend the deck (exaggerated), the bars answer, and the bridge springs back.
+  const n = 8, B = 470, S = 8, R = '#fb7185', A = '#38bdf8', arch = i => B - 60 - 190 * Math.sin(Math.PI * i / n)
+  const pushes = [[.5, .45], [2.7, .72], [4.9, 1]]
+  const load = s => pushes.reduce((v, [at, k]) => {
+    const q = s - at; if (q < 0) return v
+    return v + k * (q < 1.1 ? ease.out(q / 1.1) : Math.exp(-(q - 1.1) * 4.2) * Math.cos((q - 1.1) * 13) * (1 - smooth(span(q, 2, 2.9))))
+  }, 0)
+  function frame(t) {
+    const s = (t >= 1 ? 0 : t) * S, p = load(s), a = Math.abs(p)
+    const X = i => 140 + i * 125, sag = i => 34 * p * Math.sin(Math.PI * i / n) ** 1.4, D = i => B + (i > 0 && i < n ? sag(i) : 0), T = i => arch(i) + sag(i) * .85
+    let h = ''
+    const l = (x, y, u, v, c, w) => h += `<path d="M${x} ${y}L${u} ${v}" stroke="${blend(c, '#ffffff', .42 * clamp(a))}" stroke-width="${w * (1 + .3 * clamp(a))}"/>`
+    for (let i = 0; i < n; i++) {
+      l(X(i), D(i), X(i + 1), D(i + 1), A, 11)
+      if (i > 0 && i < n - 1) l(X(i), T(i), X(i + 1), T(i + 1), R, 13)
+      if (i > 0) l(X(i), D(i), X(i), T(i), A, 6)
+      if (i > 0 && i < n / 2) l(X(i), T(i), X(i + 1), D(i + 1), A, 6)
+      if (i >= n / 2 && i < n - 1) l(X(i), D(i), X(i + 1), T(i + 1), A, 6)
+    }
+    l(X(0), B, X(1), T(1), R, 13); l(X(n - 1), T(n - 1), X(n), B, R, 13)
+    for (let i = 0; i <= n; i++) h += `<circle cx="${X(i)}" cy="${D(i)}" r="11" fill="#fff"/>`
+    const y = D(4) + 14, k = 74 + 22 * clamp(p)
+    h += `<path d="M${X(4)} ${y}v${k}m-22-26l22 28 22-28" stroke="#facc15" stroke-width="${10 + 4 * clamp(p)}"/>`
+    h += `<path d="M110 ${B + 50}h60l-30-36zM${X(n) - 30} ${B + 50}h60l-30-36z" fill="#9fb6cc"/>`
+    document.querySelector('g').innerHTML = h
+    document.querySelector('#call').style.transform = `scale(${1 + .05 * clamp(p)})`
+  }
+  serve(frame)
+</script></body></html>

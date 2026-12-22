@@ -65,6 +65,7 @@ if __name__ == "__main__":
     parser.add_argument("--size", type=int, choices=[512, 1024, 2048])
     parser.add_argument("--samples", type=int)
     parser.add_argument("--scale", default=SCALE, help="Size of each atlas relative to --size")
+    parser.add_argument("--white", default="1,1,1", help="White balance gain of the baked light, r,g,b")
     parser.add_argument("--verify", action="store_true", help="Render fixture and run local web comparison")
     args = parser.parse_args()
     if bool(args.blend) != bool(args.probe) or (args.verify and args.blend):
@@ -85,7 +86,8 @@ if __name__ == "__main__":
             "--scale", args.scale)
     blender("export", work/"baked.blend")
     blender("probe", source, "--width", width, "--samples", probe_samples, "--center", *box["center"])
-    run("encode", [sys.executable, PIPE/"encode/maps.py", "--work", work, "--out", out, "--quality", quality])
+    run("encode", [sys.executable, PIPE/"encode/maps.py", "--work", work, "--out", out, "--quality", quality,
+                   "--white", args.white])
     shutil.copyfile(work/"room.glb", out/"room.glb")
     if args.verify:
         viewer = work/"viewer"

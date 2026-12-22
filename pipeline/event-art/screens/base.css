@@ -1,0 +1,8 @@
+@font-face { font-family: Sora; src: url("../../../.work/fonts/Sora.ttf"); font-weight: 100 800; }
+@font-face { font-family: Inter; src: url("../../../.work/fonts/Inter.ttf"); font-weight: 100 900; }
+* { margin: 0; box-sizing: border-box; }
+body { background: #000; overflow: hidden; color: #fff; font-family: Inter; }
+canvas, .full { position: absolute; left: 0; top: 0; }
+h1, h2, b { font-family: Sora; font-weight: 700; letter-spacing: -.035em; line-height: 1.02; }
+.abs { position: absolute; }
+body.screen { width: 1280px; height: 720px; }

@@ -136,7 +136,7 @@ def bake(atlas, objects, args):
         targets.append((nodes, old, node))
     # Blender stretches UVs by the aspect of each active image, so unwrap only after the square target is active.
     # Small parts fill the atlas with margins, so they get the least that bilinear filtering allows.
-    small = sum(len(obj.data.polygons) for obj in objects) > 5000
+    small = sum(len(obj.data.polygons) for obj in objects) > 1200
     prepare_uv(objects, size, args.padding or (2 if small else max(4, size // 256)))
     start = time.perf_counter()
     print('Start bake', flush=True)

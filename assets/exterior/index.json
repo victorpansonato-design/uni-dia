@@ -18,7 +18,7 @@
     "note": "Sugestão em luz linear antes da tela. Céu claro normalizado a 1, sem calibração fotométrica."
   },
   "method": "Plano comum de compromisso a 3.66 m da vidraça para manter continuidade entre vãos. Aproxima a cobertura próxima e limita a extrapolação. Carros e arcadas distantes não têm paralaxe própria. Coordenadas horizontais crescem rumo ao tijolo. Recortar por vão ou limitar os planos à área central, sem desenhar duas faces coplanares.",
-  "assumptions": "Contraste e ganho locais estimados. Margens altas, chão sob as cadeiras, juntas e trechos atrás do vinil reconstruídos. Encaixes locais para compensar profundidades diferentes. Piso, tela e adesivos internos não fazem parte do fundo.",
+  "assumptions": "Uma foto por região: p37 e p26 (J1), p39 (J2), p36 (J3), sem média entre fotos. Tela removida por canal em luz linear: o véu vem do ponto mais escuro da vizinhança e o ganho da nuvem ou parede mais clara; o nível absoluto é estimado. Suposição, por não aparecer em foto: tudo acima do trilho da persiana e abaixo da linha das carteiras (cor contínua, sem objeto), faixas atrás da travessa e do vinil (continuação do que se vê acima e abaixo), teto do carro escuro atrás do logotipo em J1, canto inferior esquerdo de J2, trecho atrás do pilar entre J2 e J3 e o fim direito de J3 (repetição do vizinho). Piso, tela e adesivos internos não fazem parte do fundo.",
   "planes": {
     "J1": {
       "file": "J1.png",
@@ -50,10 +50,6 @@
       "photos": [
         "p37",
         "p26",
-        "p01",
-        "p03",
-        "p04",
-        "p08",
         "p39"
       ],
       "confidence": "baixa",
@@ -87,9 +83,8 @@
       ],
       "estimated": true,
       "photos": [
+        "p26",
         "p39",
-        "p11",
-        "p04",
         "p36"
       ],
       "confidence": "baixa",
@@ -123,11 +118,10 @@
       ],
       "estimated": true,
       "photos": [
-        "p36",
         "p39",
-        "p11"
+        "p36"
       ],
-      "confidence": "baixa",
+      "confidence": "média",
       "marginM": 3.2298
     },
     "corridor": {

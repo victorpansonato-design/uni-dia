@@ -1,0 +1,12 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<body class="wall" style="background:radial-gradient(1200px 1000px at 48% 45%,#19456f 0,#0d2338 50%,#080c14 100%)">
+<svg viewBox="0 0 1660 2048" fill="none"><g id="g"></g>
+<g stroke="#facc15" stroke-width="4" opacity=".85"><path d="M1290 660V1390M1275 660h30M1275 1390h30"/></g></svg>
+<h1 class="abs" style="left:64px;top:326px;font-size:88px">Quanto peso<br>ela aguenta?</h1>
+<h1 class="abs" style="left:1190px;top:326px;font-size:88px">Teste<br>do grito</h1>
+<script>let h="";for(let i=0;i<=41;i++)h+=`<path d="M${i*41.5-10} 0V2048" stroke="#8ec5ff" stroke-width="${i%5?1:2}" opacity="${i%5?.10:.22}"/>`;for(let i=0;i<=50;i++)h+=`<path d="M0 ${i*41.5}H1660" stroke="#8ec5ff" stroke-width="${i%5?1:2}" opacity="${i%5?.10:.22}"/>`;
+// Elevation of a tower behind the model.
+const L="#bfe0ff";for(let f=0;f<20;f++){const y=1396-f*37;h+=`<path d="M980 ${y}H1240" stroke="${L}" stroke-width="3" opacity=".55"/>`;for(let c=0;c<=6;c++)h+=`<path d="M${980+c*43.3} ${y}v-37" stroke="${L}" stroke-width="1.6" opacity=".4"/>`}
+h+=`<path d="M940 1396H1270M980 1396V656H1240V1396M1110 656V590" stroke="${L}" stroke-width="5" opacity=".7"/>`;
+document.querySelector("#g").innerHTML=h</script>
+</body></html>

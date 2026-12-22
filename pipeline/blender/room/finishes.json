@@ -1,5 +1,5 @@
 {
-  "light": {"tubes": 90.0, "backdrop": 25.0, "world": 15.0, "sun": 15.0, "viewTransform": "AgX", "exposure": 0.0, "source": "one set for p23 p24 p26 p28 p36: tubes, backdrop and sky rendered apart and fitted together against the greys of the photos; radiance in units of 100 cd/m2; the bake uses these values"},
+  "light": {"tubes": 90.0, "backdrop": 1.6, "world": 15.0, "viewTransform": "Khronos PBR Neutral", "exposure": 0.0, "source": "radiance in units of 100 cd/m2. backdrop: the street as seen through the glass, p36; day: lamps outside bays J1 J2 J3; sun: irradiance on the cloth of J1 and J2 only, p28 p05", "day": [7, 7, 7], "dayColor": [1, 0.97, 0.92], "sun": 100, "sunAngle": 6.0, "sunColor": [1, 0.93, 0.82]},
   "tray": {"color": [214, 214, 209], "roughness": 0.45, "source": "p24 p36, white painted steel"},
   "tray-inside": {"color": [34, 33, 32], "roughness": 0.9, "source": "p36, slots and open caps"},
   "cable": {"color": [26, 26, 28], "roughness": 0.55, "source": "p39"},
@@ -12,10 +12,11 @@
   "track": {"color": [52, 52, 54], "roughness": 0.6, "source": "p01 p02"},
   "glass": {"color": [222, 235, 230], "roughness": 0.03, "alpha": 0.1, "two_sided": true, "source": "p01"},
   "vinyl-blue": {"color": [6, 14, 98], "roughness": 0.3, "two_sided": true, "source": "p02, assets/graphics colours"},
-  "shade": {"color": [188, 188, 189], "roughness": 0.55, "alpha": 0.95, "two_sided": true, "transmission": 0.15, "source": "p01 p25", "tile": [0.16, 0.16]},
-  "blind": {"color": [214, 208, 198], "roughness": 0.7, "alpha": 0.74, "two_sided": true, "transmission": 0.05, "source": "p36: the street stays sharp behind the cloth, so a fifth of the light crosses the weave straight (alpha times the opacity map) and only a veil is diffused", "tile": [0.16, 0.16]},
-  "olive": {"roughness": 0.6, "source": "inventory window-piers"},
+  "shade": {"color": [188, 188, 189], "roughness": 0.55, "alpha": 1.0, "two_sided": true, "transmission": 0.15, "source": "p01 p25", "tile": [0.16, 0.16]},
+  "blind": {"color": [214, 208, 198], "roughness": 0.7, "alpha": 0.74, "two_sided": true, "transmission": 0.035, "source": "p05 p28 p26, cloth of J1 and J2 in the sun: it glows above the white of the wall", "tile": [0.16, 0.16]},
+  "blind-rear": {"color": [214, 208, 198], "roughness": 0.7, "alpha": 0.7, "two_sided": true, "transmission": 0.0, "source": "p36, cloth of J3 under the canopy: dark veil, street clear behind it", "tile": [0.16, 0.16], "surface": "blind"},
+  "olive": {"roughness": 0.6, "source": "inventory window-piers; tint from p16, pier against the white wall: 0.14 of albedo, not the 0.24 of the texture", "tint": 0.6},
   "corridor-ceiling": {"color": [206, 200, 194], "roughness": 0.8, "source": "p01"},
   "corridor-floor": {"tile": [2.0, 2.0], "source": "pipeline/textures/surfaces/tiles.py, until assets/surfaces/index.json exists"},
-  "window-film": {"backlight": 1.2, "source": "p36 p37, bare film between the shades against a white wall near 1"}
+  "window-film": {"backlight": 0.5, "source": "p36: silhouette against the light behind the cloth, deep blue where bare"}
 }

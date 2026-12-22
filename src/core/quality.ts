@@ -1,46 +1,81 @@
 import type { WebGLRenderer } from 'three'
 
+const BUDGET = 1000 / 60
+const WINDOW = 20
+const MIN = 0.5
+const MAX_PIXELS = 4e6
+
+/** Holds 60 frames per second by changing how many pixels a moving frame has. The still image is always complete. */
 export class Quality {
   private intervals: number[] = []
-  private fast = 0
-  private slow = 0
-  private sampleCount = 0
   private sum = 0
-  private level: number
-  private maxLevel: number
+  private count = 0
+  private fast = 0
+  private hold = 0
+  private first?: number
+  private ceiling = 1
+  private patience = 0
+  private hdr: boolean
+  scale = 0.8
   frames = 0
 
-  constructor(private renderer: WebGLRenderer, private audit: boolean) {
+  constructor(private renderer: WebGLRenderer) {
     const { extensions } = renderer
-    const hdr = extensions.has('EXT_color_buffer_float') || extensions.has('EXT_color_buffer_half_float')
-    const compact = extensions.has('EXT_texture_compression_bptc') ||
-      (extensions.has('WEBGL_compressed_texture_astc') &&
-        renderer.getContext().getExtension('WEBGL_compressed_texture_astc')?.getSupportedProfiles().includes('hdr'))
-    this.maxLevel = hdr && (audit || compact) ? 2 : 0
-    this.level = this.maxLevel
+    this.hdr = extensions.has('EXT_color_buffer_float') || extensions.has('EXT_color_buffer_half_float')
   }
 
-  get high() { return this.level > 0 }
-  get ratio() { return this.audit ? 1 : Math.min(devicePixelRatio, 1 + this.level * 0.25) }
+  /** Floor reflection. It costs little and its absence shows, so speed never turns it off. */
+  get high() { return this.hdr }
 
-  record(ms: number) {
+  /** Device pixels per CSS pixel of the canvas, reached in full when the camera rests. */
+  ratio(width: number, height: number) {
+    return Math.min(devicePixelRatio, 2, Math.sqrt(MAX_PIXELS / (width * height)))
+  }
+
+  /** First guess from the warm-up, where CPU and GPU ran in series: `ms` at the present scale. */
+  start(ms: number) {
+    this.scale = Math.min(1, Math.max(MIN, this.scale * Math.sqrt(BUDGET / ms)))
+  }
+
+  record(ms: number, moving: boolean) {
     this.frames++
-    if (ms <= 0) return false
+    if (!moving || ms <= 0) {
+      this.sum = this.count = 0
+      return
+    }
     this.intervals.push(ms)
-    if (this.intervals.length > 180) this.intervals.shift()
-    if (this.audit) return false
+    if (this.intervals.length > 600) this.intervals.shift()
     this.sum += ms
-    if (++this.sampleCount < 30) return false
-    const mean = this.sum / this.sampleCount
-    this.sum = this.sampleCount = 0
-    this.slow = mean > 29 ? this.slow + 1 : 0
-    this.fast = mean < 19 ? this.fast + 1 : 0
-    const next = this.slow >= 2 ? Math.max(0, this.level - 1)
-      : this.fast >= 8 ? Math.min(this.maxLevel, this.level + 1) : this.level
-    if (next === this.level) return false
-    this.slow = this.fast = 0
-    this.level = next
-    return true
+    if (++this.count < WINDOW) return
+    const mean = this.sum / this.count
+    this.sum = this.count = 0
+    if (this.patience && !--this.patience) this.ceiling = 1
+    if (mean > BUDGET * 1.12) {
+      this.fast = 0
+      if (this.hold) {
+        this.hold--
+        return
+      }
+      this.first ??= mean
+      if (this.scale <= MIN && mean > this.first * 0.9) {
+        // Fewer pixels did not help, so something else holds the machine back. Give them back and wait.
+        this.scale = 0.75
+        this.hold = 30
+        this.first = undefined
+        return
+      }
+      // Do not climb straight back to a size that has just failed.
+      this.ceiling = Math.max(MIN, this.scale - 0.05)
+      this.patience = 40
+      this.scale = Math.max(MIN, this.scale * Math.max(0.75, Math.sqrt(BUDGET / mean)))
+    } else {
+      this.hold = 0
+      this.first = undefined
+      if (++this.fast >= 3 && this.scale < this.ceiling) {
+        this.scale = Math.min(this.ceiling, this.scale + 0.05)
+        this.fast = 0
+      }
+    }
   }
 
   stats() {
@@ -51,7 +86,7 @@ export class Quality {
       frames: this.frames, samples, frameMs: sorted.reduce((s, t) => s + t, 0) / samples || 0,
       p95Ms: sorted[Math.ceil(samples * 0.95) - 1] ?? 0,
       calls: render.calls, triangles: render.triangles, programs: programs?.length, ...memory,
-      dpr: this.ratio, planar: this.high,
+      scale: this.scale, planar: this.high,
     }
   }
 }

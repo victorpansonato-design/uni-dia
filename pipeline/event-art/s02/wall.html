@@ -1,0 +1,8 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>body{background:radial-gradient(1000px 900px at 620px 1080px,#0f5d33 0,#0a2f1e 48%,#060d0b 100%)}
+h1{left:92px;top:318px;font-size:128px}h1 span{color:#5fe39a}svg{position:absolute;inset:0}
+.l{position:absolute;left:96px;top:626px;display:grid;grid-template-columns:repeat(3,auto);gap:16px 44px;font:600 35px Sora;letter-spacing:-.02em}.l i{display:inline-block;width:26px;height:26px;border-radius:50%;margin-right:14px;vertical-align:-2px}</style>
+<body class="wall"><svg width="1660" height="2048" id="s"></svg><h1>Por dentro<br><span>de um cão.</span></h1>
+<div class="l"><div><i style="background:#e79a9b"></i>Pulmão</div><div><i style="background:#c22b34"></i>Coração</div><div><i style="background:#8f382e"></i>Fígado</div><div><i style="background:#e3b27a"></i>Estômago</div><div><i style="background:#8a3350"></i>Baço</div><div><i style="background:#e6a68f"></i>Intestino</div></div>
+<script>let h="";const cx=560,cy=700;for(let i=0;i<15;i++){const R=120+i*62,a=Math.PI*.17;h+=`<path d="M${cx-R*Math.cos(a)} ${cy+R*Math.sin(a)} A${R} ${R} 0 0 0 ${cx+R*Math.cos(a)} ${cy+R*Math.sin(a)}" fill="none" stroke="#4ade80" stroke-width="${i%3?2:5}" stroke-opacity="${.55-i*.032}"/>`}
+document.getElementById("s").innerHTML=h;document.fonts.ready.then(()=>document.body.dataset.ready="1")</script></body></html>

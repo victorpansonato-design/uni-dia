@@ -1,0 +1,14 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>.q{position:absolute;width:236px;height:118px;border-radius:22px;border:3px solid #1f6f6a;background:#0b2b2e;display:flex;flex-direction:column;justify-content:center;padding:0 26px;font-size:27px;font-weight:600}
+.q i{display:block;height:9px;border-radius:9px;background:#164a4a;margin-top:16px;overflow:hidden}.q i:after{content:"";display:block;height:100%;width:var(--v);background:#2dd4bf;border-radius:9px}.on{border-color:#5eead4;background:#0f4a49;box-shadow:0 0 34px #2dd4bf66}</style>
+<body class="screen" style="background:linear-gradient(150deg,#0b3a3c,#071318 70%)">
+<h1 class="abs" style="left:64px;top:36px;font-size:88px">Desafio da escovação</h1>
+<svg viewBox="0 0 1280 720" fill="none"><circle cx="1010" cy="370" r="196" stroke="#134e4a" stroke-width="30"/><circle cx="1010" cy="370" r="196" stroke="#2dd4bf" stroke-width="30" stroke-linecap="round" stroke-dasharray="1231" stroke-dashoffset="420" transform="rotate(-90 1010 370)"/>
+<g stroke="#0b2b2e" stroke-width="4" id="t"></g></svg>
+<b class="abs" style="left:814px;top:296px;width:392px;text-align:center;font-size:128px">1:19</b>
+<div class="abs" style="left:764px;top:604px;width:492px;text-align:center;font-size:46px;font-weight:600;color:#9ff5e8">Continue escovando</div>
+<div class="q on" style="left:64px;top:470px;--v:72%">Inferior direito<i></i></div><div class="q" style="left:322px;top:470px;--v:0%">Inferior esquerdo<i></i></div>
+<div class="q" style="left:64px;top:168px;--v:100%">Superior direito<i></i></div><div class="q" style="left:322px;top:168px;--v:100%">Superior esquerdo<i></i></div>
+<script>let h="";for(const [y,f] of [[372,1],[384,-1]])for(let i=-7;i<7;i++){const w=[23,20,22,24,24,32,30],k=i<0?-i-1:i;let x=311;for(let j=0;j<k;j++)x+=(i<0?-1:1)*w[j];if(i<0)x-=w[k];const l=34+k*0;const s=(f<0&&i<0);h+=`<rect x="${x+1}" y="${f>0?y-l-k*2:y+k*2}" width="${w[k]-2}" height="${l}" rx="7" fill="${s?'#2dd4bf':(f<0?'#e25aa8':'#f6fffd')}"/>`}document.querySelector("#t").innerHTML=h</script>
+<div class="abs" style="left:64px;top:618px;font-size:42px;font-weight:600;color:#ff9ccf">Rosa: placa que ficou</div>
+</body></html>

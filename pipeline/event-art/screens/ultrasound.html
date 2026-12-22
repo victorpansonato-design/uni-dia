@@ -1,0 +1,42 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<body class="screen"><canvas width="1280" height="720"></canvas>
+<script src="lib.js"></script>
+<script>
+  // assets/event/s02/ultrasound.png alive: the beam sweeps the sector and each direction shows the tissue as it was when last touched.
+  // The tissue breathes, the vessel pulses. Geometry is that of s02/ultrasound.py.
+  const W = 1280, H = 720, CX = 560, CY = -62, SC = 745, HALF = 33 * Math.PI / 180, NEAR = .16
+  const S = 8, SWEEPS = 4, g = document.querySelector('canvas').getContext('2d', { willReadFrequently: true })
+  const art = new Image(); art.src = '../../../assets/event/s02/ultrasound.png'
+  let source, out, cells = []
+  function prepare() {
+    g.drawImage(art, 0, 0, W, H); source = g.getImageData(0, 0, W, H).data; out = g.getImageData(0, 0, W, H)
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const dx = (x - CX) / SC, dy = (y - CY) / SC, r = Math.hypot(dx, dy), a = Math.atan2(dx, dy)
+      if (Math.abs(a) >= HALF || r <= NEAR || r >= 1) continue
+      const edge = Math.min(1, (HALF - Math.abs(a)) / .05, (r - NEAR) / .06, (1 - r) / .05)
+      const vx = x - 783, vy = y - 407, vd = Math.hypot(vx, vy)
+      cells.push(x, y, a / (2 * HALF) + .5, edge * smooth(clamp((r - NEAR) / .35)), vd > 1 ? vx / vd * Math.exp(-(((vd - 44) / 26) ** 2)) : 0,
+        vd > 1 ? vy / vd * Math.exp(-(((vd - 44) / 26) ** 2)) : 0)
+    }
+    cells = new Float32Array(cells)
+  }
+  const breath = s => .5 - .5 * Math.cos(s * TAU / 4), beat = s => { const q = (s * 1.25) % 1; return Math.exp(-(((q - .25) / .11) ** 2)) - .3 * Math.exp(-(((q - .52) / .12) ** 2)) }
+  function frame(t) {
+    const s = (t >= 1 ? 0 : t) * S, period = S / SWEEPS, now = s / period, head = now % 1, data = out.data
+    const steps = 256, up = new Float32Array(steps + 1), side = new Float32Array(steps + 1), pulse = new Float32Array(steps + 1), light = new Float32Array(steps + 1)
+    for (let i = 0; i <= steps; i++) {
+      const u = i / steps, age = (head - u + 1) % 1, seen = ((now - age) * period % S + S) % S
+      up[i] = 13 * breath(seen); side[i] = 5 * Math.sin(seen * TAU / 4) ; pulse[i] = 7 * beat(seen)
+      const rim = Math.min(1, head / .04, (1 - head) / .04)
+      light[i] = 1 + rim * (.55 * Math.exp(-age * 16) + 2.2 * Math.exp(-((age * 190) ** 2))) - .10 * rim * smooth(clamp((age - .6) / .4))
+    }
+    for (let k = 0; k < cells.length; k += 6) {
+      const x = cells[k], y = cells[k + 1], i = Math.round(cells[k + 2] * steps), e = cells[k + 3]
+      const px = clamp(x - e * side[i] - cells[k + 4] * pulse[i], 0, W - 2), py = clamp(y - e * up[i] - cells[k + 5] * pulse[i], 0, H - 2)
+      const x0 = px | 0, y0 = py | 0, fx = px - x0, fy = py - y0, p = (y0 * W + x0) * 4, q = (y * W + x) * 4
+      for (let c = 0; c < 3; c++) data[q + c] = light[i] * ((source[p + c] * (1 - fx) + source[p + 4 + c] * fx) * (1 - fy) + (source[p + W * 4 + c] * (1 - fx) + source[p + W * 4 + 4 + c] * fx) * fy)
+    }
+    g.putImageData(out, 0, 0)
+  }
+  serve(t => { if (!source) prepare(); frame(t) }, art.decode())
+</script></body></html>

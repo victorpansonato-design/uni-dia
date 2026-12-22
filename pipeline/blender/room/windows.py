@@ -22,7 +22,7 @@ def build(ctx):
     high = ctx.ceiling(-W, -piers[1][1], False) - m["windowBeamHeight"]
     low = min(high, ctx.ceiling(-W, -L, True) - d["window.lowBand"])
     tops = [high, high, low]
-    b, foot = ctx.shared("Trim", "shell", "wall", "shell"), d["skirting.depth"]
+    b, foot = ctx.shared("Trim", "shell", "wall", "joinery"), d["skirting.depth"]
     b.span((deep, high, -beam), (face, ctx.ceiling(-W, 0) + bevel, 0), olive, bevel, skip="+y-x+z-z")
     b.span((deep, low, -L), (face, ctx.ceiling(-W, -beam, True) + bevel, -beam), olive, bevel, skip="+y-x+z-z")
     for near, far in piers:
@@ -112,11 +112,15 @@ def shades(ctx, bays, tops, white, alu):
             for group in marks["shadeGaps"]]
     print("shade gaps", " ".join(f"{g:.2f}" for g in gaps))
     cuts = [[gaps[0]], gaps[1:3], [gaps[3]]]
-    f, h, cloth = ctx.shared("Shades", "windows", "blind", "shades"), joinery(ctx), ctx.finish_of("blind")
+    h = joinery(ctx)
+    # The sun reaches the cloth of the first two bays; a canopy shades the last one (p05, p28 against p36).
+    # Cycles links lights by object, so the last bay is its own object.
+    sunny = ctx.shared("Shades", "windows", "blind", "shades"), ctx.finish_of("blind")
+    shaded = ctx.shared("ShadesRear", "windows", "blind", "shades"), ctx.finish_of("blind-rear")
     side = d["chain.side"] * 2
     count, wave = 0, d["window.wave"]
     drop = d["chain.drop"] * 1.2
-    for (near, far), inner, top in zip(bays, cuts, tops):
+    for (near, far), inner, top, (f, cloth) in zip(bays, cuts, tops, (sunny, sunny, shaded)):
         y = top - r * 1.2
         ends = [-near - side] + inner + [-far + side]
         for i in range(len(ends) - 1):

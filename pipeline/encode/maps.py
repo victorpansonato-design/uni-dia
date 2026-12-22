@@ -156,8 +156,8 @@ def encode(path, out, quality):
     return levels
 
 
-def atlas_files(work, out, atlas, quality):
-    rgb = read(work / f'{atlas}.exr')
+def atlas_files(work, out, atlas, quality, gain):
+    rgb = read(work / f'{atlas}.exr') * gain
     labels, count = ndimage.label(np.load(work / f'{atlas}.mask.npy'), structure=np.ones((3, 3)))
     print(f"{atlas}: {count} charts, max {rgb.max():.3f}", flush=True)
     rgb = denoise(rgb, labels, work)
@@ -181,16 +181,18 @@ def main():
     parser.add_argument("--work", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--quality", type=int, default=1)
+    parser.add_argument("--white", default="1,1,1", help="Camera white balance: gain of the baked light per channel")
     args = parser.parse_args()
     work, out = args.work, args.out
+    gain = np.array([float(v) for v in args.white.split(',')], np.float32)
     out.mkdir(parents=True, exist_ok=True)
     ids = json.loads((work / 'atlases.json').read_text())
-    maps = [atlas_files(work, out, key, args.quality) for key in ids]
+    maps = [atlas_files(work, out, key, args.quality, gain) for key in ids]
     probe = json.loads((work / 'probe.json').read_text())
     probe['url'] = 'probe.ktx2'
     # A three.js equirectangular map uses v=1 for the zenith. KTX2 has
     # flipY=false, so store the south pole first (opposite to glTF UVs).
-    dds(work/'probe.dds', read(work/'probe.exr')[::-1])
+    dds(work/'probe.dds', read(work/'probe.exr')[::-1] * gain)
     encode(work/'probe.dds', out/probe['url'], args.quality)
     manifest = dict(version=1, model='room.glb', lightmaps=maps, probe=probe, exposure=1.)
     (out/'manifest.json').write_text(json.dumps(manifest, indent=2))

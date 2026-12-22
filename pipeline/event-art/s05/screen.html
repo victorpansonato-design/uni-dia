@@ -1,0 +1,10 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>.b{position:absolute;bottom:92px;width:64px;border-radius:12px;background:#4a2412}.b.n{background:#f97316;box-shadow:0 0 40px #f9731688}</style>
+<body class="screen" style="background:linear-gradient(150deg,#3b1807,#0f0a0a 70%)">
+<h1 class="abs" style="left:64px;top:50px;font-size:80px">Tempo de reação</h1>
+<b class="abs" style="left:64px;top:250px;font-size:176px;color:#fdba74">Toque!</b>
+<div class="abs" style="left:68px;top:470px;font-size:74px;font-weight:600">na luz laranja</div>
+
+<svg viewBox="0 0 1280 720" fill="none"><g id="p"></g></svg>
+<script>let h="";const on=[2,7];const P=[[0,0],[1,-.35],[2,0],[-.25,1],[1,.75],[2.25,1],[0,2],[1,1.85],[2,2]];P.forEach(([x,y],i)=>{const X=880+x*128,Y=250+y*150,o=on.includes(i);h+=`<circle cx="${X}" cy="${Y}" r="50" fill="${o?'#f97316':'#2a1710'}" stroke="${o?'#ffd7b0':'#7a4322'}" stroke-width="6"/>`+(o?`<circle cx="${X}" cy="${Y}" r="66" stroke="#f97316" stroke-width="4" opacity=".6"/>`:'')});document.querySelector("#p").innerHTML=h</script>
+</body></html>

@@ -32,6 +32,8 @@
   "shade.clearance": [0.0323, "photo p11 p28"],
   "chain.bead": [0.0045, "product, 4.5 mm bead chain"],
   "chain.drop": [1.6149, "photo p25 p38"],
+  "window.skyReach": [4.0, "assumption: how far the picture of the street continues, mirrored, past its borders"],
+  "window.dayGap": [0.2, "assumption: lamp of the day outside the glass, unseen"],
   "window.glassOffset": [0.2153, "parallax between p04, p26 and p37"],
   "window.shadeOffset": [0.0323, "photo p24 p36"],
   "window.jamb": [0.0969, "photo p11 p18"],

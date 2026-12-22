@@ -1,0 +1,59 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  h1, h1 small { display: flex; flex-direction: column; }
+  h1 { position: absolute; left: 76px; bottom: 84px; letter-spacing: -.045em; line-height: .98; }
+  h1 small { font: 500 32px Inter; letter-spacing: 0; margin-bottom: 24px; }
+  h1 span, h1 small i { display: block; font-style: normal; } h1 u { display: block; text-decoration: none; overflow: hidden; padding: .1em .1em .24em; margin: -.1em -.1em -.24em; }
+  .p { position: absolute; right: 120px; top: 120px; width: 250px; height: 250px; border-radius: 50%; border: 5px solid #fff; display: grid; place-items: center; }
+  .p:after { content: ""; border-left: 78px solid #fff; border-top: 48px solid transparent; border-bottom: 48px solid transparent; margin-left: 22px; }
+</style>
+<body class="screen"><canvas width="1280" height="720"></canvas><div class="p"></div><h1></h1>
+<script src="lib.js"></script>
+<script>
+  // Opening card of a film of the institution: the title only, as in assets/event/<stand>/video.png.
+  const q = new URLSearchParams(location.search), [mid, dark, soft, size] = ['mid', 'dark', 'soft', 'type'].map(k => q.get(k)), illusion = q.get('illusion')
+  const h1 = document.querySelector('h1'), S = 8, g = document.querySelector('canvas').getContext('2d'), play = document.querySelector('.p')
+  h1.style.fontSize = size + 'px'
+  if (q.get('left')) h1.style.left = q.get('left') + 'px'
+  const reach = +(q.get("reach") ?? 1125)                   // radius of the light in the art, in page pixels
+  h1.innerHTML = `<small><u><i>Anchieta apresenta</i></u></small>` + q.get('title').split('|').map(l => `<u><span>${l}</span></u>`).join('')
+  h1.querySelector('small').style.color = soft
+  const rows = [...h1.querySelectorAll('i, u > span')]
+  function backdrop(s) {
+    const a = s * TAU / S, x = 1280 * .78 - 70 * Math.sin(a), y = 720 * .4 + 34 * Math.sin(2 * a), k = 1 + .10 * Math.sin(a) ** 2
+    g.globalAlpha = 1; g.fillStyle = '#05060c'; g.fillRect(0, 0, 1280, 720)
+    g.save(); g.translate(x, y); g.scale(reach * k, reach * 7 / 9 * k)
+    const f = g.createRadialGradient(0, 0, 0, 0, 0, 1); f.addColorStop(0, mid); f.addColorStop(.55, dark); f.addColorStop(1, '#05060c')
+    g.fillStyle = f; g.fillRect(-3, -3, 6, 6); g.restore()
+  }
+  /** Rings of tilted tiles: perfect circles that the eye reads as a spiral. They turn in opposite directions. */
+  function rings(s, shown) {
+    if (shown <= 0) return
+    for (let r = 0; r < 9; r++) {
+      const radius = 165 + r * 54, n = 24 + r * 6, tile = radius * TAU / n * .52, turn = (r % 2 ? -1 : 1) * TAU / n * 2 * s / S * 2
+      for (let i = 0; i < n; i++) {
+        g.save(); g.translate(1035, 245); g.rotate(i / n * TAU + turn); g.translate(radius, 0); g.rotate(.26)
+        g.globalAlpha = shown * .62 * (1 - r / 11); g.strokeStyle = i % 2 ? '#ffffff' : '#0b0424'; g.lineWidth = 5; g.strokeRect(-tile / 2, -tile / 2, tile, tile); g.restore()
+      }
+    }
+  }
+  function frame(t) {
+    const s = (t >= 1 ? 0 : t) * S
+    backdrop(s)
+    if (illusion) rings(s, smooth(span(s, .3, 1.7)) * (1 - smooth(span(s, 6.4, 7.7))))
+    else for (let i = 0; i < 3; i++) {                        // calm waves leave the button
+      const w = ((s / S * 2 + i / 3) % 1), alive = smooth(span(s, 0, 1)) * (1 - smooth(span(s, 7, 8)))
+      g.globalAlpha = alive * .5 * (1 - w) ** 2 * smooth(span(w, 0, .12)); g.strokeStyle = soft; g.lineWidth = 3
+      g.beginPath(); g.arc(1035, 245, 125 + 330 * ease.soft(w) ** .8, 0, TAU); g.stroke()
+    }
+    // Progress around the button, then the title leaves and comes back line by line.
+    const run = ease.soft(span(s, .5, 4.6)), fade = 1 - span(s, 4.7, 5.2)
+    if (run > 0 && fade > 0) { g.globalAlpha = fade; g.strokeStyle = soft; g.lineWidth = 9; g.lineCap = 'round'; g.beginPath(); g.arc(1035, 245, 142, -TAU / 4, -TAU / 4 + TAU * run); g.stroke() }
+    play.style.transform = `scale(${1 + .05 * Math.sin(Math.PI * span(s, 4.4, 5.0))})`
+    rows.forEach((row, i) => {
+      const out = ease.in(span(s, 4.7 + i * .09, 5.25 + i * .09)), back = ease.out(span(s, 5.75 + i * .13, 6.75 + i * .13))
+      row.style.transform = `translateY(${s < 5.6 ? -125 * out : 125 * (1 - back)}%)`
+    })
+  }
+  serve(frame)
+</script></body></html>

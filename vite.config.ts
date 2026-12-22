@@ -11,6 +11,8 @@ function optionalRoom(server: { middlewares: Connect.Server }, root: string) {
 
 export default defineConfig({
   base: './',
+  // Thousands of working files change all the time and would keep the watcher busy.
+  server: { watch: { ignored: ['**/.work/**', '**/tools/**', '**/reference/**', '**/uni-dia/assets/**', '**/pipeline/**'] } },
   plugins: [{
     name: 'optional-room',
     configureServer(server) { optionalRoom(server, server.config.publicDir) },

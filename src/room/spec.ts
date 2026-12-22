@@ -6,14 +6,20 @@ function point(pair: number[]): Point {
   if (pair.length !== 2) throw new Error('Expected [x,z]')
   return [pair[0], pair[1]]
 }
-const { area, obstacles, start, eyeHeight } = spec.nav
-export const nav = {
-  eyeHeight,
-  area: area.map(point),
-  obstacles: obstacles.map(({ min, max, id }) => ({
-    min: point(min), max: point(max), id,
-  } satisfies Bounds & { id: string })),
-  start: { position: point(start.position), lookAt: start.lookAt as [number, number, number] },
+/** What a folder may bring in nav.json, with the shape of `nav` in data/room.spec.json. */
+export type RawNav = typeof spec.nav
+function parse({ area, obstacles, start, eyeHeight }: RawNav) {
+  return {
+    eyeHeight,
+    area: area.map(point),
+    obstacles: obstacles.map(({ min, max, id }) => ({
+      min: point(min), max: point(max), id,
+    } satisfies Bounds & { id: string })),
+    start: { position: point(start.position), lookAt: start.lookAt as [number, number, number] },
+  }
 }
+export const nav = parse(spec.nav)
+/** Replace the navigation. Call before creating the viewer. */
+export function setNav(raw: RawNav) { Object.assign(nav, parse(raw)) }
 export const far = 2 * Math.hypot(room.length, room.width, room.height)
 export const near = nav.eyeHeight / 40

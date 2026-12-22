@@ -1,0 +1,28 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>body{background:radial-gradient(900px 900px at 830px 960px,#3a1d86 0,#1a0f45 45%,#0a0819 100%)}
+h1{left:0;right:0;top:318px;text-align:center;font-size:122px}
+h1 span{color:#b79bff}
+svg{position:absolute;inset:0}
+.q{position:absolute;width:400px;text-align:center;font-size:46px;font-weight:600;letter-spacing:-.02em;line-height:1.12}
+</style><body class="wall"><svg width="1660" height="2048" id="s"></svg>
+<h1>Seus olhos veem.<br><span>Seu cérebro decide.</span></h1>
+<div class="q" style="left:30px;top:992px">Qual círculo roxo<br>é maior?</div>
+<div class="q" style="left:1240px;top:992px">As linhas estão<br>tortas?</div>
+<script>
+const s=document.getElementById("s");let h="";
+const cx=830,cy=990;
+// halo of peripheral-drift wedges behind the brain
+const rings=[[392,330],[322,268],[262,216]];
+rings.forEach(([R,r],k)=>{const n=[48,40,32][k],c=["#ffffff","#a78bfa","#12092e","#5b34c4"];
+ for(let i=0;i<n*4;i++){const o=(k%2?-1:1),w=[.18,.32,.18,.32],q=i%4,base=Math.floor(i/4)+w.slice(0,q).reduce((a,b)=>a+b,0);
+  const a0=o*base/n*2*Math.PI,a1=o*(base+w[q])/n*2*Math.PI,P=(rr,a)=>`${cx+rr*Math.cos(a)} ${cy+rr*Math.sin(a)}`,f=o>0?1:0;
+  h+=`<path d="M${P(r,a0)} L${P(R,a0)} A${R} ${R} 0 0 ${f} ${P(R,a1)} L${P(r,a1)} A${r} ${r} 0 0 ${1-f} ${P(r,a0)}Z" fill="${c[q]}"/>`}});
+h+=`<radialGradient id="g"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".9"/><stop offset="1" stop-color="#2a1470" stop-opacity=".0"/></radialGradient><circle cx="${cx}" cy="${cy}" r="210" fill="url(#g)"/>`;
+// Ebbinghaus: both centres have the same radius
+const E=(x,y,n,R,r)=>{for(let i=0;i<n;i++){const a=i/n*2*Math.PI;h+=`<circle cx="${x+R*Math.cos(a)}" cy="${y+R*Math.sin(a)}" r="${r}" fill="#e9e3ff"/>`}h+=`<circle cx="${x}" cy="${y}" r="28" fill="#8b5cf6"/>`};
+E(140,822,6,80,36);E(338,822,8,47,11);
+// café wall
+const x0=1262,y0=690,w=356,b=47.5,H=40;h+=`<clipPath id="k"><rect x="${x0}" y="${y0}" width="${w}" height="${H*7}"/></clipPath><g clip-path="url(#k)"><rect x="${x0}" y="${y0}" width="${w}" height="${H*7}" fill="#8b7bb8"/>`;
+[0,.25,.5,.25,0,.25,.5].forEach((d,r)=>{for(let i=-1;i<6;i++){h+=`<rect x="${x0+(i*2+d*2)*b-10}" y="${y0+r*H+1.6}" width="${b}" height="${H-3.2}" fill="#0b0720"/><rect x="${x0+(i*2+1+d*2)*b-10}" y="${y0+r*H+1.6}" width="${b}" height="${H-3.2}" fill="#fff"/>`}});h+="</g>";
+s.innerHTML=h;document.fonts.ready.then(()=>document.body.dataset.ready="1");
+</script></body></html>

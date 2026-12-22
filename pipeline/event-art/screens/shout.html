@@ -1,0 +1,26 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<body style="width:200px;height:1280px;background:#050608"><script src="lib.js"></script>
+<script>
+  // assets/event/s06/vu.png listening: murmur, a breath, the shout into the red, and the held peak coming down.
+  const bars = Array.from({ length: 24 }, (_, i) => {
+    const b = document.createElement('div'); b.className = 'abs'
+    b.style.cssText = `left:22px;width:156px;height:38px;bottom:${22 + i * 52}px;border-radius:9px;background:${i < 12 ? '#22e06a' : i < 19 ? '#facc15' : '#ff3b30'}`
+    document.body.append(b); return b
+  })
+  const S = 8, keys = [[0, 17], [.5, 12], [1.1, 6], [1.9, 9], [2.6, 5], [3.3, 4], [3.75, 19], [4.1, 22.5], [4.7, 21.5], [5.2, 24], [5.8, 21], [6.5, 14.5], [7.2, 18.5], [8, 17]]
+  const level = s => {
+    const i = Math.max(0, keys.findIndex(k => k[0] > s) - 1), [a, x] = keys[i], [b, y] = keys[i + 1] ?? [8.1, 17]
+    const calm = smooth(span(s, 0, .4)) * (1 - smooth(span(s, 7.5, 8)))
+    return mix(x, y, ease.soft(span(s, a, b))) + calm * (.8 * Math.sin(s * 23) + .6 * Math.sin(s * 37 + 1))
+  }
+  const peak = s => { let p = 0; for (let u = Math.max(0, s - 2.6); u <= s; u += 1 / 48) p = Math.max(p, level(u) - 14 * Math.max(0, s - u - .9) ** 2); return p }
+  function frame(t) {
+    const s = (t >= 1 ? 0 : t) * S, v = level(s), hold = Math.min(23, Math.round(peak(s)) - 1), mark = smooth(span(s, .3, .8)) * (1 - smooth(span(s, 7.2, 7.8)))
+    bars.forEach((b, i) => {
+      const on = clamp(v - i), top = i === hold && hold > v ? mark : 0
+      b.style.opacity = mix(.13, 1, Math.max(on, top))
+      b.style.boxShadow = on > .5 && v > 19.5 && i >= 19 ? '0 0 34px #ff3b30' : 'none'
+    })
+  }
+  serve(frame)
+</script></body></html>

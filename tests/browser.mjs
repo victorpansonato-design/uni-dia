@@ -6,7 +6,8 @@ import spec from '../data/room.spec.json' with { type: 'json' }
 
 const folder = '.work/realtime'
 await mkdir(folder, { recursive: true })
-const server = await preview({ preview: { host: '127.0.0.1', port: 5231 } })
+// DIST lets a worker test its own build without touching dist/.
+const server = await preview({ build: { outDir: process.env.DIST || 'dist' }, preview: { host: '127.0.0.1', port: 5231 } })
 let browser
 try {
   browser = await chromium.launch({
@@ -22,20 +23,34 @@ try {
     if (msg.type() === 'error') errors.push(msg.text())
     if (['warning', 'error'].includes(msg.type())) console.log(msg.type(), msg.text())
   })
+  const capture = name => page.screenshot({ path: folder + '/' + name + '.png' })
   const url = server.resolvedUrls.local[0]
-  await page.goto(url + '?audit=1')
-  await page.waitForFunction(() => window.__sala?.ready)
+  // The bar only moves forward, reaches 100 before anything is shown, and leaves no trace.
+  await page.addInitScript(() => {
+    window.__bar = []
+    new MutationObserver(() => {
+      const value = document.getElementById('loading')?.getAttribute('aria-valuenow')
+      if (value && value !== window.__bar.at(-1)) window.__bar.push(value)
+    }).observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-valuenow'] })
+  })
+  await page.goto(url + '?sala=atual&audit=1')
+  await page.waitForSelector('#loading svg')
+  await capture('loading')
+  await page.waitForFunction(() => window.__sala?.ready, null, { timeout: 60000 })
+  const bar = (await page.evaluate(() => window.__bar)).map(Number)
+  assert.equal(bar.at(-1), 100)
+  assert.ok(bar.length > 5 && bar.every((v, i) => !i || v > bar[i - 1]), bar.join())
   assert.equal(await page.title(), 'Uni por um dia')
   assert.deepEqual(await page.evaluate(() => [...document.body.querySelectorAll('*')].map(el => el.tagName)), ['CANVAS'])
   const state = () => page.evaluate(() => __sala.state())
   const stats = () => page.evaluate(() => __sala.stats())
-  const capture = name => page.screenshot({ path: folder + '/' + name + '.png' })
   const initial = await state()
   const view = (x, z, yaw = 0) => page.evaluate(v => __sala.setView(v), {
     ...viewport, position: [x, spec.nav.eyeHeight, z],
     quaternion: [0, Math.sin(yaw / 2), 0, Math.cos(yaw / 2)], vfov: 60,
   })
   const settled = () => page.waitForFunction(() => !__sala.state().moving)
+  const finished = () => page.waitForFunction(() => !__sala.state().moving && !__sala.state().adapting)
   const near = (a, b, tolerance = 0.002) => assert.ok(Math.abs(a - b) < tolerance, a + ' vs ' + b)
   const gpu = await page.evaluate(() => {
     const gl = document.querySelector('canvas').getContext('webgl2')
@@ -67,8 +82,11 @@ try {
   const perf = await stats()
   console.log('door', crossings.length, perf)
   await writeFile(folder + '/walk.json', JSON.stringify({ gpu, viewport, perf, trace }, null, 2))
+  // At rest the picture gets its samples and then nothing is drawn.
+  await finished()
+  const rest = await stats()
   await page.waitForTimeout(200)
-  assert.equal((await stats()).frames, perf.frames)
+  assert.equal((await stats()).frames, rest.frames)
   await capture('interior')
 
   const front = await view(-3, -3)
@@ -95,7 +113,7 @@ try {
   await view(-3, 1)
   await page.mouse.move(720, 450)
   await page.waitForFunction(() => __sala.state().marker)
-  near((await state()).marker[2], 0)
+  near((await state()).marker[2], 0, 0.02) // thickness of the pane
   await page.mouse.click(720, 450)
   await settled()
   const outside = await state()
@@ -194,8 +212,9 @@ try {
   })
   await capture('restored')
   assert.ok((await stats()).calls > 0)
-  await page.goto(url)
-  await page.waitForSelector('canvas.visible')
+  await page.goto(url + '?sala=atual')
+  await page.waitForSelector('#loading', { state: 'detached', timeout: 60000 })
+  assert.deepEqual(await page.evaluate(() => [...document.body.querySelectorAll('*')].map(el => el.tagName)), ['CANVAS'])
   assert.equal(await page.evaluate(() => typeof window.__sala), 'undefined')
   assert.deepEqual(errors, [])
   console.log('context restored, normal mode OK, no console or page errors')

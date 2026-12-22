@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: Sora; src: url("../../../.work/fonts/Sora.ttf"); font-weight: 100 800; }
+  * { margin: 0; box-sizing: border-box; }
+  body { width: 2048px; height: 880px; background: #03030a; overflow: hidden; font-family: Sora; color: #fff; }
+  canvas { position: absolute; inset: 0; }
+  main { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  h1 { font-weight: 700; font-size: 236px; letter-spacing: -.055em; line-height: 1; margin-top: 34px;
+       text-shadow: 0 0 60px rgba(90, 70, 255, .75), 0 0 14px rgba(8, 6, 40, .8); }
+  img { width: 460px; }
+</style>
+<canvas width="2048" height="880"></canvas>
+<main><img src="../../../assets/graphics/entrance-logo.png"><h1>Uni por um dia</h1></main>
+<script>
+  // Tunnel of light: LED portals and streaks in true one-point perspective.
+  const g = document.querySelector("canvas").getContext("2d"), W = 2048, H = 880, cx = W / 2, cy = H * .5;
+  let seed = 7;
+  const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const bg = g.createRadialGradient(cx, cy, 0, cx, cy, W * .62);
+  bg.addColorStop(0, "#5a4bff"); bg.addColorStop(.12, "#3420b8"); bg.addColorStop(.38, "#150c55"); bg.addColorStop(1, "#04030f");
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  g.globalCompositeOperation = "lighter";
+  const at = (x, y, z) => [cx + x * 560 / z, cy + y * 560 / z];
+  const line = (a, b, color, width, blur) => {
+    g.strokeStyle = color; g.lineWidth = width; g.shadowColor = color; g.shadowBlur = blur; g.lineCap = "round";
+    g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke();
+  };
+  const X = 2.05, Y = .92;
+  // Streaks along the walls, floor and ceiling of the tunnel.
+  const hues = ["#2f6bff", "#6a3dff", "#a13dff", "#2fa8ff", "#c8ff3d"];
+  for (let i = 0; i < 250; i++) {
+    const side = random(), t = random() * 2 - 1;
+    const [x, y] = side < .3 ? [-X, t * Y] : side < .6 ? [X, t * Y] : side < .8 ? [t * X, -Y] : [t * X, Y];
+    const z0 = .7 + random() ** 2 * 9, z1 = z0 * (1.12 + random() * .7);
+    g.globalAlpha = .10 + random() * .34;
+    line(at(x, y, z0), at(x, y, z1), hues[random() < .06 ? 4 : Math.floor(random() * 4)], Math.min(9, 5 / z0 + .8), 14);
+  }
+  // Portals.
+  for (let k = 14; k >= 0; k--) {
+    const z = .98 * 1.23 ** k, color = k % 4 == 2 ? "#b8ff4a" : k % 2 ? "#7a45ff" : "#3a78ff";
+    const [x0, y0] = at(-X, -Y, z), [x1, y1] = at(X, Y, z);
+    for (const [width, alpha, tint] of [[15 / z, .22, color], [6 / z, .85, color], [2 / z, .9, "#ffffff"]]) {
+      g.globalAlpha = alpha * (k % 4 == 2 ? .62 : 1); g.strokeStyle = tint; g.lineWidth = Math.max(.7, width); g.shadowColor = color; g.shadowBlur = 40 / z + 6;
+      g.beginPath(); g.roundRect(x0, y0, x1 - x0, y1 - y0, 60 / z); g.stroke();
+    }
+  }
+  // Floor lines, like the lanes of an arena.
+  for (const x of [-1.35, -.68, 0, .68, 1.35]) { g.globalAlpha = .32; line(at(x, Y, .8), at(x, Y, 16), "#8f7bff", 2.5, 16); }
+  g.globalAlpha = 1; g.shadowBlur = 0;
+  const flare = g.createRadialGradient(cx, cy, 0, cx, cy, 420);
+  flare.addColorStop(0, "rgba(190,180,255,.75)"); flare.addColorStop(.2, "rgba(110,90,255,.38)"); flare.addColorStop(1, "rgba(60,30,255,0)");
+  g.fillStyle = flare; g.fillRect(0, 0, W, H);
+  // Quiet bed for the title.
+  g.globalCompositeOperation = "source-over";
+  g.save(); g.translate(cx, cy + 30); g.scale(1, .34);
+  const bed = g.createRadialGradient(0, 0, 0, 0, 0, 1010);
+  bed.addColorStop(0, "rgba(6,4,34,.80)"); bed.addColorStop(.6, "rgba(6,4,34,.62)"); bed.addColorStop(1, "rgba(6,4,34,0)");
+  g.fillStyle = bed; g.fillRect(-1024, -1400, 2048, 2800); g.restore();
+  Promise.all([document.fonts.load("700 100px Sora"), document.querySelector("img").decode()]).then(() => document.body.dataset.ready = "1");
+</script>
+</html>

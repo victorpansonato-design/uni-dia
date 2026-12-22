@@ -1,5 +1,5 @@
 import {
-  DoubleSide, Matrix3, Mesh, MeshBasicMaterial, Raycaster, RingGeometry, Vector2, Vector3,
+  DoubleSide, Matrix3, Mesh, PlaneGeometry, Raycaster, ShaderMaterial, Vector2, Vector3,
 } from 'three'
 import type { Viewer } from './camera'
 import type { Point } from './geometry'
@@ -10,14 +10,18 @@ export class Marker {
   private normal = new Vector3()
   private normalMatrix = new Matrix3()
   private axis = new Vector3(0, 0, 1)
-  readonly ring = new Mesh(new RingGeometry(0.87, 1, 64), new MeshBasicMaterial({
-    side: DoubleSide, forceSinglePass: true, transparent: true, opacity: 0.6, depthWrite: false,
-    polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, toneMapped: false,
+  // Drawn over the finished picture, so it smooths its own edge and tests no depth.
+  readonly ring = new Mesh(new PlaneGeometry(2.1, 2.1), new ShaderMaterial({
+    side: DoubleSide, forceSinglePass: true, transparent: true, depthTest: false, depthWrite: false, toneMapped: false,
+    vertexShader: 'varying vec2 at; void main() { at = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: `varying vec2 at;
+      void main() {
+        float r = length(at), soft = fwidth(r);
+        gl_FragColor = vec4(1.0, 1.0, 1.0, 0.6 * smoothstep(0.87 - soft, 0.87, r) * (1.0 - smoothstep(1.0 - soft, 1.0, r)));
+      }`,
   }))
 
   constructor(private viewer: Viewer, private targets: Mesh[], private canvas: HTMLCanvasElement) {
-    this.ring.layers.set(1)
-    viewer.camera.layers.enable(1)
     this.ring.visible = false
   }
 
