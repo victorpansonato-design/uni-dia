@@ -11,7 +11,7 @@ def overlay(x,show=False,trays=False,records=None):
     cams,dim=split(x)
     points=geometry(dim)
     if records is not None:
-        points['oBin']=(.008,dim['outletY'],survey['measurements']['outletNearBin']['value'])
+        points['oBin']=(.008,dim['outletY'],survey['measurements']['outletNearBin']['value']/K)
     for k,t in [('beam','top'),('beamW','topW')]:
         points[t]=np.array(points[k])+[0,dim['rearStep'],0]
     out=base/'overlay'
@@ -54,10 +54,12 @@ if __name__=='__main__':
     import json
     records=json.loads(Path('data/cameras.json').read_text(encoding='utf8'))
     survey=json.loads(Path('data/measurements.json').read_text(encoding='utf8'))
+    # geometry() has fixed offsets in the units of the fit, so go back to them: projection ignores a common factor
+    K=survey['scale']['factor'] if survey['scale'].get('applied') else 1.
     x=initial.copy()
     cameras,_=split(x)
     for row,rec in zip(cameras,records,strict=True):
-        row[:3]=np.array(rec['position'])*[-1,1,-1]
+        row[:3]=np.array(rec['position'])*[-1,1,-1]/K
         row[6]=rec['params'][0]
-    x[280:]=[survey['measurements'][k]['value'] for k in keys]
+    x[280:]=[survey['measurements'][k]['value']/K for k in keys]
     overlay(x,'marks' in sys.argv,True,records)
