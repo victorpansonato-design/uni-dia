@@ -14,7 +14,7 @@ BLENDER = ROOT / "tools/blender/blender.exe"
 PIPE = ROOT / "pipeline"
 os.environ.update(OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="6", MKL_NUM_THREADS="6")
 # Planes hold the soft gradients the eye reads; small parts and the corridor need far fewer texels.
-SCALE = "shell=1,ceiling=1,joinery=0.5,props=0.5,shades=0.25,corridor=0.25"
+SCALE = "shell=1,ceiling=1,fittings=1,joinery=1,props=1,shades=0.5,corridor=0.25"
 PROFILES = {"draft": (512, 32, 256, 16, 0), "final": (2048, 128, 1024, 64, 2)}
 
 

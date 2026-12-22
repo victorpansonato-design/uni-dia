@@ -35,7 +35,7 @@ from .trace import Marks, details
 ROOT = Path(__file__).resolve().parents[3]
 COLLECTIONS = ("shell", "ceiling", "facade", "windows", "props", "loose", "corridor", "exterior")
 SURFACES = ("floor", "wall", "glass", "blind", "ceiling", "prop")
-LIGHTMAPS = (None, "shell", "ceiling", "props", "corridor", "joinery", "shades")
+LIGHTMAPS = (None, "shell", "ceiling", "fittings", "props", "corridor", "joinery", "shades")
 CHAMFER_FROM = .015                                # metres; a thinner box gets no chamfer, it would only cost atlas area
 # Textures that are one picture of a whole room plane.
 WHOLE = ("floor", "ceiling", "brick", "wall")

@@ -82,12 +82,34 @@ def filtered(rgb, work):
         return np.fromfile(f, '<f4').reshape(h, w, 3)[::-1], cost
 
 
+def within(rgb, labels, radius=3, sigma=1.6, limit=3.):
+    """Blur inside each chart only. The network filter would mix the light of neighbouring small parts."""
+    pad = radius
+    ids = np.pad(labels, pad)
+    data = np.pad(rgb, ((pad, pad), (pad, pad), (0, 0)))
+    h, w = labels.shape
+    shifts = [(dy, dx) for dy in range(-pad, pad+1) for dx in range(-pad, pad+1)]
+
+    def gather(source, ceiling=None):
+        total, weight = np.zeros_like(rgb), np.zeros(labels.shape, np.float32)
+        for dy, dx in shifts:
+            same = ids[pad+dy:pad+dy+h, pad+dx:pad+dx+w] == labels
+            value = source[pad+dy:pad+dy+h, pad+dx:pad+dx+w]
+            if ceiling is not None:
+                value = np.minimum(value, ceiling)
+            k = same * np.float32(math.exp(-(dx*dx + dy*dy) / (2 * sigma**2)))
+            total += value * k[..., None]
+            weight += k
+        return total / weight[..., None]
+
+    # First pass finds the local level, second pass cuts isolated bright samples before averaging.
+    return gather(data, gather(data) * limit)
+
+
 def denoise(rgb, labels, work, alone=48):
-    """Large charts are filtered one by one, so light never crosses a seam. Starting the filter once per small
-    part would take minutes, so those share a single pass over the dilated atlas."""
-    target, (elapsed, peak) = filtered(dilate(rgb, labels > 0), work)
-    target = np.where(labels[..., None] > 0, target, 0)
-    large = 0
+    """Large charts go one by one through the network filter, small ones through the in-chart blur."""
+    target = np.where(labels[..., None] > 0, within(rgb, labels), 0)
+    elapsed, peak, large = 0., 0, 0
     for index, bounds in enumerate(ndimage.find_objects(labels), 1):
         if min(s.stop - s.start for s in bounds) < alone:
             continue

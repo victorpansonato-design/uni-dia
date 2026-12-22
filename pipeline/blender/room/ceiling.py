@@ -207,7 +207,7 @@ def hangers(ctx, b, paint):
 
 def fittings(ctx):
     """One mesh for everything painted or metallic under the slab."""
-    return ctx.shared("CeilingFittings", "ceiling", "prop", "ceiling")
+    return ctx.shared("CeilingFittings", "ceiling", "prop", "fittings")
 
 
 def build(ctx):
