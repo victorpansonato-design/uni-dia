@@ -4,6 +4,7 @@ import { navigation } from './path'
 import { Travel } from './travel'
 import type { Point } from './geometry'
 
+const FOV = [30, 98] as const // degrees, closest and widest view
 export const keys = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown']
 export class Viewer {
   camera = new PerspectiveCamera(60, 1, near, far)
@@ -21,6 +22,7 @@ export class Viewer {
     this.camera.rotation.order = 'YXZ'
     this.camera.position.set(start.position[0], eyeHeight, start.position[1])
     this.camera.lookAt(...start.lookAt)
+    if (start.wide) this.targetFov = Infinity // resize() brings it to the widest view
   }
 
   get position(): Point { return [this.camera.position.x, this.camera.position.z] }
@@ -31,7 +33,7 @@ export class Viewer {
     const zoom = this.targetFov / this.baseFov
     this.baseFov = MathUtils.clamp(70 / Math.sqrt(aspect), 52, 86)
     this.camera.aspect = aspect
-    this.camera.fov = this.targetFov = fov ?? MathUtils.clamp(zoom * this.baseFov, 30, 98)
+    this.camera.fov = this.targetFov = fov ?? MathUtils.clamp(zoom * this.baseFov, ...FOV)
     this.camera.updateProjectionMatrix()
   }
 
@@ -41,7 +43,7 @@ export class Viewer {
   }
 
   zoom(factor: number) {
-    this.targetFov = MathUtils.clamp(this.targetFov * factor, 30, 98)
+    this.targetFov = MathUtils.clamp(this.targetFov * factor, ...FOV)
   }
 
   private rotate(x: number, y: number) {

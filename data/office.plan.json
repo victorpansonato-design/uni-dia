@@ -1,0 +1,26 @@
+{
+ "about": "Central de Atendimento ao Aluno reformada, design 2 (madeira e azul). Metros, Y para cima. x = eixo da sala, da entrada (-) ao fundo (+); z = parede da TV (+) a parede do antigo quartinho (-), desenhado ESPELHADO: na sala e no aplicativo vale -z. Quem entra tem os guiches a esquerda e a espera e o quartinho a direita (fotos s01 a s15 e panorama). A conversao fica em base.py (RoomKit, place) e pipeline/office.py (navigation). Medidas estimadas do panorama 360, erro de poucos centimetros; conferir em obra.",
+ "envelope": {
+  "entrance": -3.85, "back": 5.48, "step": -0.36, "beamLine": -1.32, "rear": -3.19,
+  "tvWall": {"atEntrance": 2.9, "atBack": 2.3},
+  "ceiling": {"atBack": 2.80, "slope": 0.136}, "lowCeiling": {"atStep": 1.82, "slope": 0.113}, "beamDepth": 0.64,
+  "pillar": {"x": [0.97, 1.38], "z": [-1.52, -1.12]}, "post": 0.12
+ },
+ "door": {"z": [-0.81, 1.52], "top": 2.45, "header": 2.68, "canopyX": -2.83, "canopy": [2.65, 3.12], "brickZ": [1.86, 2.9]},
+ "desks": [
+  {"id": "long", "x": 0.62, "count": 5, "pitch": 0.92, "z": [0.82, 1.60]},
+  {"id": "short", "x": -3.25, "count": 2, "pitch": 0.98, "z": [1.20, 1.95]}
+ ],
+ "desk": {"top": 0.74, "screenTop": 1.22, "thick": 0.03},
+ "sideboard": {"x": [-1.0, 0.35], "depth": 0.45, "top": 0.8},
+ "cabinet": {"depth": 0.5, "doors": 4, "plinth": 0.1},
+ "coffee": {"x": [-0.34, 1.24], "depth": 0.6, "top": 0.9, "backTop": 1.95, "shelf": 1.55},
+ "newSeats": {"x": 2.35, "count": 4, "pitch": 0.62, "z": -2.83, "rows": 2, "rowPitch": 0.9},
+ "waitingSeats": {"x": -3.3, "count": 4, "pitch": 0.62, "z": -2.80, "rows": 2, "rowPitch": 0.9},
+ "wheelchair": [1.65, -2.55],
+ "kiosk": {"at": [-3.25, -1.02], "yaw": 90},
+ "tvs": {"size": [1.45, 0.83], "bottom": 1.70, "x": [-2.02, 2.8]},
+ "acs": [{"wall": "back", "z": 0.52, "y": 2.48}, {"wall": "tv", "x": -0.7, "y": 3.05}],
+ "plant": [0.72, -1.32],
+ "logo": {"z": 0.35, "y": 1.92, "width": 1.35}
+}

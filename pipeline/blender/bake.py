@@ -186,6 +186,24 @@ def bake(atlas, objects, args):
         obj.data.uv_layers.active_index = 0
 
 
+def use_gpu():
+    """Cycles on the graphics chip when there is one: about four times the speed of the processor on the notebook of the project."""
+    prefs = bpy.context.preferences.addons["cycles"].preferences
+    for kind in ("OPTIX", "CUDA", "HIP", "ONEAPI"):
+        try:
+            prefs.compute_device_type = kind
+        except TypeError:
+            continue
+        prefs.refresh_devices()
+        if any(d.type == kind for d in prefs.devices):
+            for d in prefs.devices:
+                d.use = d.type == kind
+            bpy.context.scene.cycles.device = "GPU"
+            print("Device", kind, flush=True)
+            return
+    print("Device CPU", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path, required=True)
@@ -193,12 +211,13 @@ def main():
     parser.add_argument("--samples", type=int, required=True)
     parser.add_argument("--padding", type=int)
     parser.add_argument("--scale", default="", help="Atlas size relative to --size, e.g. corridor=0.25,props=0.5")
+    parser.add_argument("--gpu", action="store_true")
+    parser.add_argument("--rays", default="", help="Samples relative to --samples, e.g. solid=2,plant=0.5")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
     args.out.mkdir(parents=True, exist_ok=True)
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
     scene.cycles.device = "CPU"
-    scene.cycles.samples = args.samples
     scene.cycles.use_adaptive_sampling = False
     scene.cycles.use_denoising = False
     groups = {}
@@ -210,7 +229,11 @@ def main():
             groups.setdefault(key, []).append(obj)
     if not groups:
         raise ValueError("Missing object property 'lightmap'")
+    if args.gpu:
+        use_gpu()
+    rays = dict(item.split("=") for item in args.rays.split(",") if item)
     for atlas, objects in groups.items():
+        scene.cycles.samples = max(1, round(args.samples * float(rays.get(atlas, 1))))
         bake(atlas, objects, args)
     bpy.ops.wm.save_as_mainfile(filepath=str(args.out / "baked.blend"))
 

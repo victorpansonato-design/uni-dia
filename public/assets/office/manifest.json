@@ -1,0 +1,107 @@
+{
+ "version": 1,
+ "model": "room.glb",
+ "lightmaps": [
+  {
+   "id": "corridor",
+   "intensity": 3.141592653589793,
+   "high": "corridor.512.ktx2",
+   "low": "corridor.256.ktx2"
+  },
+  {
+   "id": "floor",
+   "intensity": 3.141592653589793,
+   "high": "floor.1k.ktx2",
+   "low": "floor.512.ktx2"
+  },
+  {
+   "id": "gear",
+   "intensity": 3.141592653589793,
+   "high": "gear.1k.ktx2",
+   "low": "gear.512.ktx2"
+  },
+  {
+   "id": "joinery",
+   "intensity": 3.141592653589793,
+   "high": "joinery.1k.ktx2",
+   "low": "joinery.512.ktx2"
+  },
+  {
+   "id": "plant",
+   "intensity": 3.141592653589793,
+   "high": "plant.1k.ktx2",
+   "low": "plant.512.ktx2"
+  },
+  {
+   "id": "seats",
+   "intensity": 3.141592653589793,
+   "high": "seats.1k.ktx2",
+   "low": "seats.512.ktx2"
+  },
+  {
+   "id": "solid",
+   "intensity": 3.141592653589793,
+   "high": "solid.1k.ktx2",
+   "low": "solid.512.ktx2"
+  },
+  {
+   "id": "tasks",
+   "intensity": 3.141592653589793,
+   "high": "tasks.1k.ktx2",
+   "low": "tasks.512.ktx2"
+  },
+  {
+   "id": "wood",
+   "intensity": 3.141592653589793,
+   "high": "wood.1k.ktx2",
+   "low": "wood.512.ktx2"
+  }
+ ],
+ "probe": {
+  "center": [
+   1.6,
+   1.5,
+   0.2
+  ],
+  "boxMin": [
+   -3.85,
+   0,
+   -2.9
+  ],
+  "boxMax": [
+   5.48,
+   3.34,
+   3.19
+  ],
+  "url": "probe.ktx2"
+ },
+ "exposure": [
+  0.66,
+  1.05
+ ],
+ "title": "Central de Atendimento ao Aluno",
+ "nav": "nav.json",
+ "bytes": {
+  "corridor.256.ktx2": 64127,
+  "corridor.512.ktx2": 218301,
+  "floor.1k.ktx2": 636285,
+  "floor.512.ktx2": 183496,
+  "gear.1k.ktx2": 849252,
+  "gear.512.ktx2": 242833,
+  "joinery.1k.ktx2": 801880,
+  "joinery.512.ktx2": 232439,
+  "nav.json": 1388,
+  "plant.1k.ktx2": 979932,
+  "plant.512.ktx2": 273798,
+  "probe.ktx2": 29093,
+  "room.glb": 6175608,
+  "seats.1k.ktx2": 968131,
+  "seats.512.ktx2": 277225,
+  "solid.1k.ktx2": 737138,
+  "solid.512.ktx2": 218019,
+  "tasks.1k.ktx2": 1028062,
+  "tasks.512.ktx2": 286753,
+  "wood.1k.ktx2": 741381,
+  "wood.512.ktx2": 223532
+ }
+}

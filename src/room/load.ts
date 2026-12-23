@@ -20,13 +20,16 @@ interface Manifest {
   bytes?: Record<string, number>
   nav?: string
   screens?: Record<string, string>
+  /** Name of the browser tab, when it is not the event. */
+  title?: string
 }
 
 const ANISOTROPY = 4 // floor and walls are seen at grazing angles
 
-/** The event is the front door; `?sala=atual` shows the room as it is today. */
+/** The event is the front door; `?sala=atual` shows the room as it is today, `?sala=secretaria` the refurbished student office. */
+const FOLDERS: Record<string, string[]> = { atual: ['room'], secretaria: ['office'] }
 async function find() {
-  const names = new URLSearchParams(location.search).get('sala') === 'atual' ? ['room'] : ['event', 'room']
+  const names = FOLDERS[new URLSearchParams(location.search).get('sala') ?? ''] ?? ['event', 'room']
   for (const name of names) {
     const base = new URL(`assets/${name}/`, document.baseURI)
     const response = await fetch(new URL('manifest.json', base), { headers: { Accept: 'application/json' } })
@@ -42,6 +45,7 @@ async function find() {
 /** Manifest and navigation: all that is needed before creating the viewer. */
 export async function openRoom() {
   const room = await find()
+  if (room?.data.title) document.title = room.data.title
   if (room?.data.nav) {
     const response = await fetch(new URL(room.data.nav, room.base))
     if (!response.ok) throw new Error('Navigation HTTP ' + response.status)
@@ -131,7 +135,7 @@ export async function loadRoom(found: Awaited<ReturnType<typeof openRoom>>, rend
   const anisotropy = Math.min(ANISOTROPY, renderer.capabilities.getMaxAnisotropy())
   const textures = texturesOf(model.scene)
   for (const [i, value] of textures.entries()) {
-    if (value.channel === 0) value.anisotropy = anisotropy
+    value.anisotropy = anisotropy // the light too: its coarse levels mix neighbouring surfaces
     renderer.initTexture(value)
     loading.set('upload', (i + 1) / textures.length)
     await breathe()

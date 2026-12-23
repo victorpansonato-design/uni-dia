@@ -13,6 +13,8 @@ import psutil
 from scipy import ndimage
 from scipy.spatial import cKDTree
 
+import planes
+
 TOOLS = Path(__file__).resolve().parents[2] / 'tools'
 OpenEXR.set_global_thread_count(4)
 
@@ -113,6 +115,7 @@ class Space:
     def __init__(self, position, normal, mask, near=128, reach=.09, bend=.12):
         # A normal turned by one radian counts as `bend` metres away. Nothing further than `reach` is a neighbour.
         self.mask, self.near, self.reach = mask, near, reach
+        self.position, self.normal, self.bend = position, normal, bend
         self.space = np.hstack([position[mask], normal[mask] * bend]).astype(np.float32)
         self.tree = cKDTree(self.space)
 
@@ -125,6 +128,15 @@ class Space:
         out[self.mask if where is None else where & self.mask] = self.gather(clamped, points)
         return out
 
+    def at(self, rgb, where):
+        """The same mean for texels that need not be neighbours of their own: sealed ones find the nearest light or stay black."""
+        source = rgb[self.mask]
+        clamped = np.minimum(source, self.gather(source, self.space) * 4)
+        points = np.hstack([self.position[where], self.normal[where] * self.bend]).astype(np.float32)
+        out = np.zeros_like(rgb)
+        out[where] = self.gather(clamped, points)
+        return out
+
     def gather(self, values, points):
         parts = []
         for start in range(0, len(points), 40000):
@@ -134,7 +146,7 @@ class Space:
             wide = np.maximum(np.where(found, far, 0).max(1, keepdims=True), 1e-6) / 2
             weight = np.exp(-np.square(np.where(found, far, 9.) / wide) / 2).astype(np.float32)
             index[~found] = 0
-            parts.append(np.einsum('nk,nkc->nc', weight, values[index]) / weight.sum(1, keepdims=True))
+            parts.append(np.einsum('nk,nkc->nc', weight, values[index]) / np.maximum(weight.sum(1, keepdims=True), 1e-12))
         return np.concatenate(parts)
 
 
@@ -163,6 +175,19 @@ def denoise(rgb, labels, work, atlas, alone=48, seam=4):
         target = np.where(edge[..., None], space(target, edge, None) * (1 - keep) + target * keep, target).astype(np.float32)
     print(f"OIDN {elapsed:.2f}s, {large} charts alone, peak {peak/2**20:.1f} MiB", flush=True)
     return target
+
+
+def denoise_planes(rgb, labels, work, atlas):
+    """Flat surfaces as whole pictures, see planes.py. What is curved or small takes the blur over the real surface."""
+    position, normal = (np.load(work / f'{atlas}.{kind}.npy') for kind in ('position', 'normal'))
+    mask = labels > 0
+    clean, done = planes.clean(rgb, position, normal, mask, lambda picture: filtered(picture, work)[0])
+    # Texels sealed by another object are black and must not darken their neighbours.
+    alive = mask & (rgb.max(2) > planes.DEAD)
+    rest = mask & ~done
+    if rest.any():
+        clean = np.where(rest[..., None], Space(position, normal, alive, near=192, reach=.1).at(rgb, rest), clean)
+    return np.where(mask[..., None], clean, 0).astype(np.float32)
 
 
 def dds(path, rgb, labels=None):
@@ -196,11 +221,11 @@ def encode(path, out, quality):
     return levels
 
 
-def atlas_files(work, out, atlas, quality, gain):
+def atlas_files(work, out, atlas, quality, gain, how):
     rgb = read(work / f'{atlas}.exr') * gain
     labels, count = ndimage.label(np.load(work / f'{atlas}.mask.npy'), structure=np.ones((3, 3)))
     print(f"{atlas}: {count} charts, max {rgb.max():.3f}", flush=True)
-    rgb = denoise(rgb, labels, work, atlas)
+    rgb = (denoise_planes if how == 'planes' else denoise)(rgb, labels, work, atlas)
     OpenEXR.File({}, {'RGB': rgb.astype(np.float16)}).write(str(work / f'{atlas}.clean.exr'))
     entry = dict(id=atlas, intensity=math.pi)
     for tier in ['high', 'low']:
@@ -221,13 +246,14 @@ def main():
     parser.add_argument("--work", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--quality", type=int, default=1)
+    parser.add_argument("--filter", choices=["charts", "planes"], default="charts")
     parser.add_argument("--white", default="1,1,1", help="Camera white balance: gain of the baked light per channel")
     args = parser.parse_args()
     work, out = args.work, args.out
     gain = np.array([float(v) for v in args.white.split(',')], np.float32)
     out.mkdir(parents=True, exist_ok=True)
     ids = json.loads((work / 'atlases.json').read_text())
-    maps = [atlas_files(work, out, key, args.quality, gain) for key in ids]
+    maps = [atlas_files(work, out, key, args.quality, gain, args.filter) for key in ids]
     probe = json.loads((work / 'probe.json').read_text())
     probe['url'] = 'probe.ktx2'
     # A three.js equirectangular map uses v=1 for the zenith. KTX2 has

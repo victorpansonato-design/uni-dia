@@ -7,7 +7,10 @@ function point(pair: number[]): Point {
   return [pair[0], pair[1]]
 }
 /** What a folder may bring in nav.json, with the shape of `nav` in data/room.spec.json. */
-export type RawNav = typeof spec.nav
+export type RawNav = Omit<typeof spec.nav, 'start'> & {
+  /** `wide` opens fully zoomed out. */
+  start: typeof spec.nav.start & { wide?: boolean }
+}
 function parse({ area, obstacles, start, eyeHeight }: RawNav) {
   return {
     eyeHeight,
@@ -15,7 +18,7 @@ function parse({ area, obstacles, start, eyeHeight }: RawNav) {
     obstacles: obstacles.map(({ min, max, id }) => ({
       min: point(min), max: point(max), id,
     } satisfies Bounds & { id: string })),
-    start: { position: point(start.position), lookAt: start.lookAt as [number, number, number] },
+    start: { position: point(start.position), lookAt: start.lookAt as [number, number, number], wide: start.wide ?? false },
   }
 }
 export const nav = parse(spec.nav)

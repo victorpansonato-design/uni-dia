@@ -65,6 +65,9 @@ if __name__ == "__main__":
     parser.add_argument("--size", type=int, choices=[512, 1024, 2048])
     parser.add_argument("--samples", type=int)
     parser.add_argument("--scale", default=SCALE, help="Size of each atlas relative to --size")
+    parser.add_argument("--rays", default="", help="Samples of each atlas relative to --samples")
+    parser.add_argument("--gpu", action="store_true", help="Bake on the graphics chip")
+    parser.add_argument("--filter", choices=["charts", "planes"], default="charts", help="planes: flat surfaces are cleaned whole")
     parser.add_argument("--white", default="1,1,1", help="White balance gain of the baked light, r,g,b")
     parser.add_argument("--verify", action="store_true", help="Render fixture and run local web comparison")
     args = parser.parse_args()
@@ -83,11 +86,11 @@ if __name__ == "__main__":
     box = {k: params[k] for k in ("center", "boxMin", "boxMax")}
     (work/"probe.json").write_text(json.dumps(box))
     blender("bake", source, "--size", args.size or size, "--samples", args.samples or samples,
-            "--scale", args.scale)
+            "--scale", args.scale, "--rays", args.rays, *(["--gpu"] if args.gpu else []))
     blender("export", work/"baked.blend")
     blender("probe", source, "--width", width, "--samples", probe_samples, "--center", *box["center"])
     run("encode", [sys.executable, PIPE/"encode/maps.py", "--work", work, "--out", out, "--quality", quality,
-                   "--white", args.white])
+                   "--white", args.white, "--filter", args.filter])
     shutil.copyfile(work/"room.glb", out/"room.glb")
     if args.verify:
         viewer = work/"viewer"
